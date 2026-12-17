@@ -685,6 +685,12 @@
   .header--light .burger {
     @apply bg-ink/10;
   }
+  /* Три линии ↔ крестик: сначала линии сходятся к середине, потом поворачиваются; обратно — в обратном порядке.
+     Сдвиг и поворот — отдельные свойства translate / rotate, у каждого своя задержка */
+  .burger {
+    --step: 0.2s; /* длительность одного шага */
+    --wait: 0s; /* пауза, пока меню раскрывается или уходит */
+  }
   .burger__lines,
   .burger__lines::before,
   .burger__lines::after {
@@ -693,37 +699,53 @@
     width: 18px;
     height: 2px;
     border-radius: 1px;
-    background: currentColor;
   }
   .burger__lines {
     top: 19px;
-    width: 11px;
+    background: linear-gradient(currentColor, currentColor) 0 0 / 11px 100% no-repeat;
+    transition: background-size var(--step) ease calc(var(--wait) + var(--step));
   }
   .burger__lines::before,
   .burger__lines::after {
     content: '';
     left: 0;
+    background: currentColor;
+    transition:
+      translate var(--step) ease-in-out calc(var(--wait) + var(--step)),
+      rotate var(--step) ease-in-out var(--wait),
+      scale var(--step) ease var(--wait);
   }
   .burger__lines::before {
-    top: -6px;
+    translate: 0 -6px;
   }
   .burger__lines::after {
-    top: 6px;
+    translate: 0 6px;
   }
-  .burger--close .burger__lines {
-    left: 12px;
-    width: 16px;
-    background: none;
+  /* Крестик: у кнопки в шапке — пока меню открыто, у кнопки в меню — когда меню раскрылось */
+  .burger[aria-expanded='true'],
+  .drawer.is-open .burger--close {
+    --wait: 0.15s;
   }
-  .burger--close .burger__lines::before,
-  .burger--close .burger__lines::after {
-    top: 0;
-    width: 16px;
-    @apply bg-white;
-    transform: rotate(45deg);
+  .burger[aria-expanded='true'] .burger__lines,
+  .drawer.is-open .burger--close .burger__lines {
+    background-size: 0 100%;
+    transition-delay: var(--wait);
   }
-  .burger--close .burger__lines::after {
-    transform: rotate(-45deg);
+  .burger[aria-expanded='true'] .burger__lines::before,
+  .burger[aria-expanded='true'] .burger__lines::after,
+  .drawer.is-open .burger--close .burger__lines::before,
+  .drawer.is-open .burger--close .burger__lines::after {
+    translate: 0 0;
+    rotate: 45deg;
+    scale: 0.9 1;
+    transition-delay: var(--wait), calc(var(--wait) + var(--step)), calc(var(--wait) + var(--step));
+  }
+  .burger[aria-expanded='true'] .burger__lines::after,
+  .drawer.is-open .burger--close .burger__lines::after {
+    rotate: -45deg;
+  }
+  .burger[aria-expanded='false'] {
+    --wait: 0.25s; /* меню сначала уходит с кнопки */
   }
   .drawer {
     @apply bg-night-hero text-white;
