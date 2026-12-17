@@ -77,7 +77,7 @@
     gsap.to(window, {
       duration: CONFIG.scrollDuration,
       ease: 'power3.inOut',
-      scrollTo: { y: target, offsetY, autoKill: true },
+      scrollTo: { y: target, offsetY, autoKill: false }, // autoKill на iPhone обрывал прокрутку сразу (кнопка «вниз»)
     });
   }
 
@@ -481,7 +481,7 @@
     $$('[data-match]').forEach((match) => {
       const x = (shift * match.offsetWidth) / 798; // 798 — ширина пары в макете
       gsap
-        .timeline({ scrollTrigger: { trigger: match, start: 'top 75%', once: true } })
+        .timeline({ scrollTrigger: { trigger: match, start: isDesktop() ? 'top 75%' : 'top 95%', once: true } })
         .fromTo($('.match-card--left', match), { x: -x, opacity: 0 }, { x: 0, opacity: 1, duration, ease }, 0)
         .fromTo($('.match-card--right', match), { x, opacity: 0 }, { x: 0, opacity: 1, duration, ease }, 0)
         .fromTo(
@@ -506,10 +506,19 @@
       $('[data-city-ads]', box).textContent = TEXT.ads(Number(ads));
       $('[data-city-new]', box).textContent = TEXT.fresh(Number(fresh));
     };
+    const chips = $('.germany__chips', box);
+    // Мобильный: ряд кнопок городов прокручивается к выбранной, чтобы было видно, что выбрано
+    const showChip = (city) => {
+      const chip = chips && $(`.city-chip[data-city="${city}"]`, chips);
+      if (!chip || !chips.offsetParent) return;
+      const left = chip.offsetLeft - (chips.clientWidth - chip.offsetWidth) / 2;
+      chips.scrollTo({ left: Math.max(0, left), behavior: isCalm ? 'auto' : 'smooth' });
+    };
     const select = (button) => {
       const { city } = button.dataset;
       if (city === current) return;
       current = city;
+      if (!button.classList.contains('city-chip')) showChip(city);
       cities.forEach((el) => {
         const isActive = el.dataset.city === city;
         el.classList.toggle('is-active', isActive);
@@ -534,7 +543,7 @@
 
     // Точки и кнопки появляются по очереди, быстро
     if (!hasGsap || isCalm) return;
-    const trigger = { trigger: $('.map', box), start: 'top 65%', once: true };
+    const trigger = { trigger: $('.map', box), start: isDesktop() ? 'top 65%' : 'top 90%', once: true };
     const pins = $$('.map-city', box);
     gsap.from($$('.map__dots circle', box), {
       opacity: 0,

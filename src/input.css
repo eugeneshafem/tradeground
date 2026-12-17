@@ -91,6 +91,16 @@
   .header--light :focus-visible {
     outline-color: theme('colors.ink.DEFAULT');
   }
+  /* ЗАКАЗЧИК: обводка только при управлении с клавиатуры на ПК; после клика и на телефоне её нет (18.12) */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  @media (hover: none) {
+    :focus,
+    :focus-visible {
+      outline: none;
+    }
+  }
 }
 
 /* 4. Компоненты */
@@ -261,9 +271,6 @@
     pointer-events: none;
     transition: --fill-o 0.2s ease;
   }
-  .button-cta:active::before {
-    --fill-o: 1;
-  }
   .button-cta--lime {
     border: 0; /* ЗАКАЗЧИК: при наведении меняется только фон, без рамки (17.12) */
     @apply bg-lime text-ink;
@@ -278,6 +285,7 @@
     --fill-active: theme('colors.lime.DEFAULT');
     @apply border-white text-white;
   }
+  /* ЗАКАЗЧИК: на телефоне у кнопок нет ни наведения, ни нажатия — Safari их «залипал» (18.12) */
   @media (hover: hover) {
     .button-cta--lime:hover {
       @apply text-white;
@@ -285,12 +293,15 @@
     .button-cta--line:hover {
       @apply text-ink;
     }
-  }
-  .button-cta--lime:active {
-    @apply text-white;
-  }
-  .button-cta--line:active {
-    @apply text-ink;
+    .button-cta:active::before {
+      --fill-o: 1;
+    }
+    .button-cta--lime:active {
+      @apply text-white;
+    }
+    .button-cta--line:active {
+      @apply text-ink;
+    }
   }
   @screen lg {
     .button-cta {
@@ -316,6 +327,11 @@
     isolation: isolate;
     overflow: hidden;
   }
+  /* Safari: во время заливки выносил текст в слой на целом пикселе — текст и иконка вздрагивали. Слой постоянный */
+  .button-goo > :not(.goo) {
+    position: relative;
+    will-change: transform;
+  }
   .goo {
     position: absolute;
     inset: -10px; /* запас, чтобы фильтр не обрезал края */
@@ -336,13 +352,15 @@
   }
   @media (hover: hover) {
     /* Капли закрыли кнопку — свой фон меняем на их цвет, иначе по краю просвечивает тонкая рамка старого цвета */
-    .button-goo:hover {
+    .button-goo:hover,
+    .contact-link:hover .button-goo {
       background-color: var(--fill);
       transition:
         color 0.5s ease 0.15s,
         background-color 0s linear 0.7s;
     }
-    .button-goo:hover .goo__blob {
+    .button-goo:hover .goo__blob,
+    .contact-link:hover .goo__blob {
       transform: translate(-50%, -50%) scale(1);
       transition: transform var(--dur, 0.6s) cubic-bezier(0.33, 1, 0.68, 1) var(--in);
     }
@@ -360,15 +378,9 @@
     box-shadow: inset 0 0 0 1px theme('colors.white'); /* не border: заливка должна закрыть и рамку */
     transition: color 0.5s ease 0.08s;
   }
-  .button-up::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    z-index: -1;
-    border-radius: inherit;
-    background: theme('colors.ink.soft');
-    opacity: var(--fill-o);
-    transition: --fill-o 0.3s ease;
+  .button-up {
+    --fill: theme('colors.ink.DEFAULT');
+    transition: color 0.5s ease 0.08s;
   }
   .button-round .icon {
     width: 17px;
@@ -377,9 +389,6 @@
   @media (hover: hover) {
     .button-round:hover {
       @apply text-ink;
-    }
-    .button-up:hover::before {
-      --fill-o: 1;
     }
     .button-up:hover {
       @apply text-lime;
@@ -433,10 +442,10 @@
     width: 22px;
     height: 22px;
   }
-  .socials__link:active {
-    @apply border-lime bg-lime text-ink;
-  }
   @media (hover: hover) {
+    .socials__link:active {
+      @apply border-lime bg-lime text-ink;
+    }
     .socials__link:hover:not(:active) {
       @apply border-lime text-lime;
     }
@@ -831,7 +840,7 @@
     width: min(1140px, 150vw);
     aspect-ratio: 1;
     /* ЗАКАЗЧИК: свечение стоит за логотипом и «дышит», по кругу не ходит (17.12) */
-    animation: glow-breathe 0.8s ease-in-out infinite alternate;
+    animation: glow-breathe 1.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
   }
   .preloader__glow .glow__spot {
     transform: none;
@@ -1697,7 +1706,7 @@
     transform: rotate(var(--r));
     transform-origin: 0 0;
     box-shadow: 0 calc(6 * var(--c)) calc(18 * var(--c)) theme('colors.black / 10%');
-    line-height: 120%;
+    line-height: 1.2; /* без единиц: у каждой строки от её шрифта (было 120% от 16px — текст сползал вниз) */
     @apply bg-paper-card text-ink;
   }
   .mini-card {
@@ -1733,8 +1742,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    right: calc(7 * var(--c));
-    top: calc(6 * var(--c));
+    right: calc(6 * var(--c));
+    top: calc(4 * var(--c));
     width: calc(24 * var(--c));
     height: calc(24 * var(--c));
     border-radius: 50%;
@@ -1804,8 +1813,16 @@
     @apply text-star;
   }
   .mini-card--master .mini-card__heart {
-    right: calc(8 * var(--c));
-    top: calc(34 * var(--c));
+    right: calc(9.3 * var(--c));
+    top: calc(33.7 * var(--c));
+    width: calc(26 * var(--c));
+    height: calc(26 * var(--c));
+  }
+  .mini-card--sneakers .mini-card__heart {
+    right: calc(6.5 * var(--c));
+    top: calc(6.5 * var(--c));
+    width: calc(23 * var(--c));
+    height: calc(23 * var(--c));
   }
   .mini-card--sneakers {
     --x: 511.6;
@@ -2228,6 +2245,7 @@
     padding-bottom: calc(48px + var(--round));
   }
   .germany__chips {
+    position: relative; /* отсчёт offsetLeft для прокрутки к выбранной кнопке */
     display: grid;
     gap: 8px;
     margin: 14px -16px 0;
@@ -2730,7 +2748,7 @@
     height: 170%;
   }
   .contacts__other {
-    padding-top: 144px;
+    padding-top: 64px; /* ЗАКАЗЧИК: ближе к карточкам, было 144 по макету (18.12) */
   }
   .contacts__subtitle {
     padding: 0.1em 0;
@@ -2761,18 +2779,9 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    transition: color 0.3s ease;
+    --fill: theme('colors.lime.DEFAULT');
+    transition: color 0.5s ease 0.08s;
     @apply bg-black text-white;
-  }
-  .contact-link__icon::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: theme('colors.lime.DEFAULT');
-    opacity: var(--fill-o);
-    transition: --fill-o 0.3s ease;
   }
   .contact-link__icon .icon {
     width: 66%;
@@ -2785,9 +2794,6 @@
   @media (hover: hover) {
     .contact-link:hover .contact-link__icon {
       @apply text-ink;
-    }
-    .contact-link:hover .contact-link__icon::before {
-      --fill-o: 1;
     }
     .contact-link:hover .contact-link__text {
       background-size: 100% 1px;
@@ -2814,16 +2820,17 @@
       margin-top: calc(34 * var(--u));
       font-size: max(18px, calc(32 * var(--u)));
     }
+    /* ЗАКАЗЧИК: четыре карточки ниже макета (201 → 160) и зависят ещё и от высоты окна (18.12) */
     .contacts__cards {
-      gap: calc(66.3 * var(--u));
-      margin-top: calc(71 * var(--u));
+      gap: calc(44 * var(--hu));
+      margin-top: calc(60 * var(--hu));
     }
     .contact-card {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
-      min-height: max(130px, calc(201 * var(--u)));
-      padding: calc(24 * var(--u)) calc(40 * var(--u)) calc(24 * var(--u)) calc(30 * var(--u));
+      min-height: max(116px, calc(160 * var(--hu)));
+      padding: calc(20 * var(--hu)) calc(40 * var(--u)) calc(20 * var(--hu)) calc(30 * var(--u));
       border-radius: calc(25 * var(--u));
     }
     .contact-card--green {
@@ -2869,7 +2876,7 @@
       padding-bottom: calc(12 * var(--u)); /* в макете текст выше середины */
     }
     .contact-card__text {
-      margin-top: calc(20 * var(--u));
+      margin-top: calc(14 * var(--hu));
       font-size: max(16px, calc(26 * var(--u)));
     }
     .contact-card .button-cta {
@@ -2947,7 +2954,6 @@
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    transition: color 0.3s ease;
     @apply bg-lime text-ink;
   }
   .footer__up .icon {
@@ -3149,10 +3155,10 @@
 }
 @keyframes glow-breathe {
   from {
-    transform: scale(0.75);
+    transform: scale(0.9);
   }
   to {
-    transform: scale(1.2);
+    transform: scale(1.06);
   }
 }
 @keyframes rotations {
