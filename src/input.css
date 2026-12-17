@@ -842,6 +842,16 @@
   .js .preloader__glow {
     opacity: 0;
   }
+  @screen lg {
+    /* ЗАКАЗЧИК: логотип и свечение меньше макета (17.12). Картинка 845px — шире 420 на Retina она мылит */
+    .preloader__glow {
+      width: 820px;
+    }
+    .preloader__logo {
+      width: 420px;
+      filter: drop-shadow(0 0 24px theme('colors.lime.DEFAULT / 40%'));
+    }
+  }
 
   /* ── Первый экран ── */
   .hero {
