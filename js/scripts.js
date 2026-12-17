@@ -10,8 +10,16 @@
     letters: { duration: 1.6, stagger: 0.025, x: 30, ease: 'M0,0 C0.425,0.005 0,1 1,1' },
     reveal: { y: 60, duration: 1, stagger: 0.1, ease: 'power3.out' },
     // Разлёт карточек, цифры сняты с видео-примера: жизнь одной (с), пауза между вылетами (с), путь от и до,
-    // масштаб у центра, размытие (px), шаг очереди по кругу
-    fly: { life: { pc: 5.6, mob: 8 }, gap: 1.5, from: 0.15, to: 1.75, scale: 0.25, blur: 12, step: 5 },
+    // масштаб у центра, размытие (px), шаг очереди по кругу. Видно сразу = life / gap: ПК 6 (ЗАКАЗЧИК: больше, чем в примере), мобильный 5
+    fly: {
+      life: { pc: 5.6, mob: 8 },
+      gap: { pc: 0.93, mob: 1.5 },
+      from: 0.15,
+      to: 1.75,
+      scale: 0.25,
+      blur: 12,
+      step: 5,
+    },
     // Ускорение разлёта при скролле: +1 скорость на каждые 60 px/с, не больше +14, затухание (с)
     flyBoost: { per: 60, max: 14, fade: 0.25 },
     cityStagger: 0.07, // с, появление городов по очереди
@@ -330,10 +338,11 @@
     };
 
     const render = () => {
-      const cycle = gap * cards.length;
+      const every = isDesktop() ? gap.pc : gap.mob;
+      const cycle = every * cards.length;
       const span = isDesktop() ? life.pc : life.mob;
       cards.forEach(({ el, angle, midX, midY, left, top, order }) => {
-        const p = ((time + order * gap) % cycle) / span;
+        const p = ((time + order * every) % cycle) / span;
         el.style.visibility = p < 1 ? 'visible' : 'hidden';
         if (p >= 1) return;
         const distance = from + (to - from) * p;
