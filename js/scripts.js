@@ -9,6 +9,8 @@
     headerDelta: 6, // px: меньший сдвиг не считаем сменой направления
     letters: { duration: 1.6, stagger: 0.025, x: 30, ease: 'M0,0 C0.425,0.005 0,1 1,1' },
     reveal: { y: 60, duration: 1, stagger: 0.1, ease: 'power3.out' },
+    // Разлёт карточек: жизнь одной (с), пауза между вылетами (с), путь от и до, масштаб у центра, размытие (px), шаг очереди по кругу
+    fly: { life: 8, gap: { pc: 0.9, mob: 1.5 }, from: 0.15, to: 1.75, scale: 0.25, blur: 12, step: 5 },
     cityStagger: 0.07, // с, появление городов по очереди
     matchShift: 420, // px макета: пары выезжают из-за края на 420 (кадр 1659-2)
     // Капли жидкой заливки — те же, что в Vimari: x, y, ширина, высота (%), задержка входа и выхода, длительность (с)
@@ -281,21 +283,82 @@
       once: true,
       onEnter: (items) => gsap.to(items, { y: 0, opacity: 1, duration, stagger, ease, overwrite: true }),
     });
-    // Карточки категорий вылетают снизу на свои места; поворот из CSS не трогаем — двигаем свойством translate
-    $$('[data-fly-group]').forEach((group) => {
-      const cards = $$('[data-fly]', group);
-      gsap.fromTo(
-        cards,
-        { '--fly': '60vh', opacity: 0 },
-        {
-          '--fly': '0vh',
-          opacity: 1,
-          duration: 1.3,
-          stagger: 0.06,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: group.parentElement, start: 'top 65%', once: true },
-        },
-      );
+  }
+
+  /* ── Карточки категорий: рождаются у центра, растут и разлетаются за края ── */
+  // ЗАКАЗЧИК: вместо неподвижных карточек из макета — разлёт, как в видео-примере (17.12).
+  // Путь — луч от центра через место карточки в макете: distance 0 — центр, 1 — место из CSS
+  function initFly() {
+    const group = $('[data-fly-group]');
+    if (!group || !hasGsap || isCalm) return;
+    const { life, gap, from, to, scale, blur, step } = CONFIG.fly;
+    const scene = group.parentElement;
+    const content = $('.one-place__content', scene);
+    const ramp = (a, b, value) => gsap.utils.clamp(0, 1, (value - a) / (b - a));
+    group.classList.add('is-flying'); // на мобильном показывает все карточки, а не четыре
+    const cards = $$('[data-fly]', group).map((el) => ({ el }));
+    let time = 0;
+
+    const measure = () => {
+      const centerX = scene.offsetWidth / 2;
+      const centerY = content.offsetTop + content.offsetHeight / 2;
+      cards.forEach((card) => {
+        const { el } = card;
+        const angle = parseFloat(getComputedStyle(el).getPropertyValue('--r')) || 0;
+        const rad = (angle * Math.PI) / 180;
+        const w = el.offsetWidth / 2;
+        const h = el.offsetHeight / 2;
+        // Поворот — вокруг левого верхнего угла (transform-origin в CSS): отсюда сдвиг до середины карточки
+        card.angle = angle;
+        card.midX = w * Math.cos(rad) - h * Math.sin(rad);
+        card.midY = w * Math.sin(rad) + h * Math.cos(rad);
+        card.left = el.offsetLeft - centerX;
+        card.top = el.offsetTop - centerY;
+      });
+      // Соседние по кругу карточки вылетают не подряд, чтобы не накладывались
+      const turn = (c) => Math.atan2(c.top + c.midY, c.left + c.midX);
+      [...cards]
+        .sort((a, b) => turn(a) - turn(b))
+        .forEach((card, i) => {
+          card.order = (i * step) % cards.length;
+        });
+    };
+
+    const render = () => {
+      const every = isDesktop() ? gap.pc : gap.mob;
+      const cycle = every * cards.length;
+      cards.forEach(({ el, angle, midX, midY, left, top, order }) => {
+        const p = ((time + order * every) % cycle) / life;
+        el.style.visibility = p < 1 ? 'visible' : 'hidden';
+        if (p >= 1) return;
+        const distance = from + (to - from) * p;
+        const size = scale + (1 - scale) * distance;
+        const x = distance * (left + midX) - size * midX - left;
+        const y = distance * (top + midY) - size * midY - top;
+        const soft = Math.max(1 - ramp(0.04, 0.26, p), ramp(0.78, 1, p)) * blur;
+        el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${angle}deg) scale(${size.toFixed(4)})`;
+        el.style.opacity = Math.min(ramp(0, 0.2, p), 1 - ramp(0.8, 1, p)).toFixed(3);
+        el.style.filter = soft > 0.1 ? `blur(${soft.toFixed(1)}px)` : 'none';
+      });
+    };
+
+    const tick = (now, delta) => {
+      time += Math.min(delta, 100) / 1000; // после возврата на вкладку — без скачка
+      render();
+    };
+    const refresh = () => {
+      measure();
+      render();
+    };
+    refresh();
+    document.fonts.ready.then(refresh);
+    onWidthChange(refresh);
+    // Вне экрана не считаем
+    ScrollTrigger.create({
+      trigger: scene,
+      start: 'top bottom',
+      end: 'bottom top',
+      onToggle: ({ isActive }) => (isActive ? gsap.ticker.add(tick) : gsap.ticker.remove(tick)),
     });
   }
 
@@ -523,6 +586,7 @@
     initScroll,
     initHeadings,
     initReveal,
+    initFly,
     initHeroVideo,
     initIntro,
     initSteps,

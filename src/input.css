@@ -942,6 +942,7 @@
   }
   .one-place .section-label {
     position: absolute;
+    z-index: 2; /* над летящими карточками */
     left: 16px;
     top: 32px;
   }
@@ -977,7 +978,6 @@
     padding: calc(11 * var(--m)) calc(13 * var(--m));
     border-radius: calc(20 * var(--m));
     box-shadow: 0 6px 18px theme('colors.black / 6%');
-    translate: 0 var(--fly, 0); /* вылет снизу ведёт JS */
     transform: rotate(var(--r));
     transform-origin: 0 0;
   }
@@ -1021,6 +1021,72 @@
     --r: 15deg;
     display: block;
   }
+  /* Разлёт (initFly): на мобильном участвуют все категории, остальные восемь — между четырьмя из макета */
+  .is-flying {
+    --edge: calc(90 * var(--m));
+    position: absolute;
+    inset: 0;
+    /* Сверху и снизу карточки растворяются; repeat-x и no-clip — чтобы на экранах шире 1920 не резать бока */
+    -webkit-mask: linear-gradient(
+        transparent,
+        #000 var(--edge),
+        #000 calc(100% - var(--round) - var(--edge)),
+        transparent calc(100% - var(--round))
+      )
+      repeat-x;
+    mask: linear-gradient(
+        transparent,
+        #000 var(--edge),
+        #000 calc(100% - var(--round) - var(--edge)),
+        transparent calc(100% - var(--round))
+      )
+      repeat-x;
+    mask-clip: no-clip;
+  }
+  .is-flying .category-card {
+    display: block;
+    will-change: transform, opacity;
+  }
+  .category-card--fashion {
+    --x: calc(-95 * var(--m));
+    --y: 225;
+    --r: 8deg;
+  }
+  .category-card--sport {
+    --x: calc(100% - 70 * var(--m));
+    --y: 235;
+    --r: -4deg;
+  }
+  .category-card--beauty {
+    --x: calc(-100 * var(--m));
+    --y: 345;
+    --r: -5deg;
+  }
+  .category-card--business {
+    --x: calc(100% - 65 * var(--m));
+    --y: 350;
+    --r: 4deg;
+  }
+  .category-card--kids {
+    --x: calc(10 * var(--m));
+    --y: 510;
+    --r: -7deg;
+  }
+  .category-card--home {
+    --x: calc(105 * var(--m));
+    --y: 530;
+    --r: -1deg;
+  }
+  .category-card--services {
+    --x: calc(200 * var(--m));
+    --y: 505;
+    --r: 6deg;
+  }
+  .category-card--animals {
+    --x: calc(105 * var(--m));
+    --y: 60;
+    --r: 4deg;
+  }
   @screen lg {
     .one-place__bg::before {
       inset: 0;
@@ -1031,6 +1097,9 @@
       width: calc(1920 * var(--u));
       height: calc(1083 * var(--u) + var(--round));
       margin-inline: auto;
+    }
+    .is-flying {
+      --edge: calc(110 * var(--u));
     }
     /* Белое размытое пятно под заголовком */
     .one-place__scene::before {

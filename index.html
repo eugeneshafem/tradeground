@@ -60,8 +60,8 @@
       })(document.documentElement);
     </script>
 
-    <link rel="preload" href="./css/style.css?v=2" as="style" />
-    <link rel="stylesheet" type="text/css" href="./css/style.css?v=2" />
+    <link rel="preload" href="./css/style.css?v=3" as="style" />
+    <link rel="stylesheet" type="text/css" href="./css/style.css?v=3" />
     <link rel="preload" as="image" href="./img/decor/devices.webp" media="(min-width: 1000px)" fetchpriority="high" />
   </head>
   <body>
@@ -434,7 +434,11 @@
         <!-- ═══ 01 Первый экран: конец ═══ -->
 
         <!-- ═══ 02 One place: начало ═══ -->
-        <section class="one-place section-round relative bg-white text-ink" id="about" data-theme="light">
+        <section
+          class="one-place section-round relative isolate overflow-hidden bg-white text-ink"
+          id="about"
+          data-theme="light"
+        >
           <div class="one-place__bg pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true"></div>
           <div class="one-place__scene relative z-1">
             <p class="section-label" data-reveal><span>02</span><span>ONE PLACE</span></p>
@@ -454,7 +458,7 @@
                 ></a>
               </div>
             </div>
-            <!-- BACKEND: категории и число объявлений. Расположение — модификатор category-card--…; на мобильном видны четыре (по макету) -->
+            <!-- BACKEND: категории и число объявлений. Расположение — модификатор category-card--…; без анимации на мобильном видны четыре (по макету), разлёт — initFly -->
             <div class="one-place__cards" data-fly-group>
               <article class="category-card category-card--auto" data-fly>
                 <img
@@ -1686,6 +1690,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
-    <script src="./js/scripts.js?v=2"></script>
+    <script src="./js/scripts.js?v=3"></script>
   </body>
 </html>
