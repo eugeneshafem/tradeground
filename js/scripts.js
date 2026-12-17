@@ -9,8 +9,11 @@
     headerDelta: 6, // px: меньший сдвиг не считаем сменой направления
     letters: { duration: 1.6, stagger: 0.025, x: 30, ease: 'M0,0 C0.425,0.005 0,1 1,1' },
     reveal: { y: 60, duration: 1, stagger: 0.1, ease: 'power3.out' },
-    // Разлёт карточек: жизнь одной (с), пауза между вылетами (с), путь от и до, масштаб у центра, размытие (px), шаг очереди по кругу
-    fly: { life: 8, gap: { pc: 0.9, mob: 1.5 }, from: 0.15, to: 1.75, scale: 0.25, blur: 12, step: 5 },
+    // Разлёт карточек, цифры сняты с видео-примера: жизнь одной (с), пауза между вылетами (с), путь от и до,
+    // масштаб у центра, размытие (px), шаг очереди по кругу
+    fly: { life: { pc: 5.6, mob: 8 }, gap: 1.5, from: 0.15, to: 1.75, scale: 0.25, blur: 12, step: 5 },
+    // Ускорение разлёта при скролле: +1 скорость на каждые 60 px/с, не больше +14, затухание (с)
+    flyBoost: { per: 60, max: 14, fade: 0.25 },
     cityStagger: 0.07, // с, появление городов по очереди
     matchShift: 420, // px макета: пары выезжают из-за края на 420 (кадр 1659-2)
     // Капли жидкой заливки — те же, что в Vimari: x, y, ширина, высота (%), задержка входа и выхода, длительность (с)
@@ -298,6 +301,8 @@
     group.classList.add('is-flying'); // на мобильном показывает все карточки, а не четыре
     const cards = $$('[data-fly]', group).map((el) => ({ el }));
     let time = 0;
+    let boost = 0;
+    let lastY = window.scrollY;
 
     const measure = () => {
       const centerX = scene.offsetWidth / 2;
@@ -325,10 +330,10 @@
     };
 
     const render = () => {
-      const every = isDesktop() ? gap.pc : gap.mob;
-      const cycle = every * cards.length;
+      const cycle = gap * cards.length;
+      const span = isDesktop() ? life.pc : life.mob;
       cards.forEach(({ el, angle, midX, midY, left, top, order }) => {
-        const p = ((time + order * every) % cycle) / life;
+        const p = ((time + order * gap) % cycle) / span;
         el.style.visibility = p < 1 ? 'visible' : 'hidden';
         if (p >= 1) return;
         const distance = from + (to - from) * p;
@@ -343,7 +348,14 @@
     };
 
     const tick = (now, delta) => {
-      time += Math.min(delta, 100) / 1000; // после возврата на вкладку — без скачка
+      const dt = Math.min(delta, 100) / 1000; // после возврата на вкладку — без скачка
+      // Скролл в любую сторону разгоняет вылеты, после остановки скорость плавно возвращается
+      const speed = dt ? Math.abs(window.scrollY - lastY) / dt : 0;
+      lastY = window.scrollY;
+      boost +=
+        (Math.min(speed / CONFIG.flyBoost.per, CONFIG.flyBoost.max) - boost) *
+        (1 - Math.exp(-dt / CONFIG.flyBoost.fade));
+      time += dt * (1 + boost);
       render();
     };
     const refresh = () => {
@@ -358,7 +370,11 @@
       trigger: scene,
       start: 'top bottom',
       end: 'bottom top',
-      onToggle: ({ isActive }) => (isActive ? gsap.ticker.add(tick) : gsap.ticker.remove(tick)),
+      onToggle: ({ isActive }) => {
+        lastY = window.scrollY;
+        if (isActive) gsap.ticker.add(tick);
+        else gsap.ticker.remove(tick);
+      },
     });
   }
 
