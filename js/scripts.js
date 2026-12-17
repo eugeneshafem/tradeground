@@ -299,6 +299,22 @@
     });
   }
 
+  /* ── Видео первого экрана: файл по ширине, пауза вне экрана ── */
+  function initHeroVideo() {
+    const video = $('video[data-hero-bg]');
+    // «Меньше движения» и экономия трафика — остаётся постер
+    if (!video || isCalm || navigator.connection?.saveData) return;
+    video.muted = true; // без свойства (одного атрибута мало) Safari может не разрешить автозапуск
+    video.src = isDesktop() ? video.dataset.srcPc : video.dataset.srcMob;
+    // Отказ в автозапуске (режим энергосбережения iPhone) — не ошибка: виден постер
+    const play = () => video.play().catch(() => {});
+    if (!('IntersectionObserver' in window)) {
+      play();
+      return;
+    }
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? play() : video.pause())).observe(video);
+  }
+
   /* ── Заставка и открытие первого экрана ── */
   function initIntro() {
     const preloader = $('[data-preloader]');
@@ -507,6 +523,7 @@
     initScroll,
     initHeadings,
     initReveal,
+    initHeroVideo,
     initIntro,
     initSteps,
     initConnects,

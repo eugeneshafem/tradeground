@@ -60,8 +60,8 @@
       })(document.documentElement);
     </script>
 
-    <link rel="preload" href="./css/style.css?v=1" as="style" />
-    <link rel="stylesheet" type="text/css" href="./css/style.css?v=1" />
+    <link rel="preload" href="./css/style.css?v=2" as="style" />
+    <link rel="stylesheet" type="text/css" href="./css/style.css?v=2" />
     <link rel="preload" as="image" href="./img/decor/devices.webp" media="(min-width: 1000px)" fetchpriority="high" />
   </head>
   <body>
@@ -386,9 +386,20 @@
         <!-- ═══ 01 Первый экран: начало ═══ -->
         <section class="hero relative overflow-hidden bg-night-hero text-white lg:bg-night" id="hero" data-theme="dark">
           <div class="hero__media pointer-events-none absolute inset-0" aria-hidden="true">
-            <!-- ЗАГЛУШКА: фон заменяется видео. Когда появится файл video/hero.mp4 (до 3 МБ, без звука), поставить вместо <img>:
-                 <video class="hero__bg" muted playsinline loop autoplay preload="none" poster="./img/decor/hero-bg.webp"><source src="./video/hero.mp4" type="video/mp4" /></video> -->
-            <img class="hero__bg" src="./img/decor/hero-bg.webp" alt="" width="1920" height="1073" data-hero-bg />
+            <!-- Файл по ширине экрана подставляет initHeroVideo; до загрузки, без JS и при «меньше движения» — постер (первый кадр ролика) -->
+            <video
+              class="hero__bg"
+              muted
+              playsinline
+              loop
+              preload="none"
+              poster="./img/decor/hero-poster.webp"
+              width="1280"
+              height="720"
+              data-src-pc="./video/hero.mp4"
+              data-src-mob="./video/hero-mob.mp4"
+              data-hero-bg
+            ></video>
           </div>
           <div class="hero__inner relative z-1">
             <div class="hero__content container">
@@ -1675,6 +1686,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
-    <script src="./js/scripts.js?v=1"></script>
+    <script src="./js/scripts.js?v=2"></script>
   </body>
 </html>
