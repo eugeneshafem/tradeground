@@ -60,8 +60,8 @@
       })(document.documentElement);
     </script>
 
-    <link rel="preload" href="./css/style.css?v=6" as="style" />
-    <link rel="stylesheet" type="text/css" href="./css/style.css?v=6" />
+    <link rel="preload" href="./css/style.css?v=7" as="style" />
+    <link rel="stylesheet" type="text/css" href="./css/style.css?v=7" />
     <link rel="preload" as="image" href="./img/decor/devices.webp" media="(min-width: 1000px)" fetchpriority="high" />
   </head>
   <body>
@@ -250,7 +250,7 @@
 
     <div class="global-wrapper flex min-h-screen flex-col justify-between overflow-clip">
       <!-- ═══ Шапка: начало ═══ -->
-      <!-- СОСТОЯНИЕ (ставит JS): header__fixed — страница прокручена; header--light — шапка над светлой секцией (data-theme="light"); header--hidden — спрятана при прокрутке вниз -->
+      <!-- СОСТОЯНИЕ (ставит JS): header__fixed — страница прокручена; header--light — шапка над светлой секцией (data-theme="light") -->
       <header class="header fixed left-0 top-0 z-100 w-full" data-header>
         <div class="header__inner flex items-center justify-between">
           <a class="header__logo" href="https://tradeground-liard.vercel.app/" aria-label="TradeGround — на главную">
@@ -869,251 +869,245 @@
         <!-- ═══ 04 Для каждого: конец ═══ -->
 
         <!-- ═══ 05 Кто-то ищет: начало ═══ -->
-        <!-- Высота секции на прокрутку задана в CSS (.js .connects), пары сменяются в initConnects. Без JS пары стоят друг под другом -->
         <section
-          class="connects section-round relative bg-white text-ink"
+          class="connects section-round relative overflow-hidden bg-white text-ink"
           id="connects"
           data-theme="light"
-          data-connects
         >
-          <div class="connects__stage">
-            <div class="connects__inner container">
-              <div class="connects__heading">
-                <p class="section-label" data-reveal><span>05</span><span>TRADEGROUND CONNECTS</span></p>
-                <h2 class="connects__title section-title font-black uppercase" data-split>
-                  Кто-то ищет.<br />Кто-то предлагает
-                </h2>
-                <ul class="connects__icons flex" aria-hidden="true" data-reveal>
-                  <li>
-                    <svg class="icon" focusable="false"><use href="#i-click" /></svg>
-                  </li>
-                  <li>
-                    <svg class="icon" focusable="false"><use href="#i-chat" /></svg>
-                  </li>
-                  <li class="is-active">
-                    <svg class="icon" focusable="false"><use href="#i-translate" /></svg>
-                  </li>
-                </ul>
-              </div>
-              <!-- BACKEND: пары объявлений, шаблон — первая .match -->
-              <div class="connects__matches">
-                <div class="match match--1" data-match>
-                  <article class="match-card match-card--left">
-                    <header class="match-card__head">
-                      <img
-                        class="match-card__avatar"
-                        src="./img/connects/bike-sell-ava.webp"
-                        alt=""
-                        width="96"
-                        height="96"
-                        loading="lazy"
-                      />
-                      <div>
-                        <p class="match-card__role">Продавец</p>
-                        <h3 class="match-card__title font-semibold">Продаю велосипед</h3>
-                      </div>
-                      <p class="match-card__price font-semibold">166€</p>
-                    </header>
-                    <div class="match-card__meta">
-                      <p class="match-card__city">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin" /></svg>Hamburg
-                      </p>
+          <div class="connects__inner container">
+            <div class="connects__heading">
+              <p class="section-label" data-reveal><span>05</span><span>TRADEGROUND CONNECTS</span></p>
+              <h2 class="connects__title section-title font-black uppercase" data-split>
+                Кто-то ищет.<br />Кто-то предлагает
+              </h2>
+              <ul class="connects__icons flex" aria-hidden="true" data-reveal>
+                <li>
+                  <svg class="icon" focusable="false"><use href="#i-click" /></svg>
+                </li>
+                <li>
+                  <svg class="icon" focusable="false"><use href="#i-chat" /></svg>
+                </li>
+                <li class="is-active">
+                  <svg class="icon" focusable="false"><use href="#i-translate" /></svg>
+                </li>
+              </ul>
+            </div>
+            <!-- BACKEND: пары объявлений, шаблон — первая .match -->
+            <div class="connects__matches">
+              <div class="match match--1" data-match>
+                <article class="match-card match-card--left">
+                  <header class="match-card__head">
+                    <img
+                      class="match-card__avatar"
+                      src="./img/connects/bike-sell-ava.webp"
+                      alt=""
+                      width="96"
+                      height="96"
+                      loading="lazy"
+                    />
+                    <div>
+                      <p class="match-card__role">Продавец</p>
+                      <h3 class="match-card__title font-semibold">Продаю велосипед</h3>
                     </div>
-                    <div class="match-card__photo">
-                      <img
-                        src="./img/connects/bike-sell.webp"
-                        alt="Синий горный велосипед"
-                        width="686"
-                        height="420"
-                        loading="lazy"
-                      /><span class="match-card__badge font-semibold">Новое</span>
-                    </div>
-                    <p class="match-card__text">
-                      Надежный и&nbsp;стильный велосипед.<br />Идеален для города и&nbsp;путешествий!
+                    <p class="match-card__price font-semibold">166€</p>
+                  </header>
+                  <div class="match-card__meta">
+                    <p class="match-card__city">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin" /></svg>Hamburg
                     </p>
-                  </article>
-                  <article class="match-card match-card--right">
-                    <header class="match-card__head">
-                      <img
-                        class="match-card__avatar"
-                        src="./img/connects/bike-buy-ava.webp"
-                        alt=""
-                        width="96"
-                        height="96"
-                        loading="lazy"
-                      />
-                      <div>
-                        <p class="match-card__role">Покупатель</p>
-                        <h3 class="match-card__title font-semibold">Ищу велосипед</h3>
-                      </div>
-                    </header>
-                    <div class="match-card__meta">
-                      <p class="match-card__city">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin" /></svg>Hamburg
-                      </p>
-                    </div>
-                    <div class="match-card__photo">
-                      <img
-                        src="./img/connects/bike-buy.webp"
-                        alt="Зелёный горный велосипед"
-                        width="686"
-                        height="420"
-                        loading="lazy"
-                      />
-                    </div>
-                    <p class="match-card__text">Ищу надежный велосипед для города. Буду рада предложениям!</p>
-                  </article>
-                  <p class="match__result font-semibold uppercase">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-smile" /></svg>Покупка успешна!
+                  </div>
+                  <div class="match-card__photo">
+                    <img
+                      src="./img/connects/bike-sell.webp"
+                      alt="Синий горный велосипед"
+                      width="686"
+                      height="420"
+                      loading="lazy"
+                    /><span class="match-card__badge font-semibold">Новое</span>
+                  </div>
+                  <p class="match-card__text">
+                    Надежный и&nbsp;стильный велосипед.<br />Идеален для города и&nbsp;путешествий!
                   </p>
-                </div>
-                <div class="match match--2" data-match>
-                  <article class="match-card match-card--left">
-                    <header class="match-card__head">
-                      <img
-                        class="match-card__avatar"
-                        src="./img/connects/kitchen-ava.webp"
-                        alt=""
-                        width="96"
-                        height="96"
-                        loading="lazy"
-                      />
-                      <div>
-                        <p class="match-card__role">Клиент</p>
-                        <h3 class="match-card__title font-semibold">Нужен мастер для сборки кухни</h3>
-                      </div>
-                    </header>
-                    <div class="match-card__meta">
-                      <p class="match-card__city">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin" /></svg>Berlin
-                      </p>
+                </article>
+                <article class="match-card match-card--right">
+                  <header class="match-card__head">
+                    <img
+                      class="match-card__avatar"
+                      src="./img/connects/bike-buy-ava.webp"
+                      alt=""
+                      width="96"
+                      height="96"
+                      loading="lazy"
+                    />
+                    <div>
+                      <p class="match-card__role">Покупатель</p>
+                      <h3 class="match-card__title font-semibold">Ищу велосипед</h3>
                     </div>
-                    <div class="match-card__photo">
-                      <img
-                        src="./img/connects/kitchen.webp"
-                        alt="Кухня, которую нужно собрать"
-                        width="686"
-                        height="420"
-                        loading="lazy"
-                      /><span class="match-card__badge font-semibold">Нужно сегодня</span>
-                    </div>
-                    <p class="match-card__text">Ищу мастера для сборки кухни.<br />Нужен аккуратный монтаж.</p>
-                  </article>
-                  <article class="match-card match-card--right">
-                    <header class="match-card__head">
-                      <img
-                        class="match-card__avatar"
-                        src="./img/connects/master-ava.webp"
-                        alt=""
-                        width="96"
-                        height="96"
-                        loading="lazy"
-                      />
-                      <div>
-                        <p class="match-card__role">Мастер</p>
-                        <h3 class="match-card__title font-semibold">Собираю мебель</h3>
-                      </div>
-                    </header>
-                    <div class="match-card__meta">
-                      <p class="match-card__city">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin" /></svg>Berlin
-                        и&nbsp;рядом
-                      </p>
-                    </div>
-                    <div class="match-card__photo">
-                      <img
-                        src="./img/connects/master.webp"
-                        alt="Мастер собирает кухню"
-                        width="686"
-                        height="420"
-                        loading="lazy"
-                      />
-                    </div>
-                    <p class="match-card__text">
-                      Собираю кухни и&nbsp;мебель.<br />Выезжаю по&nbsp;Berlin и&nbsp;рядом.
+                  </header>
+                  <div class="match-card__meta">
+                    <p class="match-card__city">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin" /></svg>Hamburg
                     </p>
-                  </article>
-                  <p class="match__result font-semibold uppercase">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-smile" /></svg>Мастер найден!
-                  </p>
-                </div>
-                <div class="match match--3" data-match>
-                  <article class="match-card match-card--left">
-                    <header class="match-card__head">
-                      <img
-                        class="match-card__avatar"
-                        src="./img/connects/seeker-ava.webp"
-                        alt=""
-                        width="96"
-                        height="96"
-                        loading="lazy"
-                      />
-                      <div>
-                        <p class="match-card__role">Соискатель</p>
-                        <h3 class="match-card__title font-semibold">Ищу работу</h3>
-                      </div>
-                    </header>
-                    <div class="match-card__meta">
-                      <p class="match-card__city">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin" /></svg>Köln
-                      </p>
-                      <p class="match-card__date">2&nbsp;дня назад</p>
-                    </div>
-                    <div class="match-card__photo">
-                      <img
-                        src="./img/connects/seeker.webp"
-                        alt="Соискатель у Кёльнского собора"
-                        width="686"
-                        height="420"
-                        loading="lazy"
-                      /><span class="match-card__badge font-semibold">Готов(а) начать</span>
-                    </div>
-                    <p class="match-card__text">Ищу работу в&nbsp;Köln.<br />Рассмотрю разные варианты занятости.</p>
-                  </article>
-                  <article class="match-card match-card--right">
-                    <header class="match-card__head">
-                      <img
-                        class="match-card__avatar"
-                        src="./img/connects/courier-ava.webp"
-                        alt=""
-                        width="96"
-                        height="96"
-                        loading="lazy"
-                      />
-                      <div>
-                        <p class="match-card__role">Работодатель</p>
-                        <h3 class="match-card__title font-semibold">Ищем курьера</h3>
-                      </div>
-                    </header>
-                    <div class="match-card__meta">
-                      <p class="match-card__city">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin" /></svg>Köln
-                      </p>
-                    </div>
-                    <div class="match-card__photo">
-                      <img
-                        src="./img/connects/courier.webp"
-                        alt="Курьер на велосипеде"
-                        width="686"
-                        height="420"
-                        loading="lazy"
-                      />
-                    </div>
-                    <p class="match-card__text">
-                      Ищем курьера в&nbsp;Köln. Предлагаем гибкий график и&nbsp;стабильную занятость.
-                    </p>
-                  </article>
-                  <p class="match__result font-semibold uppercase">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-smile" /></svg>Работа найдена!
-                  </p>
-                </div>
-              </div>
-              <div class="connects__bottom" data-reveal>
-                <p class="connects__text section-text">
-                  TRADEGROUND ОБЪЕДИНЯЕТ.<br />Людей, товары, услуги и&nbsp;возможности
+                  </div>
+                  <div class="match-card__photo">
+                    <img
+                      src="./img/connects/bike-buy.webp"
+                      alt="Зелёный горный велосипед"
+                      width="686"
+                      height="420"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p class="match-card__text">Ищу надежный велосипед для города. Буду рада предложениям!</p>
+                </article>
+                <p class="match__result font-semibold uppercase">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-smile" /></svg>Покупка успешна!
                 </p>
-                <p class="connects__note font-semibold uppercase">по&nbsp;всей Германии</p>
               </div>
+              <div class="match match--2" data-match>
+                <article class="match-card match-card--left">
+                  <header class="match-card__head">
+                    <img
+                      class="match-card__avatar"
+                      src="./img/connects/kitchen-ava.webp"
+                      alt=""
+                      width="96"
+                      height="96"
+                      loading="lazy"
+                    />
+                    <div>
+                      <p class="match-card__role">Клиент</p>
+                      <h3 class="match-card__title font-semibold">Нужен мастер для сборки кухни</h3>
+                    </div>
+                  </header>
+                  <div class="match-card__meta">
+                    <p class="match-card__city">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin" /></svg>Berlin
+                    </p>
+                  </div>
+                  <div class="match-card__photo">
+                    <img
+                      src="./img/connects/kitchen.webp"
+                      alt="Кухня, которую нужно собрать"
+                      width="686"
+                      height="420"
+                      loading="lazy"
+                    /><span class="match-card__badge font-semibold">Нужно сегодня</span>
+                  </div>
+                  <p class="match-card__text">Ищу мастера для сборки кухни.<br />Нужен аккуратный монтаж.</p>
+                </article>
+                <article class="match-card match-card--right">
+                  <header class="match-card__head">
+                    <img
+                      class="match-card__avatar"
+                      src="./img/connects/master-ava.webp"
+                      alt=""
+                      width="96"
+                      height="96"
+                      loading="lazy"
+                    />
+                    <div>
+                      <p class="match-card__role">Мастер</p>
+                      <h3 class="match-card__title font-semibold">Собираю мебель</h3>
+                    </div>
+                  </header>
+                  <div class="match-card__meta">
+                    <p class="match-card__city">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin" /></svg>Berlin
+                      и&nbsp;рядом
+                    </p>
+                  </div>
+                  <div class="match-card__photo">
+                    <img
+                      src="./img/connects/master.webp"
+                      alt="Мастер собирает кухню"
+                      width="686"
+                      height="420"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p class="match-card__text">Собираю кухни и&nbsp;мебель.<br />Выезжаю по&nbsp;Berlin и&nbsp;рядом.</p>
+                </article>
+                <p class="match__result font-semibold uppercase">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-smile" /></svg>Мастер найден!
+                </p>
+              </div>
+              <div class="match match--3" data-match>
+                <article class="match-card match-card--left">
+                  <header class="match-card__head">
+                    <img
+                      class="match-card__avatar"
+                      src="./img/connects/seeker-ava.webp"
+                      alt=""
+                      width="96"
+                      height="96"
+                      loading="lazy"
+                    />
+                    <div>
+                      <p class="match-card__role">Соискатель</p>
+                      <h3 class="match-card__title font-semibold">Ищу работу</h3>
+                    </div>
+                  </header>
+                  <div class="match-card__meta">
+                    <p class="match-card__city">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin" /></svg>Köln
+                    </p>
+                    <p class="match-card__date">2&nbsp;дня назад</p>
+                  </div>
+                  <div class="match-card__photo">
+                    <img
+                      src="./img/connects/seeker.webp"
+                      alt="Соискатель у Кёльнского собора"
+                      width="686"
+                      height="420"
+                      loading="lazy"
+                    /><span class="match-card__badge font-semibold">Готов(а) начать</span>
+                  </div>
+                  <p class="match-card__text">Ищу работу в&nbsp;Köln.<br />Рассмотрю разные варианты занятости.</p>
+                </article>
+                <article class="match-card match-card--right">
+                  <header class="match-card__head">
+                    <img
+                      class="match-card__avatar"
+                      src="./img/connects/courier-ava.webp"
+                      alt=""
+                      width="96"
+                      height="96"
+                      loading="lazy"
+                    />
+                    <div>
+                      <p class="match-card__role">Работодатель</p>
+                      <h3 class="match-card__title font-semibold">Ищем курьера</h3>
+                    </div>
+                  </header>
+                  <div class="match-card__meta">
+                    <p class="match-card__city">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin" /></svg>Köln
+                    </p>
+                  </div>
+                  <div class="match-card__photo">
+                    <img
+                      src="./img/connects/courier.webp"
+                      alt="Курьер на велосипеде"
+                      width="686"
+                      height="420"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p class="match-card__text">
+                    Ищем курьера в&nbsp;Köln. Предлагаем гибкий график и&nbsp;стабильную занятость.
+                  </p>
+                </article>
+                <p class="match__result font-semibold uppercase">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-smile" /></svg>Работа найдена!
+                </p>
+              </div>
+            </div>
+            <div class="connects__bottom" data-reveal>
+              <p class="connects__text section-text">
+                TRADEGROUND ОБЪЕДИНЯЕТ.<br />Людей, товары, услуги и&nbsp;возможности
+              </p>
+              <p class="connects__note font-semibold uppercase">по&nbsp;всей Германии</p>
             </div>
           </div>
         </section>
@@ -1690,6 +1684,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
-    <script src="./js/scripts.js?v=6"></script>
+    <script src="./js/scripts.js?v=7"></script>
   </body>
 </html>

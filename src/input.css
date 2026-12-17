@@ -243,9 +243,7 @@
     line-height: 111%;
     white-space: nowrap;
     user-select: none;
-    transition:
-      color 0.5s ease 0.08s,
-      border-color 0.5s ease 0.08s;
+    transition: color 0.5s ease 0.08s;
   }
   .button-cta__arrow {
     width: 12px;
@@ -267,6 +265,7 @@
     --fill-o: 1;
   }
   .button-cta--lime {
+    border: 0; /* ЗАКАЗЧИК: при наведении меняется только фон, без рамки (17.12) */
     @apply bg-lime text-ink;
   }
   .button-cta--white {
@@ -280,11 +279,15 @@
     @apply border-white text-white;
   }
   @media (hover: hover) {
+    /* Капли закрыли кнопку — свой фон меняем на их цвет, иначе по краю просвечивает тонкая рамка старого цвета */
     .button-cta:hover {
-      transition-delay: 0.15s;
+      background-color: var(--fill);
+      transition:
+        color 0.5s ease 0.15s,
+        background-color 0s linear 0.75s;
     }
     .button-cta--lime:hover {
-      @apply border-ink text-white;
+      @apply text-white;
     }
     .button-cta--line:hover {
       @apply text-ink;
@@ -445,13 +448,7 @@
   /* ── Шапка ── */
   .header {
     @apply text-white;
-    transform: translateY(0);
-    transition:
-      transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-      color 0.3s ease;
-  }
-  .header--hidden {
-    transform: translateY(-100%);
+    transition: color 0.3s ease;
   }
   /* Подложка шапки — слоями, чтобы цвет менялся через opacity */
   .header::before,
@@ -512,6 +509,7 @@
   }
   @media (hover: hover) {
     .header--light .header__button:hover {
+      background-color: var(--fill);
       @apply text-ink;
     }
   }
@@ -2101,83 +2099,61 @@
   }
   @screen lg {
     .connects {
-      --k: var(--hu);
+      --k: var(--u);
     }
+    /* Пары — в потоке справа, заголовок и текст — поверх слева: в макете первая пара начинается на уровне заголовка */
     .connects__inner {
-      padding-block: calc(80 * var(--u));
+      position: relative;
+      padding-block: calc(298 * var(--u)) calc(50 * var(--u));
+    }
+    .connects__heading {
+      position: absolute;
+      z-index: 2;
+      top: calc(76 * var(--u));
     }
     .connects__title {
-      margin-top: calc(12 * var(--hu));
-      font-size: calc(106.8 * var(--hu));
+      margin-top: calc(12 * var(--u));
+      font-size: calc(106.8 * var(--u));
       line-height: 119%;
     }
     .connects__icons {
-      gap: calc(23 * var(--hu));
-      margin: calc(16 * var(--hu)) 0 0 calc(6 * var(--hu));
+      gap: calc(23 * var(--u));
+      margin: calc(16 * var(--u)) 0 0 calc(6 * var(--u));
     }
     .connects__icons li {
-      width: calc(62 * var(--hu));
-      height: calc(62 * var(--hu));
+      width: calc(62 * var(--u));
+      height: calc(62 * var(--u));
     }
     .connects__icons .icon {
-      width: calc(34 * var(--hu));
-      height: calc(34 * var(--hu));
+      width: calc(34 * var(--u));
+      height: calc(34 * var(--u));
     }
     .connects__matches {
+      gap: 0;
       justify-content: end;
+      margin: 0 calc(34 * var(--u)) 0 0; /* группа в макете 985–1783 */
+    }
+    .match {
+      height: calc(571 * var(--k)); /* шаг пар в макете, низ карточек заходит на следующую */
+    }
+    .connects__bottom {
+      position: absolute;
+      top: calc(812 * var(--u));
+      margin-top: 0;
     }
     .connects__text {
-      font-size: max(15px, calc(28 * var(--hu)));
+      font-size: max(15px, calc(28 * var(--u)));
     }
     .connects__note {
-      margin-top: calc(23 * var(--hu));
-      font-size: max(16px, calc(25 * var(--hu)));
+      margin-top: calc(23 * var(--u));
+      font-size: max(16px, calc(25 * var(--u)));
     }
   }
-  /* Смена пар прокруткой: экран закреплён (sticky), высота секции — запас прокрутки */
-  @media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
-    .js .connects {
-      height: 420svh;
-    }
-    .js .connects__stage {
-      position: sticky;
-      top: 0;
-      display: flex;
-      align-items: center;
-      height: 100svh;
-      overflow: hidden;
-      overflow: clip;
-    }
-    .js .connects__matches {
-      display: block;
-      width: calc(798 * var(--k));
-      height: calc(600 * var(--k));
-      margin-inline: auto;
-    }
-    .js .match {
-      position: absolute;
-      inset: 0;
-    }
+  /* До вылета пары скрыты (initConnects) */
+  @media (prefers-reduced-motion: no-preference) {
     .js .match-card,
     .js .match__result {
       opacity: 0;
-    }
-    @screen lg {
-      .js .connects__inner {
-        position: relative;
-        height: calc(1080 * var(--hu));
-        padding-block: calc(80 * var(--hu)) 0;
-      }
-      .js .connects__matches {
-        position: absolute;
-        right: max(calc(137 * var(--u)), calc((100% - 1646px) / 2)); /* группа в макете 985–1783 */
-        top: calc(342 * var(--hu));
-        margin: 0;
-      }
-      .js .connects__bottom {
-        position: absolute;
-        top: calc(809 * var(--hu));
-      }
     }
   }
 

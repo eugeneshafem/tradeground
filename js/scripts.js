@@ -5,8 +5,6 @@
   const CONFIG = {
     breakpointLg: 1000, // = lg в tailwind.config.js
     scrollDuration: 0.9, // с, прокрутка к якорю и наверх
-    headerHideFrom: 300, // px: выше этого шапка всегда видна
-    headerDelta: 6, // px: меньший сдвиг не считаем сменой направления
     letters: { duration: 1.6, stagger: 0.025, x: 30, ease: 'M0,0 C0.425,0.005 0,1 1,1' },
     reveal: { y: 60, duration: 1, stagger: 0.1, ease: 'power3.out' },
     // Разлёт карточек, цифры сняты с видео-примера: жизнь одной (с), пауза между вылетами (с), путь от и до,
@@ -23,7 +21,7 @@
     // Ускорение разлёта при скролле: +1 скорость на каждые 60 px/с, не больше +14, затухание (с)
     flyBoost: { per: 60, max: 14, fade: 0.25 },
     cityStagger: 0.07, // с, появление городов по очереди
-    matchShift: 420, // px макета: пары выезжают из-за края на 420 (кадр 1659-2)
+    match: { shift: 420, duration: 1.1, ease: 'power3.out' }, // пары: вылет с боков на 420px макета (кадр 1659-2)
     // Капли жидкой заливки — те же, что в Vimari: x, y, ширина, высота (%), задержка входа и выхода, длительность (с)
     blobs: [
       [50, 78, 24, 42, 0, 0.3, 0.6],
@@ -69,15 +67,17 @@
   }
 
   function scrollToY(target) {
+    // Шапка закреплена: секция встаёт под неё, а не за неё
+    const offsetY = typeof target === 'number' ? 0 : $('[data-header]')?.offsetHeight || 0;
     if (!hasGsap || typeof ScrollToPlugin === 'undefined' || isCalm) {
       const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo(0, y);
+      window.scrollTo(0, y - offsetY);
       return;
     }
     gsap.to(window, {
       duration: CONFIG.scrollDuration,
       ease: 'power3.inOut',
-      scrollTo: { y: target, autoKill: true },
+      scrollTo: { y: target, offsetY, autoKill: true },
     });
   }
 
@@ -97,18 +97,17 @@
     });
   }
 
-  /* ── Шапка: подложка, цвет над светлыми секциями, скрытие при прокрутке вниз ── */
+  /* ── Шапка: подложка и цвет над светлыми секциями ── */
+  // ЗАКАЗЧИК: шапка всегда на месте, при прокрутке не прячется (17.12)
   function initHeader() {
     const header = $('[data-header]');
     if (!header) return;
     const sections = $$('[data-theme]');
-    let last = window.scrollY;
     let isTicking = false;
 
     const update = () => {
       isTicking = false;
-      const y = window.scrollY;
-      header.classList.toggle('header__fixed', y > 3);
+      header.classList.toggle('header__fixed', window.scrollY > 3);
       const line = header.offsetHeight / 2;
       // Секции заходят друг на друга — берём последнюю, которая под шапкой
       const current = sections.filter((s) => {
@@ -116,10 +115,6 @@
         return box.top <= line && box.bottom > line;
       });
       header.classList.toggle('header--light', current[current.length - 1]?.dataset.theme === 'light');
-      if (Math.abs(y - last) < CONFIG.headerDelta) return;
-      const isBusy = header.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
-      header.classList.toggle('header--hidden', y > last && y > CONFIG.headerHideFrom && !isBusy);
-      last = y;
     };
     window.addEventListener(
       'scroll',
@@ -276,7 +271,7 @@
       syncGradient(heading);
       if (heading.closest('.hero')) return; // первый экран открывает initIntro
       lettersTimeline(heading, {
-        scrollTrigger: { trigger: heading, start: 'top 88%', toggleActions: 'restart none none reset' },
+        scrollTrigger: { trigger: heading, start: 'top 88%', once: true }, // ЗАКАЗЧИК: появление один раз (17.12)
       });
     });
     const sync = () => headings.forEach(syncGradient);
@@ -485,47 +480,22 @@
   }
 
   /* ── Пары «ищет — предлагает»: соединяются при прокрутке (кадры 1659-2 … 1659-1574) ── */
+  // ЗАКАЗЧИК: пары стоят друг за другом, вылет один раз слева и справа, без привязки к прокрутке (17.12)
   function initConnects() {
-    const section = $('[data-connects]');
-    if (!section || !hasGsap) return;
-    // Условие то же, что в CSS: на низком экране и при «меньше движения» пары стоят друг под другом
-    gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-height: 540px)', () => {
-      const matches = $$('[data-match]', section);
-      const unit = () => matches[0].offsetWidth / 798; // ширина пары в макете
-      const shift = (k) => () => k * unit();
-      const tl = gsap.timeline({
-        defaults: { ease: 'power2.out', duration: 1 },
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 45%',
-          end: 'bottom bottom',
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-        },
-      });
-      matches.forEach((match, i) => {
-        const at = i * 2.6;
-        const left = $('.match-card--left', match);
-        const right = $('.match-card--right', match);
-        const result = $('.match__result', match);
-        tl.fromTo(left, { x: shift(-CONFIG.matchShift), opacity: 0 }, { x: 0, opacity: 1 }, at)
-          .fromTo(right, { x: shift(CONFIG.matchShift), opacity: 0 }, { x: 0, opacity: 1 }, at)
-          .fromTo(
-            result,
-            { y: shift(24), scale: 0.9, opacity: 0 },
-            { y: 0, scale: 1, opacity: 1, duration: 0.6 },
-            at + 0.8,
-          );
-        if (i < matches.length - 1) {
-          tl.fromTo(
-            match,
-            { y: 0, opacity: 1 },
-            { y: shift(-160), opacity: 0, ease: 'power2.in', duration: 0.7 },
-            at + 2.1,
-          );
-        }
-      });
-      tl.to({}, { duration: 0.8 }); // последняя пара стоит, пока секция не уйдёт
+    if (!hasGsap || isCalm) return;
+    const { shift, duration, ease } = CONFIG.match;
+    $$('[data-match]').forEach((match) => {
+      const x = (shift * match.offsetWidth) / 798; // 798 — ширина пары в макете
+      gsap
+        .timeline({ scrollTrigger: { trigger: match, start: 'top 75%', once: true } })
+        .fromTo($('.match-card--left', match), { x: -x, opacity: 0 }, { x: 0, opacity: 1, duration, ease }, 0)
+        .fromTo($('.match-card--right', match), { x, opacity: 0 }, { x: 0, opacity: 1, duration, ease }, 0)
+        .fromTo(
+          $('.match__result', match),
+          { scale: 0.8, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.6)' },
+          duration * 0.65,
+        );
     });
   }
 
