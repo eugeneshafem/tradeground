@@ -1,0 +1,49 @@
+<!-- ═══ Футер: начало ═══ -->
+<footer class="footer relative text-white" data-theme="dark">
+  <button type="button" class="footer__up button-up hidden lg:flex" aria-label="Наверх" data-scroll-top>
+    <svg class="icon -rotate-90" aria-hidden="true" focusable="false"><use href="#i-arrow-line" /></svg>
+  </button>
+  <div class="footer__bg pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 999px)" srcset="./img/decor/footer-bg-mob.webp" />
+      <img src="./img/decor/footer-bg.webp" alt="" width="1920" height="1086" loading="lazy" />
+    </picture>
+  </div>
+  <div class="footer__inner container relative z-1">
+    <div class="footer__main flex flex-col items-center text-center">
+      <a class="footer__logo" href="{{home}}" aria-label="TradeGround — на главную" data-reveal>
+        <img src="./img/logo/logo.webp" alt="TradeGround" width="845" height="272" loading="lazy" />
+      </a>
+      <p class="footer__text font-semibold" data-reveal>Единая экосистема товаров, услуг и&nbsp;возможностей для жизни в&nbsp;Германии</p>
+      <ul class="footer__tags flex justify-center uppercase" data-reveal>
+        <li class="tag tag--lime">Telegram</li>
+        <li class="tag tag--lime">Marketplace</li>
+        <li class="tag tag--lime">Services</li>
+        <li class="tag tag--lime">Community</li>
+      </ul>
+      <div data-reveal>{{> button href="{{bot}}" class="button-cta--white" label="Присоединиться"}}</div>
+    </div>
+    <div class="footer__row flex flex-col lg:flex-row-reverse lg:items-end lg:justify-between">
+      <div class="footer__app flex lg:items-center">
+        <div class="footer__qr hidden lg:block"><img src="./img/decor/qr.webp" alt="QR-код: открыть TradeGround в Telegram" width="290" height="290" loading="lazy" /></div>
+        <div class="footer__app-text">
+          <p class="hidden font-bold uppercase leading-120 lg:block">TradeGround в&nbsp;вашем телефоне</p>
+          <p class="hidden text-14 leading-135 text-white/70 lg:block">Сканируйте QR-код, чтобы открыть<br />маркетплейс в&nbsp;Telegram.</p>
+          {{> button href="{{bot}}" class="button-cta--lime footer__app-button" label="Открыть в&nbsp;Telegram"}}
+        </div>
+      </div>
+      <nav aria-label="Меню в футере">
+        <ul class="menu footer-menu">
+          {{> menu}}
+          <!-- ЗАГЛУШКА: страницы политики пока нет -->
+          <li class="menu-item"><a href="#">Политика конфиденциальности</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__bottom flex flex-col items-center lg:flex-row-reverse lg:justify-between">
+      {{> socials}}
+      <p class="footer__copy font-semibold">© 2026 "Tradeground". Все права защищены</p>
+    </div>
+  </div>
+</footer>
+<!-- ═══ Футер: конец ═══ -->

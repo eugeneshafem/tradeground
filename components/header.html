@@ -1,0 +1,48 @@
+<!-- ═══ Шапка: начало ═══ -->
+<!-- СОСТОЯНИЕ (ставит JS): header__fixed — страница прокручена; header--light — шапка над светлой секцией (data-theme="light"); header--hidden — спрятана при прокрутке вниз -->
+<header class="header fixed left-0 top-0 z-100 w-full" data-header>
+  <div class="header__inner flex items-center justify-between">
+    <a class="header__logo" href="{{home}}" aria-label="TradeGround — на главную">
+      <img src="./img/logo/logo-mini.webp" alt="TradeGround" width="348" height="207" />
+    </a>
+    <nav class="header__nav hidden lg:block" aria-label="Главное меню">
+      <ul class="menu header-menu">
+        {{> menu}}
+      </ul>
+    </nav>
+    <div class="header__actions flex items-center">
+      <div class="hidden lg:block">{{> lang id="pc" icon="chevron" lang_label="Язык сайта"}}</div>
+      {{> button href="{{bot}}" class="button-cta--white header__button" label="<span class='lg:hidden'>Начать</span><span class='hidden lg:inline'>Открыть Marketplace</span>"}}
+      <button type="button" class="burger lg:hidden" aria-expanded="false" aria-controls="drawer" aria-label="Открыть меню" data-menu-open>
+        <span class="burger__lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- ═══ Шапка: конец ═══ -->
+
+<!-- ═══ Мобильное меню: начало ═══ -->
+<!-- СОСТОЯНИЕ: is-open — меню открыто, ставит JS -->
+<div class="drawer lg:hidden" id="drawer" role="dialog" aria-modal="true" aria-label="Меню" data-menu inert>
+  <div class="drawer__top header__inner flex items-center justify-between">
+    <a class="header__logo" href="{{home}}" aria-label="TradeGround — на главную">
+      <img src="./img/logo/logo-mini.webp" alt="TradeGround" width="348" height="207" />
+    </a>
+    <div class="header__actions flex items-center">
+      {{> button href="{{bot}}" class="button-cta--white header__button" label="Начать"}}
+      <button type="button" class="burger burger--close" aria-label="Закрыть меню" data-menu-close>
+        <span class="burger__lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="drawer__body">
+    <nav aria-label="Мобильное меню">
+      <ul class="menu drawer-menu">
+        {{> menu}}
+      </ul>
+    </nav>
+    {{> lang id="mob" icon="arrow" lang_label="Язык сайта в меню"}}
+  </div>
+  {{> socials}}
+</div>
+<!-- ═══ Мобильное меню: конец ═══ -->
