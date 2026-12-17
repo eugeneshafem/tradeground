@@ -997,6 +997,25 @@
     font-size: calc(12 * var(--m));
     line-height: 120%;
   }
+  /* ЗАКАЗЧИК: тёмно-зелёные через одну с белыми (17.12). По кругу места чередуются: тёмная, белая, тёмная…
+     Шаг очереди в JS нечётный, поэтому и вылетают цвета через один — при перестановке мест сохранять чередование */
+  .category-card--electronics,
+  .category-card--realty,
+  .category-card--business,
+  .category-card--services,
+  .category-card--kids,
+  .category-card--fashion {
+    @apply border-transparent text-white;
+    background: linear-gradient(120deg, theme('colors.olive.DEFAULT'), theme('colors.olive.light'));
+  }
+  .category-card--electronics .category-card__count,
+  .category-card--realty .category-card__count,
+  .category-card--business .category-card__count,
+  .category-card--services .category-card__count,
+  .category-card--kids .category-card__count,
+  .category-card--fashion .category-card__count {
+    @apply text-white;
+  }
   .category-card--auto {
     --x: calc(-21 * var(--m));
     --y: 115;
@@ -1049,13 +1068,13 @@
   }
   .category-card--fashion {
     --x: calc(-95 * var(--m));
-    --y: 225;
+    --y: 180;
     --r: 8deg;
   }
   .category-card--sport {
-    --x: calc(100% - 70 * var(--m));
-    --y: 235;
-    --r: -4deg;
+    --x: calc(100% - 65 * var(--m));
+    --y: 350;
+    --r: 4deg;
   }
   .category-card--beauty {
     --x: calc(-100 * var(--m));
@@ -1063,29 +1082,29 @@
     --r: -5deg;
   }
   .category-card--business {
-    --x: calc(100% - 65 * var(--m));
-    --y: 350;
+    --x: calc(105 * var(--m));
+    --y: 60;
     --r: 4deg;
   }
   .category-card--kids {
-    --x: calc(10 * var(--m));
-    --y: 510;
-    --r: -7deg;
-  }
-  .category-card--home {
     --x: calc(105 * var(--m));
     --y: 530;
     --r: -1deg;
   }
-  .category-card--services {
+  .category-card--home {
     --x: calc(200 * var(--m));
     --y: 505;
     --r: 6deg;
   }
+  .category-card--services {
+    --x: calc(100% - 70 * var(--m));
+    --y: 185;
+    --r: -4deg;
+  }
   .category-card--animals {
-    --x: calc(105 * var(--m));
-    --y: 60;
-    --r: 4deg;
+    --x: calc(10 * var(--m));
+    --y: 510;
+    --r: -7deg;
   }
   @screen lg {
     .one-place__bg::before {
@@ -1157,31 +1176,20 @@
       font-size: calc(20 * var(--k));
       letter-spacing: -0.02em;
     }
-    .category-card--electronics,
-    .category-card--fashion,
-    .category-card--services {
-      @apply text-white;
-      background: linear-gradient(120deg, theme('colors.olive.DEFAULT'), theme('colors.olive.light'));
-    }
-    .category-card--electronics .category-card__count,
-    .category-card--fashion .category-card__count,
-    .category-card--services .category-card__count {
-      @apply text-white;
-    }
     .category-card--auto {
       --x: 265;
       --y: 132;
       --r: -10.1deg;
     }
     .category-card--furniture {
-      --x: 595;
-      --y: 136;
-      --r: -10.7deg;
-    }
-    .category-card--electronics {
       --x: 1017;
       --y: 86;
       --r: 8.7deg;
+    }
+    .category-card--electronics {
+      --x: 595;
+      --y: 136;
+      --r: -10.7deg;
     }
     .category-card--realty {
       --x: 1352;
