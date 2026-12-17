@@ -531,9 +531,9 @@
       gsap.killTweensOf(content);
       gsap
         .timeline()
-        .to(content, { opacity: 0, y: -8, duration: 0.15, ease: 'power1.in' })
+        .to(content, { opacity: 0, y: -8, duration: 0.1, ease: 'power1.in' })
         .add(() => fill(button.dataset))
-        .fromTo(content, { y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' });
+        .fromTo(content, { y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power3.out' });
     };
     cities.forEach((button) => {
       button.addEventListener('click', () => select(button));
