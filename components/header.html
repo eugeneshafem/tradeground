@@ -11,7 +11,7 @@
       </ul>
     </nav>
     <div class="header__actions flex items-center">
-      <div class="hidden lg:block">{{> lang id="pc" icon="chevron" lang_label="Язык сайта"}}</div>
+      <div class="hidden lg:block">{{> lang toggle_class="button-goo" id="pc" icon="chevron" lang_label="Язык сайта"}}</div>
       {{> button href="{{bot}}" class="button-cta--white header__button" label="<span class='lg:hidden'>Начать</span><span class='hidden lg:inline'>Открыть Marketplace</span>"}}
       <button type="button" class="burger lg:hidden" aria-expanded="false" aria-controls="drawer" aria-label="Открыть меню" data-menu-open>
         <span class="burger__lines" aria-hidden="true"></span>
@@ -41,7 +41,7 @@
         {{> menu}}
       </ul>
     </nav>
-    {{> lang id="mob" icon="arrow" lang_label="Язык сайта в меню"}}
+    {{> lang toggle_class="" id="mob" icon="arrow" lang_label="Язык сайта в меню"}}
   </div>
   {{> socials}}
 </div>

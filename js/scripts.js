@@ -409,12 +409,6 @@
     const title = $('.hero__title');
     if (title) gsap.set($$('.letter', title), { autoAlpha: 0 }); // иначе заголовок виден, пока уходит заставка
     const opening = gsap.timeline({ paused: true });
-    opening.fromTo(
-      '[data-header]',
-      { yPercent: -100 },
-      { yPercent: 0, duration: 1, ease: 'power3.out', clearProps: 'transform' },
-      0.2,
-    );
     if (hero) {
       opening
         .fromTo('[data-hero-bg]', { scale: 1.2 }, { scale: 1, duration: 1.5, ease: 'glide' }, 0)

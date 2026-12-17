@@ -60,8 +60,8 @@
       })(document.documentElement);
     </script>
 
-    <link rel="preload" href="./css/style.css?v=7" as="style" />
-    <link rel="stylesheet" type="text/css" href="./css/style.css?v=7" />
+    <link rel="preload" href="./css/style.css?v=8" as="style" />
+    <link rel="stylesheet" type="text/css" href="./css/style.css?v=8" />
   </head>
   <body>
     <!-- Иконки: один спрайт на страницу, вставка — <svg class="icon"><use href="#i-имя" /></svg> -->
@@ -172,7 +172,12 @@
             <div class="hidden lg:block">
               <!-- BACKEND: адреса этой же страницы на других языках. ЗАГЛУШКА: EN и DE — переводов пока нет -->
               <nav class="lang-switch" aria-label="Язык сайта" data-lang>
-                <button type="button" class="sub-menu-toggle" aria-expanded="false" aria-controls="lang-list-pc">
+                <button
+                  type="button"
+                  class="sub-menu-toggle button-goo"
+                  aria-expanded="false"
+                  aria-controls="lang-list-pc"
+                >
                   <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false">
                     <use href="#i-globe" />
                   </svg>
@@ -183,10 +188,21 @@
                 </button>
                 <ul class="menu lang-menu" id="lang-list-pc">
                   <li class="menu-item current-menu-item">
-                    <a href="./contacts.html" hreflang="ru" lang="ru" aria-current="true">RU</a>
+                    <a
+                      class="lang-menu__link button-goo"
+                      href="./contacts.html"
+                      hreflang="ru"
+                      lang="ru"
+                      aria-current="true"
+                      >RU</a
+                    >
                   </li>
-                  <li class="menu-item"><a href="#" hreflang="en" lang="en">EN</a></li>
-                  <li class="menu-item"><a href="#" hreflang="de" lang="de">DE</a></li>
+                  <li class="menu-item">
+                    <a class="lang-menu__link button-goo" href="#" hreflang="en" lang="en">EN</a>
+                  </li>
+                  <li class="menu-item">
+                    <a class="lang-menu__link button-goo" href="#" hreflang="de" lang="de">DE</a>
+                  </li>
                 </ul>
               </nav>
             </div>
@@ -253,10 +269,10 @@
             </button>
             <ul class="menu lang-menu" id="lang-list-mob">
               <li class="menu-item current-menu-item">
-                <a href="./contacts.html" hreflang="ru" lang="ru" aria-current="true">RU</a>
+                <a class="lang-menu__link" href="./contacts.html" hreflang="ru" lang="ru" aria-current="true">RU</a>
               </li>
-              <li class="menu-item"><a href="#" hreflang="en" lang="en">EN</a></li>
-              <li class="menu-item"><a href="#" hreflang="de" lang="de">DE</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="en" lang="en">EN</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="de" lang="de">DE</a></li>
             </ul>
           </nav>
         </div>
@@ -509,7 +525,7 @@
 
     <!-- Жидкая заливка кнопок: один фильтр на страницу -->
     <svg class="goo-filter" aria-hidden="true" focusable="false">
-      <filter id="goo">
+      <filter id="goo" color-interpolation-filters="sRGB">
         <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
         <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" />
       </filter>
@@ -519,6 +535,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
-    <script src="./js/scripts.js?v=7"></script>
+    <script src="./js/scripts.js?v=8"></script>
   </body>
 </html>

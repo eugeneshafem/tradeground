@@ -1,13 +1,13 @@
 <!-- BACKEND: адреса этой же страницы на других языках. ЗАГЛУШКА: EN и DE — переводов пока нет -->
 <nav class="lang-switch" aria-label="{{lang_label}}" data-lang>
-  <button type="button" class="sub-menu-toggle" aria-expanded="false" aria-controls="lang-list-{{id}}">
+  <button type="button" class="sub-menu-toggle {{toggle_class}}" aria-expanded="false" aria-controls="lang-list-{{id}}">
     <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="#i-globe" /></svg>
     <span>RU</span>
     <svg class="icon lang-switch__chevron" aria-hidden="true" focusable="false"><use href="#i-{{icon}}" /></svg>
   </button>
   <ul class="menu lang-menu" id="lang-list-{{id}}">
-    <li class="menu-item current-menu-item"><a href="{{self}}" hreflang="ru" lang="ru" aria-current="true">RU</a></li>
-    <li class="menu-item"><a href="#" hreflang="en" lang="en">EN</a></li>
-    <li class="menu-item"><a href="#" hreflang="de" lang="de">DE</a></li>
+    <li class="menu-item current-menu-item"><a class="lang-menu__link {{toggle_class}}" href="{{self}}" hreflang="ru" lang="ru" aria-current="true">RU</a></li>
+    <li class="menu-item"><a class="lang-menu__link {{toggle_class}}" href="#" hreflang="en" lang="en">EN</a></li>
+    <li class="menu-item"><a class="lang-menu__link {{toggle_class}}" href="#" hreflang="de" lang="de">DE</a></li>
   </ul>
 </nav>

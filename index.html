@@ -60,8 +60,8 @@
       })(document.documentElement);
     </script>
 
-    <link rel="preload" href="./css/style.css?v=7" as="style" />
-    <link rel="stylesheet" type="text/css" href="./css/style.css?v=7" />
+    <link rel="preload" href="./css/style.css?v=8" as="style" />
+    <link rel="stylesheet" type="text/css" href="./css/style.css?v=8" />
     <link rel="preload" as="image" href="./img/decor/devices.webp" media="(min-width: 1000px)" fetchpriority="high" />
   </head>
   <body>
@@ -269,7 +269,12 @@
             <div class="hidden lg:block">
               <!-- BACKEND: адреса этой же страницы на других языках. ЗАГЛУШКА: EN и DE — переводов пока нет -->
               <nav class="lang-switch" aria-label="Язык сайта" data-lang>
-                <button type="button" class="sub-menu-toggle" aria-expanded="false" aria-controls="lang-list-pc">
+                <button
+                  type="button"
+                  class="sub-menu-toggle button-goo"
+                  aria-expanded="false"
+                  aria-controls="lang-list-pc"
+                >
                   <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false">
                     <use href="#i-globe" />
                   </svg>
@@ -280,10 +285,21 @@
                 </button>
                 <ul class="menu lang-menu" id="lang-list-pc">
                   <li class="menu-item current-menu-item">
-                    <a href="./index.html" hreflang="ru" lang="ru" aria-current="true">RU</a>
+                    <a
+                      class="lang-menu__link button-goo"
+                      href="./index.html"
+                      hreflang="ru"
+                      lang="ru"
+                      aria-current="true"
+                      >RU</a
+                    >
                   </li>
-                  <li class="menu-item"><a href="#" hreflang="en" lang="en">EN</a></li>
-                  <li class="menu-item"><a href="#" hreflang="de" lang="de">DE</a></li>
+                  <li class="menu-item">
+                    <a class="lang-menu__link button-goo" href="#" hreflang="en" lang="en">EN</a>
+                  </li>
+                  <li class="menu-item">
+                    <a class="lang-menu__link button-goo" href="#" hreflang="de" lang="de">DE</a>
+                  </li>
                 </ul>
               </nav>
             </div>
@@ -350,10 +366,10 @@
             </button>
             <ul class="menu lang-menu" id="lang-list-mob">
               <li class="menu-item current-menu-item">
-                <a href="./index.html" hreflang="ru" lang="ru" aria-current="true">RU</a>
+                <a class="lang-menu__link" href="./index.html" hreflang="ru" lang="ru" aria-current="true">RU</a>
               </li>
-              <li class="menu-item"><a href="#" hreflang="en" lang="en">EN</a></li>
-              <li class="menu-item"><a href="#" hreflang="de" lang="de">DE</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="en" lang="en">EN</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="de" lang="de">DE</a></li>
             </ul>
           </nav>
         </div>
@@ -410,7 +426,7 @@
                 <li class="tag">Telegram App</li>
               </ul>
               <a
-                class="hero__down button-round"
+                class="hero__down button-round button-goo"
                 href="#about"
                 aria-label="К следующему экрану"
                 data-smooth
@@ -693,11 +709,11 @@
                 </li>
               </ol>
               <div class="telegram__nav hidden lg:flex" data-reveal>
-                <button type="button" class="button-round" aria-label="Предыдущий шаг" data-steps-prev>
+                <button type="button" class="button-round button-goo" aria-label="Предыдущий шаг" data-steps-prev>
                   <svg class="icon rotate-180" aria-hidden="true" focusable="false"><use href="#i-arrow-line" /></svg>
                 </button>
                 <p class="telegram__counter" aria-live="polite"><span data-steps-current>1</span> / 3</p>
-                <button type="button" class="button-round" aria-label="Следующий шаг" data-steps-next>
+                <button type="button" class="button-round button-goo" aria-label="Следующий шаг" data-steps-next>
                   <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-line" /></svg>
                 </button>
               </div>
@@ -749,7 +765,11 @@
         <!-- ═══ 03 Telegram: конец ═══ -->
 
         <!-- ═══ 04 Для каждого: начало ═══ -->
-        <section class="audience relative overflow-hidden bg-night text-white" id="business" data-theme="dark">
+        <section
+          class="audience relative overflow-hidden overflow-clip bg-night text-white"
+          id="business"
+          data-theme="dark"
+        >
           <div class="glow audience__glow pointer-events-none" aria-hidden="true"><span class="glow__spot"></span></div>
           <div class="glow glow--reverse audience__glow audience__glow--right pointer-events-none" aria-hidden="true">
             <span class="glow__spot"></span>
@@ -869,11 +889,7 @@
         <!-- ═══ 04 Для каждого: конец ═══ -->
 
         <!-- ═══ 05 Кто-то ищет: начало ═══ -->
-        <section
-          class="connects section-round relative overflow-hidden bg-white text-ink"
-          id="connects"
-          data-theme="light"
-        >
+        <section class="connects section-round relative bg-white text-ink" id="connects" data-theme="light">
           <div class="connects__inner container">
             <div class="connects__heading">
               <p class="section-label" data-reveal><span>05</span><span>TRADEGROUND CONNECTS</span></p>
@@ -881,13 +897,13 @@
                 Кто-то ищет.<br />Кто-то предлагает
               </h2>
               <ul class="connects__icons flex" aria-hidden="true" data-reveal>
-                <li>
+                <li class="button-goo">
                   <svg class="icon" focusable="false"><use href="#i-click" /></svg>
                 </li>
-                <li>
+                <li class="button-goo">
                   <svg class="icon" focusable="false"><use href="#i-chat" /></svg>
                 </li>
-                <li class="is-active">
+                <li class="button-goo">
                   <svg class="icon" focusable="false"><use href="#i-translate" /></svg>
                 </li>
               </ul>
@@ -1103,11 +1119,13 @@
                 </p>
               </div>
             </div>
-            <div class="connects__bottom" data-reveal>
-              <p class="connects__text section-text">
-                TRADEGROUND ОБЪЕДИНЯЕТ.<br />Людей, товары, услуги и&nbsp;возможности
-              </p>
-              <p class="connects__note font-semibold uppercase">по&nbsp;всей Германии</p>
+            <div class="connects__bottom">
+              <div class="connects__pin" data-reveal>
+                <p class="connects__text section-text">
+                  TRADEGROUND ОБЪЕДИНЯЕТ.<br />Людей, товары, услуги и&nbsp;возможности
+                </p>
+                <p class="connects__note font-semibold uppercase">по&nbsp;всей Германии</p>
+              </div>
             </div>
           </div>
         </section>
@@ -1673,7 +1691,7 @@
 
     <!-- Жидкая заливка кнопок: один фильтр на страницу -->
     <svg class="goo-filter" aria-hidden="true" focusable="false">
-      <filter id="goo">
+      <filter id="goo" color-interpolation-filters="sRGB">
         <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
         <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" />
       </filter>
@@ -1684,6 +1702,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
-    <script src="./js/scripts.js?v=7"></script>
+    <script src="./js/scripts.js?v=8"></script>
   </body>
 </html>
