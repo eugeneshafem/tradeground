@@ -830,7 +830,11 @@
   .preloader__glow {
     width: min(1140px, 150vw);
     aspect-ratio: 1;
-    animation-duration: 5s;
+    /* ЗАКАЗЧИК: свечение стоит за логотипом и «дышит», по кругу не ходит (17.12) */
+    animation: glow-breathe 0.8s ease-in-out infinite alternate;
+  }
+  .preloader__glow .glow__spot {
+    transform: none;
   }
   .preloader__logo {
     position: relative;
@@ -2335,9 +2339,20 @@
     transition: transform 0.3s ease;
   }
   @media (max-width: 999px) {
+    /* Тёмная обводка 2px, у активной — 3px и ореол 30px (делим на scale) */
+    .map-city__dot {
+      box-shadow: 0 0 0 2px theme('colors.ink.DEFAULT');
+    }
     .map-city.is-active .map-city__dot {
       transform: scale(1.75);
-      outline: 4px solid theme('colors.lime.DEFAULT / 30%');
+      box-shadow:
+        0 0 0 1.7px theme('colors.ink.DEFAULT'),
+        0 0 0 4.6px theme('colors.lime.DEFAULT / 30%');
+    }
+    /* Эссен и Дуйсбург вплотную к соседям: точек в макете нет, показываем только выбранную, соседей на это время прячем */
+    .map-city--dot:not(.is-active),
+    .map__canvas:has(.map-city--dot.is-active) :is(.map-city--dortmund, .map-city--duesseldorf) {
+      visibility: hidden;
     }
   }
   .map-city.is-active .map-city__dot::before,
@@ -2410,6 +2425,10 @@
     --x: 32.76%;
     --y: 48.12%;
   }
+  .map-city--north {
+    --x: 41.61%;
+    --y: 23.77%;
+  }
   .city-card {
     display: flex;
     flex-direction: column;
@@ -2469,7 +2488,18 @@
       width: calc(10 * var(--u));
       height: calc(10 * var(--u));
       margin: calc(-5 * var(--u)) 0 0 calc(-5 * var(--u));
-      outline: calc(7 * var(--u)) solid theme('colors.lime.DEFAULT / 30%');
+    }
+    /* Ореол с тонкой обводкой, 24px (макет 2413-224, Map / pulse) */
+    .map-city--text::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: max(1px, var(--u)) solid theme('colors.lime.DEFAULT / 50%');
+      border-radius: 50%;
+      @apply bg-lime/30;
+    }
+    .map__dots {
+      filter: drop-shadow(0 0 calc(8 * var(--u)) theme('colors.lime.DEFAULT / 70%'));
     }
     .map-city__label {
       position: absolute;
@@ -3115,6 +3145,14 @@
 @keyframes float {
   50% {
     translate: 0 var(--float);
+  }
+}
+@keyframes glow-breathe {
+  from {
+    transform: scale(0.75);
+  }
+  to {
+    transform: scale(1.2);
   }
 }
 @keyframes rotations {
