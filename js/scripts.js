@@ -284,7 +284,10 @@
     if (!hasGsap || isCalm) return;
     const { y, duration, stagger, ease } = CONFIG.reveal;
     gsap.set('[data-reveal]', { y });
-    ScrollTrigger.batch('[data-reveal]', {
+    // data-reveal="now" — появляется сразу после загрузки, не дожидаясь прокрутки
+    const now = $$('[data-reveal="now"]');
+    if (now.length) gsap.to(now, { y: 0, opacity: 1, duration, stagger, ease, delay: 0.15 });
+    ScrollTrigger.batch('[data-reveal]:not([data-reveal="now"])', {
       start: 'top 92%',
       once: true,
       onEnter: (items) => gsap.to(items, { y: 0, opacity: 1, duration, stagger, ease, overwrite: true }),
@@ -531,9 +534,9 @@
       gsap.killTweensOf(content);
       gsap
         .timeline()
-        .to(content, { opacity: 0, y: -8, duration: 0.1, ease: 'power1.in' })
+        .to(content, { opacity: 0, y: -4, duration: 0.2, ease: 'power2.in' })
         .add(() => fill(button.dataset))
-        .fromTo(content, { y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power3.out' });
+        .fromTo(content, { y: 6 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' });
     };
     cities.forEach((button) => {
       button.addEventListener('click', () => select(button));
