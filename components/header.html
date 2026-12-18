@@ -24,6 +24,10 @@
 <!-- ═══ Мобильное меню: начало ═══ -->
 <!-- СОСТОЯНИЕ: is-open — меню открыто, ставит JS -->
 <div class="drawer lg:hidden" id="drawer" role="dialog" aria-modal="true" aria-label="Меню" data-menu inert>
+  <!-- Фон — то же видео, что на первом экране (мобильный файл); грузится при первом открытии меню, играет, пока меню открыто -->
+  <div class="drawer__media pointer-events-none" aria-hidden="true">
+    <video class="drawer__bg" muted playsinline loop preload="none" poster="./img/decor/hero-poster.webp" width="1280" height="720" data-src="./video/hero-mob.mp4" data-menu-video></video>
+  </div>
   <div class="drawer__top header__inner flex items-center justify-between">
     <a class="header__logo" href="{{home}}" aria-label="TradeGround — на главную">
       <img src="./img/logo/logo-mini.webp" alt="TradeGround" width="348" height="207" />

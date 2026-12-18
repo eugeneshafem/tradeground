@@ -135,7 +135,26 @@
     const open = $('[data-menu-open]');
     if (!menu || !open) return;
     const page = $('.global-wrapper');
+    // Видео в фоне: файл грузится при первом открытии, играет только пока меню открыто.
+    // «Меньше движения» и экономия трафика — остаётся постер
+    const video = $('video[data-menu-video]', menu);
+    const canPlay = video && !isCalm && !navigator.connection?.saveData;
+    let pauseTimer;
+    const playVideo = (isOpen) => {
+      if (!canPlay) return;
+      clearTimeout(pauseTimer);
+      if (!isOpen) {
+        pauseTimer = setTimeout(() => video.pause(), 600); // после того как меню уехало
+        return;
+      }
+      if (!video.src) {
+        video.muted = true; // без свойства Safari может не разрешить автозапуск
+        video.src = video.dataset.src;
+      }
+      video.play().catch(() => {}); // отказ в автозапуске (энергосбережение iPhone) — виден постер
+    };
     const toggle = (isOpen) => {
+      playVideo(isOpen);
       menu.classList.toggle('is-open', isOpen);
       menu.inert = !isOpen;
       open.setAttribute('aria-expanded', String(isOpen));
