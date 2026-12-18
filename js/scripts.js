@@ -1,14 +1,14 @@
 (() => {
   'use strict';
 
-  /* ── Настройки ── */
+  /* Settings */
   const CONFIG = {
-    breakpointLg: 1000, // = lg в tailwind.config.js
-    scrollDuration: 0.9, // с, прокрутка к якорю и наверх
+    breakpointLg: 1000, // = lg in tailwind.config.js
+    scrollDuration: 0.9, // s, scroll to anchor and to top
     letters: { duration: 1.6, stagger: 0.025, x: 30, ease: 'M0,0 C0.425,0.005 0,1 1,1' },
     reveal: { y: 60, duration: 1, stagger: 0.1, ease: 'power3.out' },
-    // Разлёт карточек, цифры сняты с видео-примера: жизнь одной (с), пауза между вылетами (с), путь от и до,
-    // масштаб у центра, размытие (px), шаг очереди по кругу. Видно сразу = life / gap: ПК 6 (ЗАКАЗЧИК: больше, чем в примере), мобильный 5
+    // Card fly-out, numbers taken from the reference video: life of one card (s), gap between launches (s), path from and to,
+    // scale at the centre, blur (px), queue step around the circle. Visible at once = life / gap: desktop 6 (CLIENT: more than in the reference), mobile 5
     fly: {
       life: { pc: 5.6, mob: 8 },
       gap: { pc: 0.93, mob: 1.5 },
@@ -18,11 +18,11 @@
       blur: 12,
       step: 5,
     },
-    // Ускорение разлёта при скролле: +1 скорость на каждые 60 px/с, не больше +14, затухание (с)
+    // Scroll speeds up the fly-out: +1 speed per 60 px/s, max +14, decay (s)
     flyBoost: { per: 60, max: 14, fade: 0.25 },
-    cityStagger: 0.07, // с, появление городов по очереди
-    match: { shift: 420, duration: 1.1, ease: 'power3.out' }, // пары: вылет с боков на 420px макета (кадр 1659-2)
-    // Капли жидкой заливки — те же, что в Vimari: x, y, ширина, высота (%), задержка входа и выхода, длительность (с)
+    cityStagger: 0.07, // s, cities appear one by one
+    match: { shift: 420, duration: 1.1, ease: 'power3.out' }, // pairs: fly in from the sides by 420px of the design (frame 1659-2)
+    // Gooey fill blobs (same as Vimari): x, y, width, height (%), in and out delay, duration (s)
     blobs: [
       [50, 78, 24, 42, 0, 0.3, 0.6],
       [80, 62, 14, 30, 0.03, 0.27, 0.6],
@@ -39,7 +39,7 @@
     fresh: (n) => `+${n} ${plural(n, 'новое', 'новых', 'новых')} за неделю`,
   };
 
-  /* ── Утилиты ── */
+  /* Utilities */
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const root = document.documentElement;
@@ -54,7 +54,7 @@
     return d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
   }
 
-  // Мобильные браузеры шлют resize при скрытии адресной строки — реагируем только на ширину
+  // Mobile browsers fire resize when the address bar hides — react to width only
   function onWidthChange(fn) {
     let width = window.innerWidth;
     let timer;
@@ -67,7 +67,7 @@
   }
 
   function scrollToY(target) {
-    // Шапка закреплена: секция встаёт под неё, а не за неё
+    // Header is fixed: the section stops below it, not behind it
     const offsetY = typeof target === 'number' ? 0 : $('[data-header]')?.offsetHeight || 0;
     if (!hasGsap || typeof ScrollToPlugin === 'undefined' || isCalm) {
       const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY;
@@ -77,11 +77,11 @@
     gsap.to(window, {
       duration: CONFIG.scrollDuration,
       ease: 'power3.inOut',
-      scrollTo: { y: target, offsetY, autoKill: false }, // autoKill на iPhone обрывал прокрутку сразу (кнопка «вниз»)
+      scrollTo: { y: target, offsetY, autoKill: false }, // autoKill stopped the scroll instantly on iPhone (down button)
     });
   }
 
-  /* ── Жидкая заливка кнопок ── */
+  /* Gooey button fill */
   function initGoo() {
     $$('.button-goo').forEach((button) => {
       const goo = document.createElement('span');
@@ -97,8 +97,8 @@
     });
   }
 
-  /* ── Шапка: подложка и цвет над светлыми секциями ── */
-  // ЗАКАЗЧИК: шапка всегда на месте, при прокрутке не прячется (17.12)
+  /* Header: backdrop and colour over light sections */
+  // CLIENT: header always visible, does not hide on scroll (17.12)
   function initHeader() {
     const header = $('[data-header]');
     if (!header) return;
@@ -109,7 +109,7 @@
       isTicking = false;
       header.classList.toggle('header__fixed', window.scrollY > 3);
       const line = header.offsetHeight / 2;
-      // Секции заходят друг на друга — берём последнюю, которая под шапкой
+      // Sections overlap — take the last one under the header
       const current = sections.filter((s) => {
         const box = s.getBoundingClientRect();
         return box.top <= line && box.bottom > line;
@@ -129,14 +129,14 @@
     update();
   }
 
-  /* ── Мобильное меню ── */
+  /* Mobile menu */
   function initMenu() {
     const menu = $('[data-menu]');
     const open = $('[data-menu-open]');
     if (!menu || !open) return;
     const page = $('.global-wrapper');
-    // Видео в фоне: файл грузится при первом открытии, играет только пока меню открыто.
-    // «Меньше движения» и экономия трафика — остаётся постер
+    // Background video: loads on first open, plays only while the menu is open.
+    // Reduced motion and data saver — poster only
     const video = $('video[data-menu-video]', menu);
     const canPlay = video && !isCalm && !navigator.connection?.saveData;
     let pauseTimer;
@@ -144,14 +144,14 @@
       if (!canPlay) return;
       clearTimeout(pauseTimer);
       if (!isOpen) {
-        pauseTimer = setTimeout(() => video.pause(), 600); // после того как меню уехало
+        pauseTimer = setTimeout(() => video.pause(), 600); // after the menu has slid away
         return;
       }
       if (!video.src) {
-        video.muted = true; // без свойства Safari может не разрешить автозапуск
+        video.muted = true; // without the property Safari may block autoplay
         video.src = video.dataset.src;
       }
-      video.play().catch(() => {}); // отказ в автозапуске (энергосбережение iPhone) — виден постер
+      video.play().catch(() => {}); // autoplay refused (iPhone low power mode) — poster stays
     };
     const toggle = (isOpen) => {
       playVideo(isOpen);
@@ -159,7 +159,7 @@
       menu.inert = !isOpen;
       open.setAttribute('aria-expanded', String(isOpen));
       document.body.classList.toggle('is-locked', isOpen);
-      // Фокус не уходит на страницу под меню; сама шапка и меню лежат внутри страницы, поэтому закрываем соседей
+      // Keep focus inside the menu; header and menu live inside the page, so siblings are made inert
       [...page.children].forEach((el) => el !== menu && (el.inert = isOpen));
       if (isOpen) $('[data-menu-close]', menu).focus({ preventScroll: true });
       else open.focus({ preventScroll: true });
@@ -176,7 +176,7 @@
     });
   }
 
-  /* ── Языки ── */
+  /* Languages */
   function initLang() {
     $$('[data-lang]').forEach((box) => {
       const button = $('.sub-menu-toggle', box);
@@ -195,7 +195,7 @@
     });
   }
 
-  /* ── Плавная прокрутка: якоря этой страницы, «наверх» ── */
+  /* Smooth scroll: anchors on this page, back to top */
   function initScroll() {
     document.addEventListener('click', (e) => {
       if (e.target.closest('[data-scroll-top]')) {
@@ -210,15 +210,15 @@
       history.pushState(null, '', link.hash);
       scrollToY(target);
     });
-    // ЗАГЛУШКА: ссылки href="#" никуда не ведут, страница не должна прыгать вверх
+    // STUB: href="#" links go nowhere, the page must not jump to the top
     document.addEventListener('click', (e) => {
       if (e.target.closest('a[href="#"]')) e.preventDefault();
     });
   }
 
-  /* ── Заголовки: появление по буквам ── */
+  /* Headings: letter-by-letter reveal */
   function splitHeading(heading) {
-    // Не innerText: у скрытого до анимации заголовка он пустой
+    // Not innerText: it is empty while the heading is hidden before the animation
     const copy = heading.cloneNode(true);
     $$('br', copy).forEach((br) => br.replaceWith(' '));
     const label = copy.textContent.replace(/\s+/g, ' ').trim();
@@ -229,7 +229,7 @@
         return;
       }
       const parts = document.createDocumentFragment();
-      // Неразрывный пробел держит слова вместе, обычный — место переноса
+      // A non-breaking space keeps words together, a regular one is a line-break point
       node.textContent.split(/([ \n\t]+)/).forEach((word) => {
         if (!word.trim()) {
           if (word) parts.append(' ');
@@ -253,19 +253,19 @@
       node.replaceWith(parts);
     };
     walk(heading);
-    // Скринридер читает заголовок целиком, а не по буквам
+    // Screen readers read the whole heading, not letter by letter
     heading.setAttribute('aria-label', label);
     [...heading.children].forEach((el) => el.setAttribute('aria-hidden', 'true'));
     heading.classList.add('is-split');
     return width;
   }
 
-  // Градиент заголовка общий на всю ширину: каждой букве — её сдвиг от левого края
+  // One gradient across the heading width: each letter gets its offset from the left edge
   function syncGradient(heading) {
     if (!heading.classList.contains('heading-gradient')) return;
     const left = heading.getBoundingClientRect().left;
     const size = parseFloat(getComputedStyle(heading).fontSize);
-    heading.style.setProperty('--gw', `${(size * 2.3).toFixed(1)}px`); // 26% от 922 при кегле 106.8
+    heading.style.setProperty('--gw', `${(size * 2.3).toFixed(1)}px`); // 26% of 922 at 106.8 font size
     $$('.perspective', heading).forEach((el) => {
       el.style.setProperty('--lx', `${(el.getBoundingClientRect().left - left).toFixed(1)}px`);
     });
@@ -288,9 +288,9 @@
     headings.forEach((heading) => {
       splitHeading(heading);
       syncGradient(heading);
-      if (heading.closest('.hero')) return; // первый экран открывает initIntro
+      if (heading.closest('.hero')) return; // the hero is revealed by initIntro
       lettersTimeline(heading, {
-        scrollTrigger: { trigger: heading, start: 'top 88%', once: true }, // ЗАКАЗЧИК: появление один раз (17.12)
+        scrollTrigger: { trigger: heading, start: 'top 88%', once: true }, // CLIENT: reveal once (17.12)
       });
     });
     const sync = () => headings.forEach(syncGradient);
@@ -298,12 +298,12 @@
     onWidthChange(sync);
   }
 
-  /* ── Появление снизу ── */
+  /* Reveal from below */
   function initReveal() {
     if (!hasGsap || isCalm) return;
     const { y, duration, stagger, ease } = CONFIG.reveal;
     gsap.set('[data-reveal]', { y });
-    // data-reveal="now" — появляется сразу после загрузки, не дожидаясь прокрутки
+    // data-reveal="now" — reveals right after load, without waiting for scroll
     const now = $$('[data-reveal="now"]');
     if (now.length) gsap.to(now, { y: 0, opacity: 1, duration, stagger, ease, delay: 0.15 });
     ScrollTrigger.batch('[data-reveal]:not([data-reveal="now"])', {
@@ -313,9 +313,9 @@
     });
   }
 
-  /* ── Карточки категорий: рождаются у центра, растут и разлетаются за края ── */
-  // ЗАКАЗЧИК: вместо неподвижных карточек из макета — разлёт, как в видео-примере (17.12).
-  // Путь — луч от центра через место карточки в макете: distance 0 — центр, 1 — место из CSS
+  /* Category cards: born at the centre, grow and fly out past the edges */
+  // CLIENT: instead of static cards from the design — fly-out as in the reference video (17.12).
+  // Path is a ray from the centre through the card position in the design: distance 0 — centre, 1 — position from CSS
   function initFly() {
     const group = $('[data-fly-group]');
     if (!group || !hasGsap || isCalm) return;
@@ -323,7 +323,7 @@
     const scene = group.parentElement;
     const content = $('.one-place__content', scene);
     const ramp = (a, b, value) => gsap.utils.clamp(0, 1, (value - a) / (b - a));
-    group.classList.add('is-flying'); // на мобильном показывает все карточки, а не четыре
+    group.classList.add('is-flying'); // on mobile shows all cards, not four
     const cards = $$('[data-fly]', group).map((el) => ({ el }));
     let time = 0;
     let boost = 0;
@@ -338,14 +338,14 @@
         const rad = (angle * Math.PI) / 180;
         const w = el.offsetWidth / 2;
         const h = el.offsetHeight / 2;
-        // Поворот — вокруг левого верхнего угла (transform-origin в CSS): отсюда сдвиг до середины карточки
+        // Rotation is around the top-left corner (transform-origin in CSS): hence the offset to the card centre
         card.angle = angle;
         card.midX = w * Math.cos(rad) - h * Math.sin(rad);
         card.midY = w * Math.sin(rad) + h * Math.cos(rad);
         card.left = el.offsetLeft - centerX;
         card.top = el.offsetTop - centerY;
       });
-      // Соседние по кругу карточки вылетают не подряд, чтобы не накладывались
+      // Neighbouring cards do not launch in a row, so they do not overlap
       const turn = (c) => Math.atan2(c.top + c.midY, c.left + c.midX);
       [...cards]
         .sort((a, b) => turn(a) - turn(b))
@@ -374,8 +374,8 @@
     };
 
     const tick = (now, delta) => {
-      const dt = Math.min(delta, 100) / 1000; // после возврата на вкладку — без скачка
-      // Скролл в любую сторону разгоняет вылеты, после остановки скорость плавно возвращается
+      const dt = Math.min(delta, 100) / 1000; // no jump after returning to the tab
+      // Scrolling either way speeds up launches; after it stops the speed eases back
       const speed = dt ? Math.abs(window.scrollY - lastY) / dt : 0;
       lastY = window.scrollY;
       boost +=
@@ -391,7 +391,7 @@
     refresh();
     document.fonts.ready.then(refresh);
     onWidthChange(refresh);
-    // Вне экрана не считаем
+    // Skip when off-screen
     ScrollTrigger.create({
       trigger: scene,
       start: 'top bottom',
@@ -404,14 +404,14 @@
     });
   }
 
-  /* ── Видео первого экрана: файл по ширине, пауза вне экрана ── */
+  /* Hero video: file by width, paused off-screen */
   function initHeroVideo() {
     const video = $('video[data-hero-bg]');
-    // «Меньше движения» и экономия трафика — остаётся постер
+    // Reduced motion and data saver — poster only
     if (!video || isCalm || navigator.connection?.saveData) return;
-    video.muted = true; // без свойства (одного атрибута мало) Safari может не разрешить автозапуск
+    video.muted = true; // without the property (the attribute alone is not enough) Safari may block autoplay
     video.src = isDesktop() ? video.dataset.srcPc : video.dataset.srcMob;
-    // Отказ в автозапуске (режим энергосбережения iPhone) — не ошибка: виден постер
+    // Autoplay refused (iPhone low power mode) is not an error: the poster stays
     const play = () => video.play().catch(() => {});
     if (!('IntersectionObserver' in window)) {
       play();
@@ -420,7 +420,7 @@
     new IntersectionObserver(([entry]) => (entry.isIntersecting ? play() : video.pause())).observe(video);
   }
 
-  /* ── Заставка и открытие первого экрана ── */
+  /* Preloader and hero reveal */
   function initIntro() {
     const preloader = $('[data-preloader]');
     const hero = $('.hero');
@@ -429,7 +429,7 @@
       return;
     }
     const title = $('.hero__title');
-    if (title) gsap.set($$('.letter', title), { autoAlpha: 0 }); // иначе заголовок виден, пока уходит заставка
+    if (title) gsap.set($$('.letter', title), { autoAlpha: 0 }); // otherwise the heading shows while the preloader leaves
     const opening = gsap.timeline({ paused: true });
     if (hero) {
       opening
@@ -465,7 +465,7 @@
       .add(() => root.classList.remove('is-loading'));
   }
 
-  /* ── Шаги с телефонами ── */
+  /* Steps with phones */
   function initSteps() {
     $$('[data-steps]').forEach((box) => {
       const el = $('[data-steps-swiper]', box);
@@ -495,13 +495,13 @@
     });
   }
 
-  /* ── Пары «ищет — предлагает»: соединяются при прокрутке (кадры 1659-2 … 1659-1574) ── */
-  // ЗАКАЗЧИК: пары стоят друг за другом, вылет один раз слева и справа, без привязки к прокрутке (17.12)
+  /* Seeking / offering pairs (frames 1659-2 … 1659-1574) */
+  // CLIENT: pairs stacked one after another, fly in once from left and right, not tied to scroll (17.12)
   function initConnects() {
     if (!hasGsap || isCalm) return;
     const { shift, duration, ease } = CONFIG.match;
     $$('[data-match]').forEach((match) => {
-      const x = (shift * match.offsetWidth) / 798; // 798 — ширина пары в макете
+      const x = (shift * match.offsetWidth) / 798; // 798 — pair width in the design
       gsap
         .timeline({ scrollTrigger: { trigger: match, start: isDesktop() ? 'top 75%' : 'top 95%', once: true } })
         .fromTo($('.match-card--left', match), { x: -x, opacity: 0 }, { x: 0, opacity: 1, duration, ease }, 0)
@@ -515,7 +515,7 @@
     });
   }
 
-  /* ── Карта: города и карточка ── */
+  /* Map: cities and card */
   function initMap() {
     const box = $('[data-map]');
     if (!box) return;
@@ -529,7 +529,7 @@
       $('[data-city-new]', box).textContent = TEXT.fresh(Number(fresh));
     };
     const chips = $('.germany__chips', box);
-    // Мобильный: ряд кнопок городов прокручивается к выбранной, чтобы было видно, что выбрано
+    // Mobile: the city chips row scrolls to the selected one so the choice is visible
     const showChip = (city) => {
       const chip = chips && $(`.city-chip[data-city="${city}"]`, chips);
       if (!chip || !chips.offsetParent) return;
@@ -563,7 +563,7 @@
       button.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && select(button));
     });
 
-    // Точки и кнопки появляются по очереди, быстро
+    // Dots and chips appear one by one, quickly
     if (!hasGsap || isCalm) return;
     const trigger = { trigger: $('.map', box), start: isDesktop() ? 'top 65%' : 'top 90%', once: true };
     const pins = $$('.map-city', box);
@@ -584,7 +584,7 @@
     });
   }
 
-  /* ── Запуск ── */
+  /* Init */
   if (hasGsap) {
     gsap.registerPlugin(ScrollTrigger);
     if (typeof ScrollToPlugin !== 'undefined') gsap.registerPlugin(ScrollToPlugin);
