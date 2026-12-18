@@ -72,15 +72,16 @@
       <!-- СОСТОЯНИЕ (ставит JS): header__fixed — страница прокручена; header--light — шапка над светлой секцией (data-theme="light") -->
       <header class="header fixed left-0 top-0 z-100 w-full" data-header>
         <div class="header__inner flex items-center justify-between">
-          <a class="header__logo" href="./" aria-label="TradeGround — на главную">
+          <a class="header__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную">
             <img src="./img/logo/logo-mini.webp" alt="TradeGround" width="348" height="207" />
           </a>
           <nav class="header__nav hidden lg:block" aria-label="Главное меню">
             <ul class="menu header-menu">
               <!-- BACKEND: пункты меню. СОСТОЯНИЕ: current-menu-item + aria-current="page" — текущая страница -->
-              <li class="menu-item"><a href="./#about">О нас</a></li>
-              <li class="menu-item"><a href="./#marketplace">Marketplace</a></li>
-              <li class="menu-item"><a href="./#business">Для Бизнеса</a></li>
+              <!-- ЗАГЛУШКА: «О нас», «Marketplace», «Для Бизнеса» — отдельные страницы, будут сверстаны позже; пока href="#" -->
+              <li class="menu-item"><a href="#">О нас</a></li>
+              <li class="menu-item"><a href="#">Marketplace</a></li>
+              <li class="menu-item"><a href="#">Для Бизнеса</a></li>
               <li class="menu-item current-menu-item"><a href="./contacts.html" aria-current="page">Контакты</a></li>
             </ul>
           </nav>
@@ -122,7 +123,7 @@
           <video class="drawer__bg" muted playsinline loop preload="none" poster="./img/decor/hero-poster.webp" width="1280" height="720" data-src="./video/hero-mob.mp4" data-menu-video></video>
         </div>
         <div class="drawer__top header__inner flex items-center justify-between">
-          <a class="header__logo" href="./" aria-label="TradeGround — на главную">
+          <a class="header__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную">
             <img src="./img/logo/logo-mini.webp" alt="TradeGround" width="348" height="207" />
           </a>
           <div class="header__actions flex items-center">
@@ -139,9 +140,10 @@
           <nav aria-label="Мобильное меню">
             <ul class="menu drawer-menu">
               <!-- BACKEND: пункты меню. СОСТОЯНИЕ: current-menu-item + aria-current="page" — текущая страница -->
-              <li class="menu-item"><a href="./#about">О нас</a></li>
-              <li class="menu-item"><a href="./#marketplace">Marketplace</a></li>
-              <li class="menu-item"><a href="./#business">Для Бизнеса</a></li>
+              <!-- ЗАГЛУШКА: «О нас», «Marketplace», «Для Бизнеса» — отдельные страницы, будут сверстаны позже; пока href="#" -->
+              <li class="menu-item"><a href="#">О нас</a></li>
+              <li class="menu-item"><a href="#">Marketplace</a></li>
+              <li class="menu-item"><a href="#">Для Бизнеса</a></li>
               <li class="menu-item current-menu-item"><a href="./contacts.html" aria-current="page">Контакты</a></li>
             </ul>
           </nav>
@@ -294,7 +296,7 @@
         </div>
         <div class="footer__inner container relative z-1">
           <div class="footer__main flex flex-col items-center text-center">
-            <a class="footer__logo" href="./" aria-label="TradeGround — на главную" data-reveal>
+            <a class="footer__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную" data-reveal>
               <img src="./img/logo/logo.webp" alt="TradeGround" width="845" height="272" loading="lazy" />
             </a>
             <p class="footer__text font-semibold" data-reveal>Единая экосистема товаров, услуг и возможностей для жизни в Германии</p>
@@ -330,9 +332,10 @@
             <nav aria-label="Меню в футере">
               <ul class="menu footer-menu">
                 <!-- BACKEND: пункты меню. СОСТОЯНИЕ: current-menu-item + aria-current="page" — текущая страница -->
-                <li class="menu-item"><a href="./#about">О нас</a></li>
-                <li class="menu-item"><a href="./#marketplace">Marketplace</a></li>
-                <li class="menu-item"><a href="./#business">Для Бизнеса</a></li>
+                <!-- ЗАГЛУШКА: «О нас», «Marketplace», «Для Бизнеса» — отдельные страницы, будут сверстаны позже; пока href="#" -->
+                <li class="menu-item"><a href="#">О нас</a></li>
+                <li class="menu-item"><a href="#">Marketplace</a></li>
+                <li class="menu-item"><a href="#">Для Бизнеса</a></li>
                 <li class="menu-item current-menu-item"><a href="./contacts.html" aria-current="page">Контакты</a></li>
                 <!-- ЗАГЛУШКА: страницы политики пока нет -->
                 <li class="menu-item"><a href="#">Политика конфиденциальности</a></li>
