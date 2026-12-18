@@ -8,7 +8,7 @@
     letters: { duration: 1.6, stagger: 0.025, x: 30, ease: 'M0,0 C0.425,0.005 0,1 1,1' },
     reveal: { y: 60, duration: 1, stagger: 0.1, ease: 'power3.out' },
     // Card fly-out, numbers taken from the reference video: life of one card (s), gap between launches (s), path from and to,
-    // scale at the centre, blur (px), queue step around the circle. Visible at once = life / gap: desktop 6 (CLIENT: more than in the reference), mobile 5
+    // scale at the center, blur (px), queue step around the circle. Visible at once = life / gap: desktop 6 (CLIENT: more than in the reference), mobile 5
     fly: {
       life: { pc: 5.6, mob: 8 },
       gap: { pc: 0.93, mob: 1.5 },
@@ -97,7 +97,7 @@
     });
   }
 
-  /* Header: backdrop and colour over light sections */
+  /* Header: backdrop and color over light sections */
   // CLIENT: header always visible, does not hide on scroll (17.12)
   function initHeader() {
     const header = $('[data-header]');
@@ -313,9 +313,9 @@
     });
   }
 
-  /* Category cards: born at the centre, grow and fly out past the edges */
+  /* Category cards: born at the center, grow and fly out past the edges */
   // CLIENT: instead of static cards from the design — fly-out as in the reference video (17.12).
-  // Path is a ray from the centre through the card position in the design: distance 0 — centre, 1 — position from CSS
+  // Path is a ray from the center through the card position in the design: distance 0 — center, 1 — position from CSS
   function initFly() {
     const group = $('[data-fly-group]');
     if (!group || !hasGsap || isCalm) return;
@@ -338,14 +338,14 @@
         const rad = (angle * Math.PI) / 180;
         const w = el.offsetWidth / 2;
         const h = el.offsetHeight / 2;
-        // Rotation is around the top-left corner (transform-origin in CSS): hence the offset to the card centre
+        // Rotation is around the top-left corner (transform-origin in CSS): hence the offset to the card center
         card.angle = angle;
         card.midX = w * Math.cos(rad) - h * Math.sin(rad);
         card.midY = w * Math.sin(rad) + h * Math.cos(rad);
         card.left = el.offsetLeft - centerX;
         card.top = el.offsetTop - centerY;
       });
-      // Neighbouring cards do not launch in a row, so they do not overlap
+      // Neighboring cards do not launch in a row, so they do not overlap
       const turn = (c) => Math.atan2(c.top + c.midY, c.left + c.midX);
       [...cards]
         .sort((a, b) => turn(a) - turn(b))
