@@ -7,7 +7,7 @@
     <title>TradeGround — маркетплейс для жизни в Германии</title>
     <meta name="description" content="Товары, услуги и возможности в одном пространстве: объявления по всей Германии в Telegram и на сайте." />
     <link rel="canonical" href="https://tradeground.shafem.com/" />
-    <!-- BACKEND: адреса страницы на других языках — <link rel="alternate" hreflang="…">, когда появятся переводы -->
+    <!-- BACKEND: <link rel="alternate" hreflang="…"> for each language once translations exist -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="TradeGround — маркетплейс для жизни в Германии" />
     <meta property="og:description" content="Товары, услуги и возможности в одном пространстве: объявления по всей Германии в Telegram и на сайте." />
@@ -22,7 +22,7 @@
     <meta name="apple-mobile-web-app-title" content="TradeGround" />
     <link rel="manifest" href="./img/favicons/site.webmanifest" />
 
-    <!-- Состояния до первой отрисовки: js — анимации включены, is-loading — показать заставку -->
+    <!-- Before first paint: js — animations on, is-loading — show preloader -->
     <script>
       (function (root) {
         root.classList.add('js');
@@ -60,7 +60,7 @@
   </head>
   <body>
     <!-- Preloader: start -->
-    <!-- is-loading на <html> — заставка видна -->
+    <!-- is-loading on <html> — preloader visible -->
     <div class="preloader" data-preloader aria-hidden="true">
       <div class="glow preloader__glow"><span class="glow__spot"></span></div>
       <img class="preloader__logo" src="./img/logo/logo.webp" alt="" width="845" height="272" />
@@ -69,7 +69,7 @@
 
     <div class="global-wrapper flex min-h-screen flex-col justify-between overflow-clip">
       <!-- Header: start -->
-      <!-- header__fixed — прокручено, header--light — над светлой секцией (JS) -->
+      <!-- header__fixed — page scrolled, header--light — over a light section (JS) -->
       <header class="header fixed left-0 top-0 z-100 w-full" data-header>
         <div class="header__inner flex items-center justify-between">
           <a class="header__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную">
@@ -77,8 +77,7 @@
           </a>
           <nav class="header__nav hidden lg:block" aria-label="Главное меню">
             <ul class="menu header-menu">
-              <!-- BACKEND: пункты меню; current-menu-item + aria-current="page" — текущая страница -->
-              <!-- ЗАГЛУШКА: «О нас», «Marketplace», «Для Бизнеса» — отдельные страницы, будут сверстаны позже; пока href="#" -->
+              <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
               <li class="menu-item"><a href="#">О нас</a></li>
               <li class="menu-item"><a href="#">Marketplace</a></li>
               <li class="menu-item"><a href="#">Для Бизнеса</a></li>
@@ -87,7 +86,7 @@
           </nav>
           <div class="header__actions flex items-center">
             <div class="hidden lg:block">
-              <!-- BACKEND: адреса этой же страницы на других языках. ЗАГЛУШКА: UA, EN и DE — переводов пока нет -->
+              <!-- BACKEND: this page in other languages. STUB: no UA, EN, DE translations yet -->
               <nav class="lang-switch" aria-label="Язык сайта" data-lang>
                 <button type="button" class="sub-menu-toggle button-goo" aria-expanded="false" aria-controls="lang-list-pc">
                   <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=20#i-globe" /></svg>
@@ -116,9 +115,9 @@
       <!-- Header: end -->
 
       <!-- Mobile menu: start -->
-      <!-- is-open — меню открыто (JS) -->
+      <!-- is-open — menu open (JS) -->
       <div class="drawer lg:hidden" id="drawer" role="dialog" aria-modal="true" aria-label="Меню" data-menu inert>
-        <!-- Фон — то же видео, что на первом экране (мобильный файл); грузится при первом открытии меню, играет, пока меню открыто -->
+        <!-- Background: hero video (mobile file), loads on first open, plays while the menu is open -->
         <div class="drawer__media pointer-events-none" aria-hidden="true">
           <video class="drawer__bg" muted playsinline loop preload="none" poster="./img/decor/hero-poster.webp" width="1280" height="720" data-src="./video/hero-mob.mp4" data-menu-video></video>
         </div>
@@ -139,15 +138,14 @@
         <div class="drawer__body">
           <nav aria-label="Мобильное меню">
             <ul class="menu drawer-menu">
-              <!-- BACKEND: пункты меню; current-menu-item + aria-current="page" — текущая страница -->
-              <!-- ЗАГЛУШКА: «О нас», «Marketplace», «Для Бизнеса» — отдельные страницы, будут сверстаны позже; пока href="#" -->
+              <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
               <li class="menu-item"><a href="#">О нас</a></li>
               <li class="menu-item"><a href="#">Marketplace</a></li>
               <li class="menu-item"><a href="#">Для Бизнеса</a></li>
               <li class="menu-item"><a href="./contacts.html">Контакты</a></li>
             </ul>
           </nav>
-          <!-- BACKEND: адреса этой же страницы на других языках. ЗАГЛУШКА: UA, EN и DE — переводов пока нет -->
+          <!-- BACKEND: this page in other languages. STUB: no UA, EN, DE translations yet -->
           <nav class="lang-switch" aria-label="Язык сайта в меню" data-lang>
             <button type="button" class="sub-menu-toggle" aria-expanded="false" aria-controls="lang-list-mob">
               <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=20#i-globe" /></svg>
@@ -181,7 +179,7 @@
         <!-- Hero: start -->
         <section class="hero relative overflow-hidden bg-night-hero text-white lg:bg-night" id="hero" data-theme="dark">
           <div class="hero__media pointer-events-none absolute inset-0" aria-hidden="true">
-            <!-- Файл по ширине экрана подставляет initHeroVideo; до загрузки, без JS и при «меньше движения» — постер (первый кадр ролика) -->
+            <!-- initHeroVideo picks the file by screen width; poster (first frame) before load, without JS and with reduced motion -->
             <video class="hero__bg" muted playsinline loop preload="none" poster="./img/decor/hero-poster.webp" width="1280" height="720" data-src-pc="./video/hero.mp4" data-src-mob="./video/hero-mob.mp4" data-hero-bg></video>
           </div>
           <div class="hero__inner relative z-1">
@@ -231,7 +229,7 @@
                 </a>
               </div>
             </div>
-            <!-- BACKEND: категории и число объявлений. Расположение — модификатор category-card--…; без анимации на мобильном видны четыре (по макету), разлёт — initFly -->
+            <!-- BACKEND: categories and ad counts. Position — category-card--… modifier; on mobile without animation four are visible (per design); fly-out — initFly -->
             <div class="one-place__cards" data-fly-group>
               <article class="category-card category-card--auto" data-fly>
                 <img class="category-card__image" src="./img/categories/auto.webp" alt="" width="478" height="278" loading="lazy" />
@@ -319,7 +317,7 @@
                   <div class="swiper-slide"><img src="./img/phones/phone-3.webp" alt="Переписка с продавцом в Telegram" width="900" height="1475" loading="lazy" /></div>
                 </div>
               </div>
-              <!-- is-active — текущий шаг (JS) -->
+              <!-- is-active — current step (JS) -->
               <ol class="steps" data-reveal>
                 <li class="steps__item is-active">
                   <button type="button" class="steps__dot" aria-label="Шаг 1: Telegram Bot" aria-current="step"></button>
@@ -420,7 +418,7 @@
                     <p>Покупайте. Продавайте. Находите рядом.</p>
                     <p>Всё необходимое в вашем городе - с прямой связью через Telegram.</p>
                   </div>
-                  <!-- ЗАГЛУШКА: куда ведёт «Подробнее», в макете не указано, пока — бот -->
+                  <!-- STUB: «Подробнее» link not set in the design, bot for now -->
                   <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--lime audience-card__button" target="_blank" rel="noopener">
                     <span>Подробнее</span>
                     <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=20#i-arrow" /></svg>
@@ -526,7 +524,7 @@
                 </li>
               </ul>
             </div>
-            <!-- BACKEND: пары объявлений, шаблон — первая .match -->
+            <!-- BACKEND: ad pairs, template — first .match -->
             <div class="connects__matches">
               <div class="match match--1" data-match>
                 <article class="match-card match-card--left">
@@ -703,7 +701,7 @@
               <span>06</span>
               <span>ACROSS GERMANY</span>
             </h2>
-            <!-- BACKEND: города, data-ads — активные объявления, data-new — новые за неделю; is-active — выбранный город (JS) -->
+            <!-- BACKEND: cities, data-ads — active ads, data-new — new this week; is-active — selected city (JS) -->
             <div class="germany__chips lg:hidden">
               <ul class="flex">
                 <li>
@@ -982,13 +980,12 @@
             </div>
             <nav aria-label="Меню в футере">
               <ul class="menu footer-menu">
-                <!-- BACKEND: пункты меню; current-menu-item + aria-current="page" — текущая страница -->
-                <!-- ЗАГЛУШКА: «О нас», «Marketplace», «Для Бизнеса» — отдельные страницы, будут сверстаны позже; пока href="#" -->
+                <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
                 <li class="menu-item"><a href="#">О нас</a></li>
                 <li class="menu-item"><a href="#">Marketplace</a></li>
                 <li class="menu-item"><a href="#">Для Бизнеса</a></li>
                 <li class="menu-item"><a href="./contacts.html">Контакты</a></li>
-                <!-- ЗАГЛУШКА: страницы политики пока нет -->
+                <!-- STUB: no privacy policy page yet -->
                 <li class="menu-item"><a href="#">Политика конфиденциальности</a></li>
               </ul>
             </nav>
@@ -1013,7 +1010,7 @@
       <!-- Footer: end -->
     </div>
 
-    <!-- Жидкая заливка кнопок: один фильтр на страницу -->
+    <!-- Gooey button fill: one filter per page -->
     <svg class="goo-filter" aria-hidden="true" focusable="false">
       <filter id="goo" color-interpolation-filters="sRGB">
         <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
