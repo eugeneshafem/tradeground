@@ -49,17 +49,32 @@
 /* 3. База */
 @layer base {
   :root {
-    /* Единицы макета: 1px макета на этой ширине. Мобильный — от 375, ПК — от 1920 и не больше 1 */
+    /* Резиновые единицы — только для композиций (первый экран, сцены, карта). Остальное — px со ступенями, см. README «Размеры» */
     --m: clamp(0.85px, calc(100vw / 375), 1.7px);
     --u: 1px;
-    --round: calc(28 * var(--m)); /* скругление верха секций */
+    --round: 28px; /* скругление верха секций */
   }
   @screen lg {
     :root {
       --u: min(1px, calc(100vw / 1920));
       /* для экранов «ровно в окно» — ещё и от высоты, кадр макета 1920×1080 */
       --hu: min(1px, calc(100vw / 1920), calc(100svh / 1080));
-      --round: calc(100 * var(--u));
+      --round: 52px;
+    }
+  }
+  @screen xl {
+    :root {
+      --round: 68px;
+    }
+  }
+  @screen xxxl {
+    :root {
+      --round: 83px;
+    }
+  }
+  @media (min-width: 1920px) {
+    :root {
+      --round: 100px;
     }
   }
   html {
@@ -113,7 +128,23 @@
   }
   @screen lg {
     .container {
-      padding-inline: max(calc(103 * var(--u)), calc((100% - 1714px) / 2));
+      padding-inline: max(54px, calc((100% - 1714px) / 2));
+    }
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen xl {
+    .container {
+      padding-inline: max(70px, calc((100% - 1714px) / 2));
+    }
+  }
+  @screen xxxl {
+    .container {
+      padding-inline: max(86px, calc((100% - 1714px) / 2));
+    }
+  }
+  @media (min-width: 1920px) {
+    .container {
+      padding-inline: max(103px, calc((100% - 1714px) / 2));
     }
   }
 
@@ -152,17 +183,45 @@
   }
   @screen lg {
     .section-label {
-      font-size: max(14px, calc(22 * var(--u)));
+      font-size: 14px;
     }
     .section-label > span:first-child::after {
-      width: calc(46 * var(--u));
-      margin: 0 calc(20 * var(--u));
+      width: 24px;
+      margin: 0 10px;
+    }
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen xl {
+    .section-label {
+      font-size: 15px;
+    }
+    .section-label > span:first-child::after {
+      width: 31px;
+      margin: 0 14px;
+    }
+  }
+  @screen xxxl {
+    .section-label {
+      font-size: 18px;
+    }
+    .section-label > span:first-child::after {
+      width: 38px;
+      margin: 0 17px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .section-label {
+      font-size: 22px;
+    }
+    .section-label > span:first-child::after {
+      width: 46px;
+      margin: 0 20px;
     }
   }
 
   /* ── Заголовки и тексты секций ── */
   .section-title {
-    font-size: calc(36 * var(--m));
+    font-size: 36px;
     line-height: 100%;
   }
   .section-text {
@@ -176,10 +235,35 @@
   }
   @screen lg {
     .section-title {
-      font-size: calc(106.8 * var(--u));
+      font-size: 56px;
     }
     .section-text {
-      font-size: max(15px, calc(28 * var(--u)));
+      font-size: 15px;
+    }
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen xl {
+    .section-title {
+      font-size: 72px;
+    }
+    .section-text {
+      font-size: 19px;
+    }
+  }
+  @screen xxxl {
+    .section-title {
+      font-size: 89px;
+    }
+    .section-text {
+      font-size: 23px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .section-title {
+      font-size: 107px;
+    }
+    .section-text {
+      font-size: 28px;
     }
   }
   /* Градиент заголовка — первая четверть ширины. После разбивки на буквы (JS) градиент живёт в каждой букве со сдвигом --lx */
@@ -305,14 +389,44 @@
   }
   @screen lg {
     .button-cta {
-      min-height: max(40px, calc(56 * var(--u)));
-      padding: 8px max(14px, calc(20 * var(--u)));
-      font-size: max(14px, calc(18 * var(--u)));
-      gap: max(6px, calc(10 * var(--u)));
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 14px;
+      gap: 6px;
     }
     .button-cta__arrow {
-      width: max(12px, calc(16 * var(--u)));
-      height: max(12px, calc(16 * var(--u)));
+      width: 12px;
+      height: 12px;
+    }
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen xl {
+    .button-cta {
+      gap: 7px;
+    }
+  }
+  @screen xxxl {
+    .button-cta {
+      min-height: 47px;
+      padding: 8px 17px;
+      font-size: 15px;
+      gap: 8px;
+    }
+    .button-cta__arrow {
+      width: 13px;
+      height: 13px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .button-cta {
+      min-height: 56px;
+      padding: 8px 20px;
+      font-size: 18px;
+      gap: 10px;
+    }
+    .button-cta__arrow {
+      width: 16px;
+      height: 16px;
     }
   }
 
@@ -403,12 +517,39 @@
   }
   @screen lg {
     .button-round {
-      width: max(40px, calc(62 * var(--u)));
-      height: max(40px, calc(62 * var(--u)));
+      width: 40px;
+      height: 40px;
     }
     .button-round .icon {
-      width: max(16px, calc(24 * var(--u)));
-      height: max(16px, calc(24 * var(--u)));
+      width: 16px;
+      height: 16px;
+    }
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen xl {
+    .button-round {
+      width: 42px;
+      height: 42px;
+    }
+  }
+  @screen xxxl {
+    .button-round {
+      width: 52px;
+      height: 52px;
+    }
+    .button-round .icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .button-round {
+      width: 62px;
+      height: 62px;
+    }
+    .button-round .icon {
+      width: 24px;
+      height: 24px;
     }
   }
 
@@ -528,13 +669,58 @@
   }
   .header-menu {
     display: flex;
-    gap: calc(8 * var(--u));
+    gap: 8px;
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen lg {
+    .header-menu {
+      gap: 4px;
+    }
+  }
+  @screen xl {
+    .header-menu {
+      gap: 5px;
+    }
+  }
+  @screen xxxl {
+    .header-menu {
+      gap: 7px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .header-menu {
+      gap: 8px;
+    }
   }
   .header-menu > .menu-item > a {
     display: block;
-    padding: calc(12 * var(--u)) calc(20 * var(--u));
-    font-size: max(15px, calc(20 * var(--u)));
+    padding: 12px 20px;
+    font-size: 20px;
     line-height: 100%;
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen lg {
+    .header-menu > .menu-item > a {
+      padding: 6px 10px;
+      font-size: 15px;
+    }
+  }
+  @screen xl {
+    .header-menu > .menu-item > a {
+      padding: 8px 14px;
+    }
+  }
+  @screen xxxl {
+    .header-menu > .menu-item > a {
+      padding: 10px 17px;
+      font-size: 17px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .header-menu > .menu-item > a {
+      padding: 12px 20px;
+      font-size: 20px;
+    }
   }
   /* Линия под пунктом: текущая страница и наведение */
   .header-menu > .menu-item > a::after,
@@ -561,7 +747,7 @@
   }
   @screen lg {
     .header__nav {
-      padding-top: calc(4 * var(--u));
+      padding-top: 2.1px;
     }
     /* Меню — по центру экрана, как в макете */
     .header > .header__inner {
@@ -575,19 +761,75 @@
       justify-self: end;
     }
     .header__inner {
-      height: max(68px, calc(108 * var(--u)));
-      padding-inline: max(calc(96 * var(--u)), calc((100% - 1728px) / 2));
+      height: 68px;
+      padding-inline: max(50px, calc((100% - 1728px) / 2));
     }
     .header__logo img {
-      width: max(56px, calc(88 * var(--u)));
+      width: 56px;
     }
     .header__actions {
-      gap: max(12px, calc(24 * var(--u)));
+      gap: 13px;
     }
     .header__button {
-      min-height: max(42px, calc(56 * var(--u)));
-      padding: 4px max(14px, calc(20 * var(--u)));
-      font-size: max(14px, calc(18 * var(--u)));
+      min-height: 42px;
+      padding: 4px 14px;
+      font-size: 14px;
+    }
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen xl {
+    .header__nav {
+      padding-top: 2.7px;
+    }
+    .header__inner {
+      height: 73px;
+      padding-inline: max(65px, calc((100% - 1728px) / 2));
+    }
+    .header__logo img {
+      width: 60px;
+    }
+    .header__actions {
+      gap: 16px;
+    }
+  }
+  @screen xxxl {
+    .header__nav {
+      padding-top: 3.3px;
+    }
+    .header__inner {
+      height: 90px;
+      padding-inline: max(80px, calc((100% - 1728px) / 2));
+    }
+    .header__logo img {
+      width: 73px;
+    }
+    .header__actions {
+      gap: 20px;
+    }
+    .header__button {
+      min-height: 47px;
+      padding: 4px 17px;
+      font-size: 15px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .header__nav {
+      padding-top: 4px;
+    }
+    .header__inner {
+      height: 108px;
+      padding-inline: max(96px, calc((100% - 1728px) / 2));
+    }
+    .header__logo img {
+      width: 88px;
+    }
+    .header__actions {
+      gap: 24px;
+    }
+    .header__button {
+      min-height: 56px;
+      padding: 4px 20px;
+      font-size: 18px;
     }
   }
 
@@ -630,10 +872,31 @@
     @apply bg-white/8 font-semibold;
     box-shadow: inset 0 0 0 1px theme('colors.white / 12%'); /* не border: заливка должна закрыть и рамку */
     transition: color 0.5s ease 0.08s;
-    height: max(42px, calc(58 * var(--u)));
-    padding: 0 max(11px, calc(15 * var(--u)));
+    height: 58px;
+    padding: 0 15px;
     border-radius: 100px;
-    font-size: max(14px, calc(16 * var(--u)));
+    font-size: 16px;
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen lg {
+    .header .sub-menu-toggle {
+      height: 42px;
+      padding: 0 11px;
+      font-size: 14px;
+    }
+  }
+  @screen xxxl {
+    .header .sub-menu-toggle {
+      height: 48px;
+      padding: 0 13px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .header .sub-menu-toggle {
+      height: 58px;
+      padding: 0 15px;
+      font-size: 16px;
+    }
   }
   .header--light .sub-menu-toggle {
     @apply bg-ink/5;
@@ -1332,7 +1595,7 @@
   .telegram__phones {
     position: relative;
     overflow: hidden;
-    width: min(100%, calc(330 * var(--m)));
+    width: min(100%, 330px);
     margin-inline: auto;
   }
   .telegram__phones::before {
@@ -1345,7 +1608,7 @@
     background: radial-gradient(closest-side, theme('colors.lime.DEFAULT / 35%'), transparent);
   }
   .telegram__phones .swiper-slide img {
-    width: calc(290 * var(--m));
+    width: 290px;
     height: auto;
     margin-inline: auto;
   }
@@ -1471,17 +1734,17 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      width: calc(1920 * var(--u));
-      min-height: calc(1168 * var(--u));
-      padding: calc(74 * var(--u)) calc(103 * var(--u)) calc(71 * var(--u));
+      width: 1000px;
+      min-height: 608px;
+      padding: 39px 54px 37px;
     }
     .telegram__title {
-      margin-top: calc(48 * var(--u));
-      width: calc(922 * var(--u));
+      margin-top: 25px;
+      width: 480px;
     }
     .telegram__text {
-      margin-top: calc(8 * var(--u));
-      width: max(400px, calc(660 * var(--u)));
+      margin-top: 4px;
+      width: 400px;
     }
     .telegram__slider {
       position: absolute;
@@ -1495,9 +1758,9 @@
     }
     .telegram__phones {
       position: absolute;
-      left: calc(925 * var(--u));
-      top: calc(120 * var(--u));
-      width: calc(596 * var(--u));
+      left: 482px;
+      top: 63px;
+      width: 310px;
       margin: 0;
       overflow: visible;
     }
@@ -1512,16 +1775,16 @@
     }
     .steps {
       position: absolute;
-      left: calc(1543 * var(--u));
-      top: calc(89 * var(--u));
+      left: 804px;
+      top: 46px;
       display: block;
-      width: max(190px, calc(280 * var(--u)));
+      width: 190px;
       margin: 0;
     }
     .steps__item {
       position: relative;
       display: block;
-      height: calc(303 * var(--u));
+      height: 158px;
       min-height: 160px;
     }
     .steps__dot {
@@ -1529,28 +1792,28 @@
       z-index: 1; /* выше текста шага, иначе не нажимается */
       left: 0;
       top: 0;
-      width: calc(38 * var(--u));
-      height: calc(38 * var(--u));
+      width: 20px;
+      height: 20px;
       min-width: 24px;
       min-height: 24px;
       border-width: 1px;
       border-color: theme('colors.white');
     }
     .steps__dot::before {
-      inset: max(3px, calc(6 * var(--u)));
-      box-shadow: 0 calc(6 * var(--u)) calc(30 * var(--u)) theme('colors.lime.DEFAULT');
+      inset: 3.1px;
+      box-shadow: 0 3.1px 16px theme('colors.lime.DEFAULT');
     }
     .steps__dot::after {
       left: 50%;
-      top: calc(100% + 13 * var(--u));
+      top: calc(100% + 7px);
       width: 1px;
-      height: max(112px, calc(234 * var(--u)));
+      height: 122px;
       @apply bg-white/60;
     }
     .steps__text,
     .steps__item.is-active .steps__text {
       position: relative;
-      padding: calc(4 * var(--u)) 0 0 max(38px, calc(87 * var(--u)));
+      padding: 2.1px 0 0 45px;
       text-align: left;
       visibility: visible;
       opacity: 1;
@@ -1559,64 +1822,340 @@
     .steps__item:nth-child(n) .steps__number {
       left: 0;
       width: auto;
-      font-size: max(13px, calc(22 * var(--u)));
+      font-size: 13px;
       line-height: 136%;
     }
     .steps__title {
-      margin-top: calc(7 * var(--u));
-      font-size: max(15px, calc(24 * var(--u)));
+      margin-top: 3.6px;
+      font-size: 15px;
       white-space: nowrap;
     }
     .steps__description {
-      margin: calc(15 * var(--u)) 0 0;
+      margin: 8px 0 0;
       max-width: none;
-      font-size: max(14px, calc(24 * var(--u)));
+      font-size: 14px;
     }
     .telegram__nav {
       position: absolute;
-      left: calc(1558 * var(--u));
-      top: calc(1077 * var(--u));
+      left: 811px;
+      top: 561px;
       align-items: center;
-      width: max(160px, calc(245 * var(--u)));
+      width: 160px;
       justify-content: space-between;
       transform: translateY(-50%);
     }
     .telegram__counter {
-      font-size: max(14px, calc(24 * var(--u)));
+      font-size: 14px;
       opacity: 0.6;
     }
     .telegram__bottom {
-      margin-top: calc(60 * var(--u));
+      margin-top: 31px;
     }
     .features {
-      grid-template-columns: calc(261 * var(--u)) calc(294 * var(--u)) calc(260 * var(--u));
+      grid-template-columns: 136px 153px 135px;
       gap: 0;
-      margin-bottom: calc(48 * var(--u));
+      margin-bottom: 25px;
     }
     .features__item {
       display: block;
-      padding-right: calc(14 * var(--u));
+      padding-right: 7px;
     }
     .features__icon {
-      width: calc(60 * var(--u));
-      height: calc(67 * var(--u));
+      width: 31px;
+      height: 35px;
       min-width: 32px;
       min-height: 32px;
     }
     .features__icon--chat {
-      width: calc(50 * var(--u));
+      width: 26px;
     }
     .features__icon--translate {
-      width: calc(67 * var(--u));
+      width: 35px;
     }
     .features__title {
-      margin-top: calc(37 * var(--u));
-      font-size: max(15px, calc(24 * var(--u)));
+      margin-top: 19px;
+      font-size: 15px;
     }
     .features__text {
-      margin-top: calc(13 * var(--u));
-      font-size: max(14px, calc(24 * var(--u)));
+      margin-top: 7px;
+      font-size: 14px;
       opacity: 0.6;
+    }
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen xl {
+    .telegram__inner {
+      width: 1300px;
+      min-height: 791px;
+      padding: 50px 70px 48px;
+    }
+    .telegram__title {
+      margin-top: 33px;
+      width: 624px;
+    }
+    .telegram__text {
+      margin-top: 5px;
+      width: 447px;
+    }
+    .telegram__phones {
+      left: 626px;
+      top: 81px;
+      width: 404px;
+    }
+    .steps {
+      left: 1045px;
+      top: 60px;
+    }
+    .steps__item {
+      height: 205px;
+    }
+    .steps__dot {
+      width: 26px;
+      height: 26px;
+    }
+    .steps__dot::before {
+      inset: 4px;
+      box-shadow: 0 4px 20px theme('colors.lime.DEFAULT');
+    }
+    .steps__dot::after {
+      top: calc(100% + 9px);
+      height: 158px;
+    }
+    .steps__text,
+    .steps__item.is-active .steps__text {
+      padding: 2.7px 0 0 59px;
+    }
+    .steps__number,
+    .steps__item:nth-child(n) .steps__number {
+      font-size: 15px;
+    }
+    .steps__title {
+      margin-top: 5px;
+      font-size: 16px;
+    }
+    .steps__description {
+      margin: 10px 0 0;
+      font-size: 16px;
+    }
+    .telegram__nav {
+      left: 1055px;
+      top: 729px;
+      width: 166px;
+    }
+    .telegram__counter {
+      font-size: 16px;
+    }
+    .telegram__bottom {
+      margin-top: 41px;
+    }
+    .features {
+      grid-template-columns: 177px 199px 176px;
+      margin-bottom: 33px;
+    }
+    .features__item {
+      padding-right: 9px;
+    }
+    .features__icon {
+      width: 41px;
+      height: 45px;
+    }
+    .features__icon--chat {
+      width: 34px;
+    }
+    .features__icon--translate {
+      width: 45px;
+    }
+    .features__title {
+      margin-top: 25px;
+      font-size: 16px;
+    }
+    .features__text {
+      margin-top: 9px;
+      font-size: 16px;
+    }
+  }
+  @screen xxxl {
+    .telegram__inner {
+      width: 1600px;
+      min-height: 973px;
+      padding: 62px 86px 59px;
+    }
+    .telegram__title {
+      margin-top: 40px;
+      width: 768px;
+    }
+    .telegram__text {
+      margin-top: 7px;
+      width: 550px;
+    }
+    .telegram__phones {
+      left: 771px;
+      top: 100px;
+      width: 497px;
+    }
+    .steps {
+      left: 1286px;
+      top: 74px;
+      width: 233px;
+    }
+    .steps__item {
+      height: 253px;
+    }
+    .steps__dot {
+      width: 32px;
+      height: 32px;
+    }
+    .steps__dot::before {
+      inset: 5px;
+      box-shadow: 0 5px 25px theme('colors.lime.DEFAULT');
+    }
+    .steps__dot::after {
+      top: calc(100% + 11px);
+      height: 195px;
+    }
+    .steps__text,
+    .steps__item.is-active .steps__text {
+      padding: 3.3px 0 0 73px;
+    }
+    .steps__number,
+    .steps__item:nth-child(n) .steps__number {
+      font-size: 18px;
+    }
+    .steps__title {
+      margin-top: 6px;
+      font-size: 20px;
+    }
+    .steps__description {
+      margin: 13px 0 0;
+      font-size: 20px;
+    }
+    .telegram__nav {
+      left: 1298px;
+      top: 898px;
+      width: 204px;
+    }
+    .telegram__counter {
+      font-size: 20px;
+    }
+    .telegram__bottom {
+      margin-top: 50px;
+    }
+    .features {
+      grid-template-columns: 218px 245px 217px;
+      margin-bottom: 40px;
+    }
+    .features__item {
+      padding-right: 12px;
+    }
+    .features__icon {
+      width: 50px;
+      height: 56px;
+    }
+    .features__icon--chat {
+      width: 42px;
+    }
+    .features__icon--translate {
+      width: 56px;
+    }
+    .features__title {
+      margin-top: 31px;
+      font-size: 20px;
+    }
+    .features__text {
+      margin-top: 11px;
+      font-size: 20px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .telegram__inner {
+      width: 1920px;
+      min-height: 1168px;
+      padding: 74px 103px 71px;
+    }
+    .telegram__title {
+      margin-top: 48px;
+      width: 922px;
+    }
+    .telegram__text {
+      margin-top: 8px;
+      width: 660px;
+    }
+    .telegram__phones {
+      left: 925px;
+      top: 120px;
+      width: 596px;
+    }
+    .steps {
+      left: 1543px;
+      top: 89px;
+      width: 280px;
+    }
+    .steps__item {
+      height: 303px;
+    }
+    .steps__dot {
+      width: 38px;
+      height: 38px;
+    }
+    .steps__dot::before {
+      inset: 6px;
+      box-shadow: 0 6px 30px theme('colors.lime.DEFAULT');
+    }
+    .steps__dot::after {
+      top: calc(100% + 13px);
+      height: 234px;
+    }
+    .steps__text,
+    .steps__item.is-active .steps__text {
+      padding: 4px 0 0 87px;
+    }
+    .steps__number,
+    .steps__item:nth-child(n) .steps__number {
+      font-size: 22px;
+    }
+    .steps__title {
+      margin-top: 7px;
+      font-size: 24px;
+    }
+    .steps__description {
+      margin: 15px 0 0;
+      font-size: 24px;
+    }
+    .telegram__nav {
+      left: 1558px;
+      top: 1077px;
+      width: 245px;
+    }
+    .telegram__counter {
+      font-size: 24px;
+    }
+    .telegram__bottom {
+      margin-top: 60px;
+    }
+    .features {
+      grid-template-columns: 261px 294px 260px;
+      margin-bottom: 48px;
+    }
+    .features__item {
+      padding-right: 14px;
+    }
+    .features__icon {
+      width: 60px;
+      height: 67px;
+    }
+    .features__icon--chat {
+      width: 50px;
+    }
+    .features__icon--translate {
+      width: 67px;
+    }
+    .features__title {
+      margin-top: 37px;
+      font-size: 24px;
+    }
+    .features__text {
+      margin-top: 13px;
+      font-size: 24px;
     }
   }
 
@@ -1924,51 +2463,51 @@
   }
   @screen lg {
     .audience__glow {
-      left: calc(-620 * var(--u));
-      top: calc(-160 * var(--u));
-      width: calc(1300 * var(--u));
+      left: -323px;
+      top: -83px;
+      width: 677px;
     }
     .audience__glow--right {
       left: auto;
-      right: calc(-480 * var(--u));
+      right: -250px;
       top: auto;
-      bottom: calc(-260 * var(--u));
+      bottom: -135px;
     }
     .audience__inner {
-      padding-top: calc(94 * var(--u));
-      padding-bottom: calc(96 * var(--u) + var(--round));
+      padding-top: 49px;
+      padding-bottom: calc(50px + var(--round));
     }
     .audience .section-title {
-      margin-top: calc(48 * var(--u));
+      margin-top: 25px;
     }
     .audience__cards {
-      gap: calc(51 * var(--u));
-      margin-top: calc(48 * var(--u));
+      gap: 27px;
+      margin-top: 25px;
     }
     .audience-card {
-      --c: var(--u);
-      height: max(320px, calc(638 * var(--u)));
+      --c: 0.5px;
+      height: 332px;
       min-height: 0;
     }
     .audience-card__body {
-      padding: calc(30 * var(--u));
+      padding: 16px;
     }
     .audience-card__title {
-      font-size: max(22px, calc(45 * var(--u)));
+      font-size: 23px;
     }
     .audience-card__text {
-      max-width: max(210px, calc(363 * var(--u)));
-      margin-top: calc(26 * var(--u));
-      font-size: max(14px, calc(28 * var(--u)));
+      max-width: 210px;
+      margin-top: 14px;
+      font-size: 15px;
       line-height: 114%;
     }
     .audience-card__text--wide {
-      max-width: max(240px, calc(431 * var(--u)));
+      max-width: 240px;
     }
     .audience-card__button {
-      min-height: max(40px, calc(56 * var(--u)));
-      padding: 8px max(14px, calc(20 * var(--u)));
-      font-size: max(14px, calc(18 * var(--u)));
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 14px;
     }
     .stat-card--views {
       --float: calc(-14 * var(--c));
@@ -2008,6 +2547,143 @@
     }
     .stat-card--views .icon {
       @apply text-lime-bright;
+    }
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen xl {
+    .audience__glow {
+      left: -420px;
+      top: -108px;
+      width: 880px;
+    }
+    .audience__glow--right {
+      left: auto;
+      top: auto;
+      right: -325px;
+      bottom: -176px;
+    }
+    .audience__inner {
+      padding-top: 64px;
+      padding-bottom: calc(65px + var(--round));
+    }
+    .audience .section-title {
+      margin-top: 33px;
+    }
+    .audience__cards {
+      gap: 35px;
+      margin-top: 33px;
+    }
+    .audience-card {
+      --c: 0.7px;
+      height: 432px;
+    }
+    .audience-card__body {
+      padding: 20px;
+    }
+    .audience-card__title {
+      font-size: 30px;
+    }
+    .audience-card__text {
+      max-width: 246px;
+      margin-top: 18px;
+      font-size: 19px;
+    }
+    .audience-card__text--wide {
+      max-width: 292px;
+    }
+  }
+  @screen xxxl {
+    .audience__glow {
+      left: -517px;
+      top: -133px;
+      width: 1083px;
+    }
+    .audience__glow--right {
+      left: auto;
+      top: auto;
+      right: -400px;
+      bottom: -217px;
+    }
+    .audience__inner {
+      padding-top: 78px;
+      padding-bottom: calc(80px + var(--round));
+    }
+    .audience .section-title {
+      margin-top: 40px;
+    }
+    .audience__cards {
+      gap: 43px;
+      margin-top: 40px;
+    }
+    .audience-card {
+      --c: 0.8px;
+      height: 532px;
+    }
+    .audience-card__body {
+      padding: 25px;
+    }
+    .audience-card__title {
+      font-size: 38px;
+    }
+    .audience-card__text {
+      max-width: 303px;
+      margin-top: 22px;
+      font-size: 23px;
+    }
+    .audience-card__text--wide {
+      max-width: 359px;
+    }
+    .audience-card__button {
+      min-height: 47px;
+      padding: 8px 17px;
+      font-size: 15px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .audience__glow {
+      left: -620px;
+      top: -160px;
+      width: 1300px;
+    }
+    .audience__glow--right {
+      left: auto;
+      top: auto;
+      right: -480px;
+      bottom: -260px;
+    }
+    .audience__inner {
+      padding-top: 94px;
+      padding-bottom: calc(96px + var(--round));
+    }
+    .audience .section-title {
+      margin-top: 48px;
+    }
+    .audience__cards {
+      gap: 51px;
+      margin-top: 48px;
+    }
+    .audience-card {
+      --c: 1px;
+      height: 638px;
+    }
+    .audience-card__body {
+      padding: 30px;
+    }
+    .audience-card__title {
+      font-size: 45px;
+    }
+    .audience-card__text {
+      max-width: 363px;
+      margin-top: 26px;
+      font-size: 28px;
+    }
+    .audience-card__text--wide {
+      max-width: 431px;
+    }
+    .audience-card__button {
+      min-height: 56px;
+      padding: 8px 20px;
+      font-size: 18px;
     }
   }
 
@@ -2520,11 +3196,11 @@
   }
   @screen lg {
     .germany__inner {
-      padding-top: calc(32 * var(--u));
-      padding-bottom: calc(68 * var(--u) + var(--round));
+      padding-top: 17px;
+      padding-bottom: calc(35px + var(--round));
     }
     .germany__box {
-      margin-top: calc(30 * var(--u));
+      margin-top: 16px;
     }
     .map {
       height: calc(940 * var(--u));
@@ -2553,7 +3229,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      border: max(1px, var(--u)) solid theme('colors.lime.DEFAULT / 50%');
+      border: 1px solid theme('colors.lime.DEFAULT / 50%');
       border-radius: 50%;
       @apply bg-lime/30;
     }
@@ -2627,33 +3303,134 @@
     }
     .city-card {
       position: absolute;
-      left: calc(37 * var(--u));
-      bottom: calc(36 * var(--u));
-      width: max(230px, calc(345 * var(--u)));
+      left: 19px;
+      bottom: 19px;
+      width: 230px;
       margin: 0;
-      padding: calc(19 * var(--u)) calc(16 * var(--u));
-      border-radius: calc(22 * var(--u));
+      padding: 10px 8px;
+      border-radius: 11px;
       -webkit-backdrop-filter: blur(39px);
       backdrop-filter: blur(39px);
       @apply border border-white/10 bg-white/10;
     }
     .city-card__pin {
-      width: max(20px, calc(31 * var(--u)));
-      height: max(20px, calc(31 * var(--u)));
+      width: 20px;
+      height: 20px;
     }
     .city-card__name {
-      margin-top: calc(22 * var(--u));
-      font-size: max(16px, calc(24.6 * var(--u)));
+      margin-top: 11px;
+      font-size: 16px;
     }
     .city-card__text {
-      margin-top: calc(8 * var(--u));
-      font-size: max(14px, calc(21.7 * var(--u)));
+      margin-top: 4px;
+      font-size: 14px;
     }
     .city-card__button {
-      min-height: max(40px, calc(55 * var(--u)));
-      margin-top: calc(9 * var(--u));
-      padding: 4px max(16px, calc(26 * var(--u)));
-      font-size: max(13px, calc(17.7 * var(--u)));
+      min-height: 40px;
+      margin-top: 5px;
+      padding: 4px 16px;
+      font-size: 13px;
+    }
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen xl {
+    .germany__inner {
+      padding-top: 22px;
+      padding-bottom: calc(46px + var(--round));
+    }
+    .germany__box {
+      margin-top: 20px;
+    }
+    .city-card {
+      left: 25px;
+      bottom: 24px;
+      width: 234px;
+      padding: 13px 11px;
+      border-radius: 15px;
+    }
+    .city-card__pin {
+      width: 21px;
+      height: 21px;
+    }
+    .city-card__name {
+      margin-top: 15px;
+      font-size: 17px;
+    }
+    .city-card__text {
+      margin-top: 5px;
+      font-size: 15px;
+    }
+    .city-card__button {
+      margin-top: 6px;
+      padding: 4px 18px;
+    }
+  }
+  @screen xxxl {
+    .germany__inner {
+      padding-top: 27px;
+      padding-bottom: calc(57px + var(--round));
+    }
+    .germany__box {
+      margin-top: 25px;
+    }
+    .city-card {
+      left: 31px;
+      bottom: 30px;
+      width: 288px;
+      padding: 16px 13px;
+      border-radius: 18px;
+    }
+    .city-card__pin {
+      width: 26px;
+      height: 26px;
+    }
+    .city-card__name {
+      margin-top: 18px;
+      font-size: 21px;
+    }
+    .city-card__text {
+      margin-top: 7px;
+      font-size: 18px;
+    }
+    .city-card__button {
+      min-height: 46px;
+      margin-top: 8px;
+      padding: 4px 22px;
+      font-size: 15px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .germany__inner {
+      padding-top: 32px;
+      padding-bottom: calc(68px + var(--round));
+    }
+    .germany__box {
+      margin-top: 30px;
+    }
+    .city-card {
+      left: 37px;
+      bottom: 36px;
+      width: 345px;
+      padding: 19px 16px;
+      border-radius: 22px;
+    }
+    .city-card__pin {
+      width: 31px;
+      height: 31px;
+    }
+    .city-card__name {
+      margin-top: 22px;
+      font-size: 25px;
+    }
+    .city-card__text {
+      margin-top: 8px;
+      font-size: 22px;
+    }
+    .city-card__button {
+      min-height: 55px;
+      margin-top: 9px;
+      padding: 4px 26px;
+      font-size: 18px;
     }
   }
 
@@ -2684,7 +3461,7 @@
   }
   .contacts__title {
     padding: 0.06em 0;
-    font-size: calc(48 * var(--m));
+    font-size: 48px;
     line-height: 80%;
   }
   .contacts__text {
@@ -2793,7 +3570,7 @@
   }
   .contacts__subtitle {
     padding: 0.1em 0;
-    font-size: calc(19.2 * var(--m));
+    font-size: 19px;
     line-height: 100%;
     text-align: center;
   }
@@ -2855,24 +3632,24 @@
   }
   @screen lg {
     .contacts__inner {
-      padding-top: calc(250 * var(--u));
-      padding-bottom: calc(166 * var(--u) + var(--round));
-      padding-inline: max(calc(92 * var(--u)), calc((100% - 1730px) / 2));
+      padding-top: 130px;
+      padding-bottom: calc(86px + var(--round));
+      padding-inline: max(48px, calc((100% - 1730px) / 2));
     }
     .contacts__bg {
       bottom: var(--round);
-      height: calc(662 * var(--u));
+      height: 345px;
     }
     .contacts__bg img {
       width: 100%;
       height: auto;
     }
     .contacts__title {
-      font-size: calc(96 * var(--u));
+      font-size: 50px;
     }
     .contacts__text {
-      margin-top: calc(34 * var(--u));
-      font-size: max(18px, calc(32 * var(--u)));
+      margin-top: 18px;
+      font-size: 18px;
     }
     /* ЗАКАЗЧИК: четыре карточки ниже макета (201 → 160) и зависят ещё и от высоты окна (18.12) */
     .contacts__cards {
@@ -2885,7 +3662,7 @@
       justify-content: space-between;
       min-height: max(116px, calc(160 * var(--hu)));
       padding: calc(20 * var(--hu)) calc(40 * var(--u)) calc(20 * var(--hu)) calc(30 * var(--u));
-      border-radius: calc(25 * var(--u));
+      border-radius: 13px;
     }
     .contact-card--green {
       --ra: 205deg;
@@ -2924,42 +3701,186 @@
       --l1: 310px;
     }
     .contact-card__title {
-      font-size: max(24px, calc(40 * var(--u)));
+      font-size: 24px;
     }
     /* ЗАКАЗЧИК: текст по центру карточки, без лишнего отступа снизу (18.12; в макете текст выше середины) */
     .contact-card__text {
       margin-top: calc(14 * var(--hu));
-      font-size: max(16px, calc(26 * var(--u)));
+      font-size: 16px;
     }
     .contact-card .button-cta {
-      min-height: max(48px, calc(70 * var(--u)));
-      padding: 4px max(18px, calc(25 * var(--u)));
+      min-height: 48px;
+      padding: 4px 18px;
       border-radius: 7.5px;
-      font-size: max(16px, calc(22.5 * var(--u)));
+      font-size: 16px;
       box-shadow:
         2.5px 3.7px 0 theme('colors.ink.card'),
         3.8px 5px 0 theme('colors.white');
     }
     .contacts__other {
-      padding-top: calc(100 * var(--u));
+      padding-top: 52px;
     }
     .contacts__subtitle {
-      font-size: calc(40 * var(--u));
+      font-size: 21px;
     }
     .contacts__links {
       display: flex;
       justify-content: space-between;
-      width: max(800px, calc(1222 * var(--u)));
-      margin: calc(97 * var(--u)) auto 0;
+      width: 800px;
+      margin: 51px auto 0;
     }
     .contact-link {
-      gap: max(16px, calc(32 * var(--u)));
-      font-size: max(16px, calc(25 * var(--u)));
+      gap: 17px;
+      font-size: 16px;
     }
     .contact-link__icon {
-      width: max(44px, calc(60 * var(--u)));
-      height: max(44px, calc(60 * var(--u)));
-      border-radius: calc(17 * var(--u));
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+    }
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen xl {
+    .contacts__inner {
+      padding-top: 169px;
+      padding-bottom: calc(112px + var(--round));
+      padding-inline: max(62px, calc((100% - 1730px) / 2));
+    }
+    .contacts__bg {
+      height: 448px;
+    }
+    .contacts__title {
+      font-size: 65px;
+    }
+    .contacts__text {
+      margin-top: 23px;
+      font-size: 22px;
+    }
+    .contact-card {
+      border-radius: 17px;
+    }
+    .contact-card__title {
+      font-size: 27px;
+    }
+    .contact-card__text {
+      font-size: 18px;
+    }
+    .contacts__other {
+      padding-top: 68px;
+    }
+    .contacts__subtitle {
+      font-size: 27px;
+    }
+    .contacts__links {
+      width: 827px;
+      margin: 66px auto 0;
+    }
+    .contact-link {
+      gap: 22px;
+      font-size: 17px;
+    }
+    .contact-link__icon {
+      border-radius: 12px;
+    }
+  }
+  @screen xxxl {
+    .contacts__inner {
+      padding-top: 208px;
+      padding-bottom: calc(138px + var(--round));
+      padding-inline: max(77px, calc((100% - 1730px) / 2));
+    }
+    .contacts__bg {
+      height: 552px;
+    }
+    .contacts__title {
+      font-size: 80px;
+    }
+    .contacts__text {
+      margin-top: 28px;
+      font-size: 27px;
+    }
+    .contact-card {
+      border-radius: 21px;
+    }
+    .contact-card__title {
+      font-size: 33px;
+    }
+    .contact-card__text {
+      font-size: 22px;
+    }
+    .contact-card .button-cta {
+      min-height: 58px;
+      padding: 4px 21px;
+      font-size: 19px;
+    }
+    .contacts__other {
+      padding-top: 83px;
+    }
+    .contacts__subtitle {
+      font-size: 33px;
+    }
+    .contacts__links {
+      width: 1018px;
+      margin: 81px auto 0;
+    }
+    .contact-link {
+      gap: 27px;
+      font-size: 21px;
+    }
+    .contact-link__icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .contacts__inner {
+      padding-top: 250px;
+      padding-bottom: calc(166px + var(--round));
+      padding-inline: max(92px, calc((100% - 1730px) / 2));
+    }
+    .contacts__bg {
+      height: 662px;
+    }
+    .contacts__title {
+      font-size: 96px;
+    }
+    .contacts__text {
+      margin-top: 34px;
+      font-size: 32px;
+    }
+    .contact-card {
+      border-radius: 25px;
+    }
+    .contact-card__title {
+      font-size: 40px;
+    }
+    .contact-card__text {
+      font-size: 26px;
+    }
+    .contact-card .button-cta {
+      min-height: 70px;
+      padding: 4px 25px;
+      font-size: 23px;
+    }
+    .contacts__other {
+      padding-top: 100px;
+    }
+    .contacts__subtitle {
+      font-size: 40px;
+    }
+    .contacts__links {
+      width: 1222px;
+      margin: 97px auto 0;
+    }
+    .contact-link {
+      gap: 32px;
+      font-size: 25px;
+    }
+    .contact-link__icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 17px;
     }
   }
 
@@ -3099,42 +4020,42 @@
       display: none;
     }
     .footer__up {
-      right: max(calc(148 * var(--u)), calc((100% - 1624px) / 2));
-      top: calc(-32 * var(--u));
-      width: max(48px, calc(64.5 * var(--u)));
-      height: max(48px, calc(64.5 * var(--u)));
+      right: max(77px, calc((100% - 1624px) / 2));
+      top: -17px;
+      width: 48px;
+      height: 48px;
     }
     .footer__up .icon {
-      width: max(20px, calc(26 * var(--u)));
-      height: max(20px, calc(26 * var(--u)));
+      width: 20px;
+      height: 20px;
     }
     .footer__inner {
-      padding-top: calc(201 * var(--u));
-      padding-bottom: max(14px, calc(15 * var(--u)));
-      padding-inline: max(calc(97 * var(--u)), calc((100% - 1728px) / 2));
+      padding-top: 105px;
+      padding-bottom: 14px;
+      padding-inline: max(51px, calc((100% - 1728px) / 2));
     }
     .footer__logo img {
-      width: calc(668 * var(--u));
+      width: 348px;
     }
     .footer__text {
       max-width: none;
-      margin-top: calc(33 * var(--u));
-      font-size: max(17px, calc(25 * var(--u)));
+      margin-top: 17px;
+      font-size: 17px;
     }
     .footer__tags {
-      gap: max(12px, calc(20 * var(--u)));
-      margin: calc(30 * var(--u)) 0 calc(29 * var(--u));
+      gap: 12px;
+      margin: 16px 0 15px;
     }
     .footer__tags .tag {
-      height: max(34px, calc(40 * var(--u)));
+      height: 34px;
       padding: 0 20px;
-      font-size: max(12px, calc(14 * var(--u)));
+      font-size: 12px;
     }
     .footer__row {
-      margin-top: calc(90 * var(--u));
+      margin-top: 47px;
     }
     .footer__app {
-      gap: max(12px, calc(20 * var(--u)));
+      gap: 12px;
     }
     .footer__qr {
       flex-shrink: 0;
@@ -3150,7 +4071,7 @@
       opacity: 0.88;
     }
     .footer__app-text p:first-child {
-      font-size: max(13px, calc(15 * var(--u)));
+      font-size: 13px;
       white-space: nowrap;
     }
     .footer__app-text p + p {
@@ -3168,17 +4089,17 @@
     }
     .footer-menu {
       flex-wrap: nowrap;
-      gap: calc(8 * var(--u));
+      gap: 4px;
       padding: 0;
-      margin: 0 0 calc(-10 * var(--u)) calc(-18 * var(--u));
+      margin: 0 0 -5px -9px;
     }
     .footer-menu > .menu-item > a {
-      padding: calc(12 * var(--u)) max(6px, calc(20 * var(--u)));
-      font-size: max(13px, calc(16 * var(--u)));
+      padding: 6px 10px;
+      font-size: 13px;
       white-space: nowrap;
     }
     .footer__bottom {
-      margin-top: calc(58 * var(--u));
+      margin-top: 30px;
       padding-top: 11px;
       border-top: 1px solid theme('colors.white / 15%');
     }
@@ -3189,7 +4110,142 @@
       width: auto;
       padding: 0;
       border: 0;
-      font-size: max(14px, calc(16 * var(--u)));
+      font-size: 14px;
+    }
+  }
+  /* Ступени размеров выше 1000: 1300 / 1600 / 1920 (px по макету 1920) */
+  @screen xl {
+    .footer__up {
+      right: max(100px, calc((100% - 1624px) / 2));
+      top: -22px;
+    }
+    .footer__inner {
+      padding-top: 136px;
+      padding-inline: max(66px, calc((100% - 1728px) / 2));
+    }
+    .footer__logo img {
+      width: 452px;
+    }
+    .footer__text {
+      margin-top: 22px;
+    }
+    .footer__tags {
+      gap: 14px;
+      margin: 20px 0 20px;
+    }
+    .footer__row {
+      margin-top: 61px;
+    }
+    .footer__app {
+      gap: 14px;
+    }
+    .footer-menu {
+      gap: 5px;
+      margin: 0 0 -7px -12px;
+    }
+    .footer-menu > .menu-item > a {
+      padding: 8px 14px;
+    }
+    .footer__bottom {
+      margin-top: 39px;
+    }
+  }
+  @screen xxxl {
+    .footer__up {
+      right: max(123px, calc((100% - 1624px) / 2));
+      top: -27px;
+      width: 54px;
+      height: 54px;
+    }
+    .footer__up .icon {
+      width: 22px;
+      height: 22px;
+    }
+    .footer__inner {
+      padding-top: 168px;
+      padding-inline: max(81px, calc((100% - 1728px) / 2));
+    }
+    .footer__logo img {
+      width: 557px;
+    }
+    .footer__text {
+      margin-top: 28px;
+      font-size: 21px;
+    }
+    .footer__tags {
+      gap: 17px;
+      margin: 25px 0 24px;
+    }
+    .footer__row {
+      margin-top: 75px;
+    }
+    .footer__app {
+      gap: 17px;
+    }
+    .footer-menu {
+      gap: 7px;
+      margin: 0 0 -8px -15px;
+    }
+    .footer-menu > .menu-item > a {
+      padding: 10px 17px;
+    }
+    .footer__bottom {
+      margin-top: 48px;
+    }
+  }
+  @media (min-width: 1920px) {
+    .footer__up {
+      right: max(148px, calc((100% - 1624px) / 2));
+      top: -32px;
+      width: 65px;
+      height: 65px;
+    }
+    .footer__up .icon {
+      width: 26px;
+      height: 26px;
+    }
+    .footer__inner {
+      padding-top: 201px;
+      padding-bottom: 15px;
+      padding-inline: max(97px, calc((100% - 1728px) / 2));
+    }
+    .footer__logo img {
+      width: 668px;
+    }
+    .footer__text {
+      margin-top: 33px;
+      font-size: 25px;
+    }
+    .footer__tags {
+      gap: 20px;
+      margin: 30px 0 29px;
+    }
+    .footer__tags .tag {
+      height: 40px;
+      font-size: 14px;
+    }
+    .footer__row {
+      margin-top: 90px;
+    }
+    .footer__app {
+      gap: 20px;
+    }
+    .footer__app-text p:first-child {
+      font-size: 15px;
+    }
+    .footer-menu {
+      gap: 8px;
+      margin: 0 0 -10px -18px;
+    }
+    .footer-menu > .menu-item > a {
+      padding: 12px 20px;
+      font-size: 16px;
+    }
+    .footer__bottom {
+      margin-top: 58px;
+    }
+    .footer__copy {
+      font-size: 16px;
     }
   }
   @media (hover: hover) {
