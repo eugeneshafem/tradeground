@@ -166,6 +166,7 @@
     };
     open.addEventListener('click', () => toggle(true));
     menu.addEventListener('click', (e) => {
+      if (e.target.closest('a[href="#"]')) return; // STUB: future pages, the menu stays open
       if (e.target.closest('[data-menu-close], .drawer-menu a, .lang-menu a')) toggle(false);
     });
     document.addEventListener('keydown', (e) => {
