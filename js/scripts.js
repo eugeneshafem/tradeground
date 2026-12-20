@@ -14,9 +14,10 @@
     // Background icons: same path, their own queue; step — coprime with their count (26).
     // Blur is baked into the image, no CSS filter: 26 filtered layers flickered on phones
     flyIcons: { life: 10, gap: { pc: 0.7, mob: 0.9 }, fade: 0.25, blur: { pc: 0, mob: 0 }, step: 11 },
-    // Scroll speeds up the fly-out as on Luma: +1 speed per 60 px/s, max ×13 (phone ×6: finger scroll is much faster
-    // and icons jerked), eases back in ~0.5 s; smooth — scroll speed averaging (s)
-    flyBoost: { per: 60, max: { pc: 12, mob: 5 }, fade: 0.2, smooth: 0.12 },
+    // Scroll speeds up the fly-out as on Luma: +1 speed per 60 px/s, max ×13 on desktop; smooth — scroll speed
+    // averaging, fade — easing back (s). Phone: finger and momentum scroll come in uneven bursts (iOS), so the speed
+    // is averaged longer, eases more slowly and tops out at ×4 — otherwise icons jerked and jumped off
+    flyBoost: { per: 60, max: { pc: 12, mob: 3 }, smooth: { pc: 0.12, mob: 0.3 }, fade: { pc: 0.2, mob: 0.4 } },
     cityStagger: 0.07, // s, cities appear one by one
     match: { shift: 420, duration: 1.1, ease: 'power3.out' }, // pairs: fly in from the sides by 420px of the design (frame 1659-2)
     // Gooey fill blobs (same as Vimari): x, y, width, height (%), in and out delay, duration (s)
@@ -352,7 +353,8 @@
         const y = p * endY - size * midY - top;
         const fadeIn = Math.min(p / fade, 1);
         el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${angle}deg) scale(${size.toFixed(4)})`;
-        el.style.opacity = fadeIn.toFixed(3);
+        // Last 8% of the path: fade out, so a card leaving early (a scroll burst) does not vanish abruptly
+        el.style.opacity = Math.min(fadeIn, (1 - p) / 0.08).toFixed(3);
         if (soft) el.style.filter = fadeIn < 0.99 ? `blur(${(soft * (1 - fadeIn)).toFixed(1)}px)` : 'none';
       });
     };
@@ -363,12 +365,14 @@
       // The wheel scrolls in jumps (120 px, then nothing), so the scroll speed is averaged first
       const speed = dt ? Math.abs(window.scrollY - lastY) / dt : 0;
       lastY = window.scrollY;
-      velocity += (speed - velocity) * (1 - Math.exp(-dt / CONFIG.flyBoost.smooth));
+      const { per, max, smooth, fade } = CONFIG.flyBoost;
+      const pc = isDesktop();
+      velocity += (speed - velocity) * (1 - Math.exp(-dt / (pc ? smooth.pc : smooth.mob)));
       boost +=
-        (Math.min(velocity / CONFIG.flyBoost.per, isDesktop() ? CONFIG.flyBoost.max.pc : CONFIG.flyBoost.max.mob) -
-          boost) *
-        (1 - Math.exp(-dt / CONFIG.flyBoost.fade));
-      time += dt * (1 + boost);
+        (Math.min(velocity / per, pc ? max.pc : max.mob) - boost) * (1 - Math.exp(-dt / (pc ? fade.pc : fade.mob)));
+      // Normal pace follows real time; the scroll boost counts at most one 30 fps frame,
+      // so a dropped frame during a scroll does not throw cards forward
+      time += dt + Math.min(dt, 1 / 30) * boost;
       render();
     };
     const refresh = () => {
