@@ -312,6 +312,43 @@
     let velocity = 0;
     let lastY = window.scrollY;
 
+    // Each icon is pre-scaled to its screen size and then halved several times (like mipmaps).
+    // Drawing a small icon straight from the big sprite shimmered on phones: the browser skips pixels
+    // when shrinking an image many times, and the skipped ones change from frame to frame
+    const halve = (src) => {
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(src.width / 2));
+      c.height = Math.max(1, Math.round(src.height / 2));
+      const g = c.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(src, 0, 0, c.width, c.height);
+      return c;
+    };
+    const bake = () => {
+      if (!sprite || !sprite.naturalWidth) return;
+      cards.forEach((card) => {
+        const k = sprite.naturalWidth / card.bgW;
+        const sw = card.w * k;
+        const sh = card.h * k;
+        // From the sprite down to the screen size by halves, then the exact size
+        let src = document.createElement('canvas');
+        src.width = Math.round(sw);
+        src.height = Math.round(sh);
+        src.getContext('2d').drawImage(sprite, card.posX * k, 0, sw, sh, 0, 0, src.width, src.height);
+        const goalW = Math.max(1, Math.round(card.w * dpr));
+        while (src.width / 2 >= goalW) src = halve(src);
+        const top = document.createElement('canvas');
+        top.width = goalW;
+        top.height = Math.max(1, Math.round(card.h * dpr));
+        const g = top.getContext('2d');
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(src, 0, 0, top.width, top.height);
+        card.mips = [top];
+        while (card.mips.length < 6 && card.mips[card.mips.length - 1].width > 4)
+          card.mips.push(halve(card.mips[card.mips.length - 1]));
+      });
+    };
+
     const measure = () => {
       const centerX = scene.offsetWidth / 2;
       const centerY = content.offsetTop + content.offsetHeight / 2;
@@ -358,6 +395,7 @@
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         ctx.canvas.width = Math.round(group.offsetWidth * dpr);
         ctx.canvas.height = Math.round(group.offsetHeight * dpr);
+        bake();
       }
       // Neighboring cards do not launch in a row, so they do not overlap
       const turn = (c) => Math.atan2(c.top + c.midY, c.left + c.midX);
@@ -375,8 +413,8 @@
       if (ctx) {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+        ctx.imageSmoothingQuality = 'high';
       }
-      const drawn = ctx && sprite.complete && sprite.naturalWidth;
       cards.forEach((card) => {
         const { el, angle, midX, midY, left, top, endX, endY, order } = card;
         const p = ((time + order * every) % cycle) / life;
@@ -388,13 +426,14 @@
         const fadeIn = Math.min(p / fade, 1);
         if (ctx) {
           // Same transform as the cards: rotation and scale around the top-left corner
-          if (!drawn) return;
-          const k = sprite.naturalWidth / card.bgW;
+          if (!card.mips) return;
+          // The copy closest to the drawn size, never shrunk more than twice
+          const level = Math.min(Math.max(Math.floor(-Math.log2(size)), 0), card.mips.length - 1);
           ctx.globalAlpha = Math.min(fadeIn, (1 - p) / 0.08);
           ctx.setTransform(dpr, 0, 0, dpr, (card.boxX + x) * dpr, (card.boxY + y) * dpr);
           ctx.rotate((angle * Math.PI) / 180);
           ctx.scale(size, size);
-          ctx.drawImage(sprite, card.posX * k, 0, card.w * k, card.h * k, 0, 0, card.w, card.h);
+          ctx.drawImage(card.mips[level], 0, 0, card.w, card.h);
           return;
         }
         el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${angle}deg) scale(${size.toFixed(4)})`;
@@ -426,7 +465,14 @@
     };
     refresh();
     document.fonts.ready.then(refresh);
-    if (sprite) sprite.decode().then(render, render);
+    if (sprite)
+      sprite.decode().then(
+        () => {
+          bake();
+          render();
+        },
+        () => {},
+      );
     onWidthChange(refresh);
     // Skip when off-screen
     ScrollTrigger.create({
