@@ -453,8 +453,8 @@
         .to(preloader, { opacity: 0, duration: 0.5, ease: 'power1.inOut' }, 2.5)
         .add(() => opening.play(), 2.5)
         .add(() => root.classList.remove('is-loading'));
-    // Start once the logo is decoded, otherwise it popped in mid-fade. Wait no longer than 1.2 s
-    const ready = [logo].map((img) => (img?.decode ? img.decode().catch(() => {}) : null));
+    // Start once the logo and the glow are decoded, otherwise they popped in mid-fade. Wait no longer than 1.2 s
+    const ready = [logo, halo].map((img) => (img?.decode ? img.decode().catch(() => {}) : null));
     Promise.race([Promise.all(ready), new Promise((done) => setTimeout(done, 1200))]).then(() =>
       requestAnimationFrame(play),
     );
