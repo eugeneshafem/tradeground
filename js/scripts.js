@@ -18,6 +18,16 @@
       blur: 12,
       step: 5,
     },
+    // Background icons: their own pace, many more of them; step — coprime with their count (28)
+    flyIcons: {
+      life: { pc: 5.6, mob: 8 },
+      gap: { pc: 0.4, mob: 0.65 },
+      from: 0.15,
+      to: 1.75,
+      scale: 0.25,
+      blur: 6,
+      step: 11,
+    },
     // Scroll speeds up the fly-out: +1 speed per 60 px/s, max +14, decay (s)
     flyBoost: { per: 60, max: 14, fade: 0.25 },
     cityStagger: 0.07, // s, cities appear one by one
@@ -284,10 +294,15 @@
   // CLIENT: instead of static cards from the design — fly-out as in the reference video (17.12).
   // Path is a ray from the center through the card position in the design: distance 0 — center, 1 — position from CSS
   function initFly() {
-    const group = $('[data-fly-group]');
-    if (!group || !hasGsap || isCalm) return;
-    const { life, gap, from, to, scale, blur, step } = CONFIG.fly;
-    const scene = group.parentElement;
+    $$('[data-fly-group]').forEach((group) =>
+      flyGroup(group, group.dataset.flyGroup === 'icons' ? CONFIG.flyIcons : CONFIG.fly),
+    );
+  }
+
+  function flyGroup(group, options) {
+    if (!hasGsap || isCalm) return;
+    const { life, gap, from, to, scale, blur, step } = options;
+    const scene = group.closest('.one-place__scene');
     const content = $('.one-place__content', scene);
     const ramp = (a, b, value) => gsap.utils.clamp(0, 1, (value - a) / (b - a));
     group.classList.add('is-flying'); // on mobile shows all cards, not four
@@ -422,13 +437,19 @@
     const logo = $('.preloader__logo', preloader);
     const halo = $('.preloader__halo', preloader);
     // As on AFFX: logo appears, the glow slowly lights up, then the whole screen fades over the opening page
-    gsap
-      .timeline()
-      .to(logo, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0)
-      .to(halo, { opacity: 0.8, duration: 2, ease: 'sine.inOut' }, 0.2)
-      .to(preloader, { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 2.4)
-      .add(() => opening.play(), 2.4)
-      .add(() => root.classList.remove('is-loading'));
+    const play = () =>
+      gsap
+        .timeline()
+        .to(logo, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0)
+        .to(halo, { opacity: 1, duration: 2, ease: 'sine.inOut' }, 0.2)
+        .to(preloader, { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 2.4)
+        .add(() => opening.play(), 2.4)
+        .add(() => root.classList.remove('is-loading'));
+    // Start once both images are decoded: a glow arriving mid-fade popped in (Safari). Wait no longer than 1.2 s
+    const ready = [logo, halo].map((img) => (img?.decode ? img.decode().catch(() => {}) : null));
+    Promise.race([Promise.all(ready), new Promise((done) => setTimeout(done, 1200))]).then(() =>
+      requestAnimationFrame(play),
+    );
   }
 
   /* Steps with phones */
