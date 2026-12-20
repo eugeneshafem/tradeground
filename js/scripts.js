@@ -67,17 +67,15 @@
   }
 
   function scrollToY(target) {
-    // Header is fixed: the section stops below it, not behind it
-    const offsetY = typeof target === 'number' ? 0 : $('[data-header]')?.offsetHeight || 0;
     if (!hasGsap || typeof ScrollToPlugin === 'undefined' || isCalm) {
       const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo(0, y - offsetY);
+      window.scrollTo(0, y);
       return;
     }
     gsap.to(window, {
       duration: CONFIG.scrollDuration,
       ease: 'power3.inOut',
-      scrollTo: { y: target, offsetY, autoKill: false }, // autoKill stopped the scroll instantly on iPhone (down button)
+      scrollTo: { y: target, autoKill: false }, // autoKill stopped the scroll instantly on iPhone (down button)
     });
   }
 
@@ -95,38 +93,6 @@
       });
       button.append(goo);
     });
-  }
-
-  /* Header: backdrop and color over light sections */
-  // CLIENT: header always visible, does not hide on scroll (17.12)
-  function initHeader() {
-    const header = $('[data-header]');
-    if (!header) return;
-    const sections = $$('[data-theme]');
-    let isTicking = false;
-
-    const update = () => {
-      isTicking = false;
-      header.classList.toggle('header__fixed', window.scrollY > 3);
-      const line = header.offsetHeight / 2;
-      // Sections overlap — take the last one under the header
-      const current = sections.filter((s) => {
-        const box = s.getBoundingClientRect();
-        return box.top <= line && box.bottom > line;
-      });
-      header.classList.toggle('header--light', current[current.length - 1]?.dataset.theme === 'light');
-    };
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (isTicking) return;
-        isTicking = true;
-        requestAnimationFrame(update);
-      },
-      { passive: true },
-    );
-    header.addEventListener('focusin', () => header.classList.remove('header--hidden'));
-    update();
   }
 
   /* Mobile menu */
@@ -454,15 +420,14 @@
       return;
     }
     const logo = $('.preloader__logo', preloader);
-    const glow = $('.preloader__glow', preloader);
+    const halo = $('.preloader__halo', preloader);
+    // As on AFFX: logo appears, the glow slowly lights up, then the whole screen fades over the opening page
     gsap
       .timeline()
-      .to(glow, { opacity: 1, duration: 0.9, ease: 'power2.out' }, 0)
-      .fromTo(logo, { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: 'power3.out' }, 0)
-      .to(logo, { opacity: 0, duration: 0.5, ease: 'power2.in' }, 1.5)
-      .to(glow, { opacity: 0, duration: 0.6, ease: 'power2.in' }, 1.5)
-      .to(preloader, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)', duration: 1, ease: 'hop' }, 1.9)
-      .add(() => opening.play(), 2.2)
+      .to(logo, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0)
+      .to(halo, { opacity: 0.8, duration: 2, ease: 'sine.inOut' }, 0.2)
+      .to(preloader, { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 2.4)
+      .add(() => opening.play(), 2.4)
       .add(() => root.classList.remove('is-loading'));
   }
 
@@ -592,7 +557,6 @@
     if (typeof CustomEase !== 'undefined') {
       gsap.registerPlugin(CustomEase);
       CustomEase.create('letters', CONFIG.letters.ease);
-      CustomEase.create('hop', '0.9, 0, 0.1, 1');
       CustomEase.create('glide', '0.8, 0, 0.2, 1');
     }
     ScrollTrigger.config({ ignoreMobileResize: true });
@@ -601,7 +565,6 @@
 
   [
     initGoo,
-    initHeader,
     initMenu,
     initLang,
     initScroll,
