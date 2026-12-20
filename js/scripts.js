@@ -13,7 +13,8 @@
     fly: { life: 10, gap: { pc: 1.67, mob: 2 }, fade: 0.25, blur: { pc: 30, mob: 18 }, step: 5 },
     // Background icons: same path, their own queue; step — coprime with their count (29).
     // Blur is baked into the image, no CSS filter: 26+ filtered layers flickered on phones
-    flyIcons: { life: 10, gap: { pc: 0.7, mob: 0.9 }, fade: 0.25, blur: { pc: 0, mob: 0 }, step: 11 },
+    // CLIENT: on phones the icons fly faster (20.12): slow small icons looked jerky; as many on screen at once
+    flyIcons: { life: { pc: 10, mob: 6.5 }, gap: { pc: 0.7, mob: 0.6 }, fade: 0.25, blur: { pc: 0, mob: 0 }, step: 11 },
     // Scroll speeds up the fly-out as on Luma: +1 speed per 60 px/s, max ×13 on desktop; smooth — scroll speed
     // averaging, fade — easing back (s). Phone: finger and momentum scroll come in uneven bursts (iOS), so the speed
     // is averaged longer, eases more slowly and tops out at ×4 — otherwise icons jerked and jumped off
@@ -392,7 +393,9 @@
         card.endY = uy * end;
       });
       if (ctx) {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        // Full screen resolution (3x on iPhone): at 2x the browser stretched the canvas 1.5 times,
+        // and a slow icon moved in uneven steps (1, then 2 screen pixels)
+        dpr = Math.min(window.devicePixelRatio || 1, 3);
         ctx.canvas.width = Math.round(group.offsetWidth * dpr);
         ctx.canvas.height = Math.round(group.offsetHeight * dpr);
         bake();
@@ -408,7 +411,8 @@
 
     const render = () => {
       const every = isDesktop() ? gap.pc : gap.mob;
-      const cycle = Math.max(every * cards.length, life);
+      const span = typeof life === 'object' ? (isDesktop() ? life.pc : life.mob) : life;
+      const cycle = Math.max(every * cards.length, span);
       const soft = isDesktop() ? blur.pc : blur.mob;
       if (ctx) {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -417,7 +421,7 @@
       }
       cards.forEach((card) => {
         const { el, angle, midX, midY, left, top, endX, endY, order } = card;
-        const p = ((time + order * every) % cycle) / life;
+        const p = ((time + order * every) % cycle) / span;
         if (!ctx) el.style.visibility = p < 1 ? 'visible' : 'hidden';
         if (p >= 1) return;
         const size = Math.max(1 - (1 - p) ** 2, 0.001);
