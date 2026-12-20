@@ -294,6 +294,19 @@
     const content = $('.one-place__content', scene);
     group.classList.add('is-flying'); // on mobile shows all cards, not four
     const cards = $$('[data-fly]', group).map((el) => ({ el }));
+    // Background icons are drawn on one canvas: 26 separate moving layers flickered on iPhone during a scroll
+    // (Safari dropped them all for a few frames). The spans stay for layout, no-JS and reduced motion
+    let ctx = null;
+    let sprite = null;
+    let dpr = 1;
+    if (group.dataset.flyGroup === 'icons' && cards.length) {
+      const canvas = document.createElement('canvas');
+      canvas.className = 'fly-canvas';
+      group.prepend(canvas);
+      ctx = canvas.getContext('2d');
+      sprite = new Image();
+      sprite.src = getComputedStyle(cards[0].el).backgroundImage.match(/url\(["']?(.*?)["']?\)/)[1];
+    }
     let time = 0;
     let boost = 0;
     let velocity = 0;
@@ -318,6 +331,16 @@
         card.midY = w * Math.sin(rad) + h * Math.cos(rad);
         card.left = el.offsetLeft - centerX;
         card.top = el.offsetTop - centerY;
+        card.boxX = el.offsetLeft;
+        card.boxY = el.offsetTop;
+        card.w = el.offsetWidth;
+        card.h = el.offsetHeight;
+        if (ctx) {
+          // Part of the sprite the span shows: background position and size are in CSS px
+          const css = getComputedStyle(el);
+          card.posX = -parseFloat(css.backgroundPositionX) || 0;
+          card.bgW = parseFloat(css.backgroundSize) || 1;
+        }
         // Direction — from the design position; end — where the whole card has left the frame
         const dx = card.left + card.midX;
         const dy = card.top + card.midY;
@@ -331,6 +354,11 @@
         card.endX = ux * end;
         card.endY = uy * end;
       });
+      if (ctx) {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        ctx.canvas.width = Math.round(group.offsetWidth * dpr);
+        ctx.canvas.height = Math.round(group.offsetHeight * dpr);
+      }
       // Neighboring cards do not launch in a row, so they do not overlap
       const turn = (c) => Math.atan2(c.top + c.midY, c.left + c.midX);
       [...cards]
@@ -344,14 +372,31 @@
       const every = isDesktop() ? gap.pc : gap.mob;
       const cycle = Math.max(every * cards.length, life);
       const soft = isDesktop() ? blur.pc : blur.mob;
-      cards.forEach(({ el, angle, midX, midY, left, top, endX, endY, order }) => {
+      if (ctx) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      }
+      const drawn = ctx && sprite.complete && sprite.naturalWidth;
+      cards.forEach((card) => {
+        const { el, angle, midX, midY, left, top, endX, endY, order } = card;
         const p = ((time + order * every) % cycle) / life;
-        el.style.visibility = p < 1 ? 'visible' : 'hidden';
+        if (!ctx) el.style.visibility = p < 1 ? 'visible' : 'hidden';
         if (p >= 1) return;
         const size = Math.max(1 - (1 - p) ** 2, 0.001);
         const x = p * endX - size * midX - left;
         const y = p * endY - size * midY - top;
         const fadeIn = Math.min(p / fade, 1);
+        if (ctx) {
+          // Same transform as the cards: rotation and scale around the top-left corner
+          if (!drawn) return;
+          const k = sprite.naturalWidth / card.bgW;
+          ctx.globalAlpha = Math.min(fadeIn, (1 - p) / 0.08);
+          ctx.setTransform(dpr, 0, 0, dpr, (card.boxX + x) * dpr, (card.boxY + y) * dpr);
+          ctx.rotate((angle * Math.PI) / 180);
+          ctx.scale(size, size);
+          ctx.drawImage(sprite, card.posX * k, 0, card.w * k, card.h * k, 0, 0, card.w, card.h);
+          return;
+        }
         el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${angle}deg) scale(${size.toFixed(4)})`;
         // Last 8% of the path: fade out, so a card leaving early (a scroll burst) does not vanish abruptly
         el.style.opacity = Math.min(fadeIn, (1 - p) / 0.08).toFixed(3);
@@ -381,6 +426,7 @@
     };
     refresh();
     document.fonts.ready.then(refresh);
+    if (sprite) sprite.decode().then(render, render);
     onWidthChange(refresh);
     // Skip when off-screen
     ScrollTrigger.create({
