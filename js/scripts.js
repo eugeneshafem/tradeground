@@ -11,10 +11,12 @@
     // the path is even, scale 0→1 with ease-out (1 − (1 − p)²), opacity and blur (px) fade in over the first `fade` of the path.
     // Launch every `gap` s: visible at once = life / gap — desktop 6 (CLIENT: more than in the reference), mobile 5
     fly: { life: 10, gap: { pc: 1.67, mob: 2 }, fade: 0.25, blur: { pc: 30, mob: 18 }, step: 5 },
-    // Background icons: same path, their own queue; step — coprime with their count (28)
-    flyIcons: { life: 10, gap: { pc: 0.7, mob: 0.9 }, fade: 0.25, blur: { pc: 20, mob: 12 }, step: 11 },
-    // Scroll speeds up the fly-out as on Luma: +1 speed per 60 px/s, max ×13, eases back in ~0.5 s; smooth — scroll speed averaging (s)
-    flyBoost: { per: 60, max: 12, fade: 0.2, smooth: 0.1 },
+    // Background icons: same path, their own queue; step — coprime with their count (26).
+    // Blur is baked into the image, no CSS filter: 26 filtered layers flickered on phones
+    flyIcons: { life: 10, gap: { pc: 0.7, mob: 0.9 }, fade: 0.25, blur: { pc: 0, mob: 0 }, step: 11 },
+    // Scroll speeds up the fly-out as on Luma: +1 speed per 60 px/s, max ×13 (phone ×6: finger scroll is much faster
+    // and icons jerked), eases back in ~0.5 s; smooth — scroll speed averaging (s)
+    flyBoost: { per: 60, max: { pc: 12, mob: 5 }, fade: 0.2, smooth: 0.12 },
     cityStagger: 0.07, // s, cities appear one by one
     match: { shift: 420, duration: 1.1, ease: 'power3.out' }, // pairs: fly in from the sides by 420px of the design (frame 1659-2)
     // Gooey fill blobs (same as Vimari): x, y, width, height (%), in and out delay, duration (s)
@@ -351,7 +353,7 @@
         const fadeIn = Math.min(p / fade, 1);
         el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${angle}deg) scale(${size.toFixed(4)})`;
         el.style.opacity = fadeIn.toFixed(3);
-        el.style.filter = fadeIn < 0.99 ? `blur(${(soft * (1 - fadeIn)).toFixed(1)}px)` : 'none';
+        if (soft) el.style.filter = fadeIn < 0.99 ? `blur(${(soft * (1 - fadeIn)).toFixed(1)}px)` : 'none';
       });
     };
 
@@ -363,7 +365,8 @@
       lastY = window.scrollY;
       velocity += (speed - velocity) * (1 - Math.exp(-dt / CONFIG.flyBoost.smooth));
       boost +=
-        (Math.min(velocity / CONFIG.flyBoost.per, CONFIG.flyBoost.max) - boost) *
+        (Math.min(velocity / CONFIG.flyBoost.per, isDesktop() ? CONFIG.flyBoost.max.pc : CONFIG.flyBoost.max.mob) -
+          boost) *
         (1 - Math.exp(-dt / CONFIG.flyBoost.fade));
       time += dt * (1 + boost);
       render();
@@ -443,9 +446,12 @@
       gsap
         .timeline()
         .to(logo, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0)
-        .to(halo, { opacity: 1, duration: 2, ease: 'sine.inOut' }, 0.2)
-        .to(preloader, { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 2.4)
-        .add(() => opening.play(), 2.4)
+        // As on AFFX (their video by 0.1 s): glow grows fast and slows down to the peak, holds,
+        // eases back a little — and the preloader fades out
+        .to(halo, { opacity: 1, duration: 1.9, ease: 'power2.out' }, 0.25)
+        .to(halo, { opacity: 0.8, duration: 0.45, ease: 'sine.inOut' }, 2.25)
+        .to(preloader, { opacity: 0, duration: 0.5, ease: 'power1.inOut' }, 2.5)
+        .add(() => opening.play(), 2.5)
         .add(() => root.classList.remove('is-loading'));
     // Start once the logo is decoded, otherwise it popped in mid-fade. Wait no longer than 1.2 s
     const ready = [logo].map((img) => (img?.decode ? img.decode().catch(() => {}) : null));
