@@ -11,8 +11,8 @@
     // the path is even, scale 0→1 with ease-out (1 − (1 − p)²), opacity and blur (px) fade in over the first `fade` of the path.
     // Launch every `gap` s: visible at once = life / gap — desktop 6 (CLIENT: more than in the reference), mobile 5
     fly: { life: 10, gap: { pc: 1.67, mob: 2 }, fade: 0.25, blur: { pc: 30, mob: 18 }, step: 5 },
-    // Background icons: same path, their own queue; step — coprime with their count (26).
-    // Blur is baked into the image, no CSS filter: 26 filtered layers flickered on phones
+    // Background icons: same path, their own queue; step — coprime with their count (29).
+    // Blur is baked into the image, no CSS filter: 26+ filtered layers flickered on phones
     flyIcons: { life: 10, gap: { pc: 0.7, mob: 0.9 }, fade: 0.25, blur: { pc: 0, mob: 0 }, step: 11 },
     // Scroll speeds up the fly-out as on Luma: +1 speed per 60 px/s, max ×13 on desktop; smooth — scroll speed
     // averaging, fade — easing back (s). Phone: finger and momentum scroll come in uneven bursts (iOS), so the speed
@@ -474,6 +474,15 @@
         () => {},
       );
     onWidthChange(refresh);
+    // Own frame loop on the screen refresh timestamp, not gsap.ticker: the ticker reads the clock when it runs,
+    // and on iPhone that time wanders by a few ms from frame to frame — the steps came out uneven (judder)
+    let frame = 0;
+    let last = 0;
+    const loop = (stamp) => {
+      tick(stamp, last ? stamp - last : 1000 / 60);
+      last = stamp;
+      frame = requestAnimationFrame(loop);
+    };
     // Skip when off-screen
     ScrollTrigger.create({
       trigger: scene,
@@ -481,8 +490,13 @@
       end: 'bottom top',
       onToggle: ({ isActive }) => {
         lastY = window.scrollY;
-        if (isActive) gsap.ticker.add(tick);
-        else gsap.ticker.remove(tick);
+        if (isActive && !frame) {
+          last = 0;
+          frame = requestAnimationFrame(loop);
+        } else if (!isActive && frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
       },
     });
   }
