@@ -7,29 +7,14 @@
     scrollDuration: 0.9, // s, scroll to anchor and to top
     letters: { duration: 1.6, stagger: 0.025, x: 30, ease: 'M0,0 C0.425,0.005 0,1 1,1' },
     reveal: { y: 60, duration: 1, stagger: 0.1, ease: 'power3.out' },
-    // Card fly-out, numbers taken from the reference video: life of one card (s), gap between launches (s), path from and to,
-    // scale at the center, blur (px), queue step around the circle. Visible at once = life / gap: desktop 6 (CLIENT: more than in the reference), mobile 5
-    fly: {
-      life: { pc: 5.6, mob: 8 },
-      gap: { pc: 0.93, mob: 1.5 },
-      from: 0.15,
-      to: 1.75,
-      scale: 0.25,
-      blur: 12,
-      step: 5,
-    },
-    // Background icons: their own pace, many more of them; step — coprime with their count (28)
-    flyIcons: {
-      life: { pc: 5.6, mob: 8 },
-      gap: { pc: 0.4, mob: 0.65 },
-      from: 0.15,
-      to: 1.75,
-      scale: 0.25,
-      blur: 6,
-      step: 11,
-    },
-    // Scroll speeds up the fly-out: +1 speed per 60 px/s, max +14, decay (s)
-    flyBoost: { per: 60, max: 14, fade: 0.25 },
+    // Fly-out as on lumalabs.ai/api (measured 20.12): a card travels from the center past the screen edge in `life` s,
+    // the path is even, scale 0→1 with ease-out (1 − (1 − p)²), opacity and blur (px) fade in over the first `fade` of the path.
+    // Launch every `gap` s: visible at once = life / gap — desktop 6 (CLIENT: more than in the reference), mobile 5
+    fly: { life: 10, gap: { pc: 1.67, mob: 2 }, fade: 0.25, blur: { pc: 30, mob: 18 }, step: 5 },
+    // Background icons: same path, their own queue; step — coprime with their count (28)
+    flyIcons: { life: 10, gap: { pc: 0.7, mob: 0.9 }, fade: 0.25, blur: { pc: 20, mob: 12 }, step: 11 },
+    // Scroll speeds up the fly-out as on Luma: +1 speed per 60 px/s, max ×13, eases back in ~0.5 s; smooth — scroll speed averaging (s)
+    flyBoost: { per: 60, max: 12, fade: 0.2, smooth: 0.1 },
     cityStagger: 0.07, // s, cities appear one by one
     match: { shift: 420, duration: 1.1, ease: 'power3.out' }, // pairs: fly in from the sides by 420px of the design (frame 1659-2)
     // Gooey fill blobs (same as Vimari): x, y, width, height (%), in and out delay, duration (s)
@@ -301,19 +286,23 @@
 
   function flyGroup(group, options) {
     if (!hasGsap || isCalm) return;
-    const { life, gap, from, to, scale, blur, step } = options;
+    const { life, gap, fade, blur, step } = options;
     const scene = group.closest('.one-place__scene');
     const content = $('.one-place__content', scene);
-    const ramp = (a, b, value) => gsap.utils.clamp(0, 1, (value - a) / (b - a));
     group.classList.add('is-flying'); // on mobile shows all cards, not four
     const cards = $$('[data-fly]', group).map((el) => ({ el }));
     let time = 0;
     let boost = 0;
+    let velocity = 0;
     let lastY = window.scrollY;
 
     const measure = () => {
       const centerX = scene.offsetWidth / 2;
       const centerY = content.offsetTop + content.offsetHeight / 2;
+      // The path ends past the frame edge
+      const halfW = scene.offsetWidth / 2;
+      const top = centerY;
+      const bottom = scene.offsetHeight - centerY;
       cards.forEach((card) => {
         const { el } = card;
         const angle = parseFloat(getComputedStyle(el).getPropertyValue('--r')) || 0;
@@ -326,6 +315,18 @@
         card.midY = w * Math.sin(rad) + h * Math.cos(rad);
         card.left = el.offsetLeft - centerX;
         card.top = el.offsetTop - centerY;
+        // Direction — from the design position; end — where the whole card has left the frame
+        const dx = card.left + card.midX;
+        const dy = card.top + card.midY;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        const reach = Math.hypot(w, h);
+        const toX = ux ? (halfW + reach) / Math.abs(ux) : Infinity;
+        const toY = uy ? ((uy < 0 ? top : bottom) + reach) / Math.abs(uy) : Infinity;
+        const end = Math.min(toX, toY);
+        card.endX = ux * end;
+        card.endY = uy * end;
       });
       // Neighboring cards do not launch in a row, so they do not overlap
       const turn = (c) => Math.atan2(c.top + c.midY, c.left + c.midX);
@@ -338,30 +339,31 @@
 
     const render = () => {
       const every = isDesktop() ? gap.pc : gap.mob;
-      const cycle = every * cards.length;
-      const span = isDesktop() ? life.pc : life.mob;
-      cards.forEach(({ el, angle, midX, midY, left, top, order }) => {
-        const p = ((time + order * every) % cycle) / span;
+      const cycle = Math.max(every * cards.length, life);
+      const soft = isDesktop() ? blur.pc : blur.mob;
+      cards.forEach(({ el, angle, midX, midY, left, top, endX, endY, order }) => {
+        const p = ((time + order * every) % cycle) / life;
         el.style.visibility = p < 1 ? 'visible' : 'hidden';
         if (p >= 1) return;
-        const distance = from + (to - from) * p;
-        const size = scale + (1 - scale) * distance;
-        const x = distance * (left + midX) - size * midX - left;
-        const y = distance * (top + midY) - size * midY - top;
-        const soft = Math.max(1 - ramp(0.04, 0.26, p), ramp(0.78, 1, p)) * blur;
+        const size = Math.max(1 - (1 - p) ** 2, 0.001);
+        const x = p * endX - size * midX - left;
+        const y = p * endY - size * midY - top;
+        const fadeIn = Math.min(p / fade, 1);
         el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${angle}deg) scale(${size.toFixed(4)})`;
-        el.style.opacity = Math.min(ramp(0, 0.2, p), 1 - ramp(0.8, 1, p)).toFixed(3);
-        el.style.filter = soft > 0.1 ? `blur(${soft.toFixed(1)}px)` : 'none';
+        el.style.opacity = fadeIn.toFixed(3);
+        el.style.filter = fadeIn < 0.99 ? `blur(${(soft * (1 - fadeIn)).toFixed(1)}px)` : 'none';
       });
     };
 
     const tick = (now, delta) => {
       const dt = Math.min(delta, 100) / 1000; // no jump after returning to the tab
-      // Scrolling either way speeds up launches; after it stops the speed eases back
+      // Scrolling either way speeds up launches; after it stops the speed eases back.
+      // The wheel scrolls in jumps (120 px, then nothing), so the scroll speed is averaged first
       const speed = dt ? Math.abs(window.scrollY - lastY) / dt : 0;
       lastY = window.scrollY;
+      velocity += (speed - velocity) * (1 - Math.exp(-dt / CONFIG.flyBoost.smooth));
       boost +=
-        (Math.min(speed / CONFIG.flyBoost.per, CONFIG.flyBoost.max) - boost) *
+        (Math.min(velocity / CONFIG.flyBoost.per, CONFIG.flyBoost.max) - boost) *
         (1 - Math.exp(-dt / CONFIG.flyBoost.fade));
       time += dt * (1 + boost);
       render();
@@ -445,8 +447,8 @@
         .to(preloader, { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 2.4)
         .add(() => opening.play(), 2.4)
         .add(() => root.classList.remove('is-loading'));
-    // Start once both images are decoded: a glow arriving mid-fade popped in (Safari). Wait no longer than 1.2 s
-    const ready = [logo, halo].map((img) => (img?.decode ? img.decode().catch(() => {}) : null));
+    // Start once the logo is decoded, otherwise it popped in mid-fade. Wait no longer than 1.2 s
+    const ready = [logo].map((img) => (img?.decode ? img.decode().catch(() => {}) : null));
     Promise.race([Promise.all(ready), new Promise((done) => setTimeout(done, 1200))]).then(() =>
       requestAnimationFrame(play),
     );
