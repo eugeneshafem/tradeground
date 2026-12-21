@@ -118,8 +118,19 @@
       }
       video.play().catch(() => {}); // autoplay refused (iPhone low power mode) — poster stays
     };
+    // Closed menu is display:none after its slide-out: Chrome on Android lost the items on reopen (21.12)
+    let goneTimer;
+    menu.classList.add('is-gone');
     const toggle = (isOpen) => {
       playVideo(isOpen);
+      clearTimeout(goneTimer);
+      if (isOpen) {
+        menu.classList.remove('is-gone');
+        menu.scrollTop = 0;
+        void menu.offsetHeight; // apply display before the open class, so the slide-in still animates
+      } else {
+        goneTimer = setTimeout(() => menu.classList.add('is-gone'), 650);
+      }
       menu.classList.toggle('is-open', isOpen);
       menu.inert = !isOpen;
       open.setAttribute('aria-expanded', String(isOpen));
