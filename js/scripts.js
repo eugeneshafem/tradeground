@@ -573,8 +573,9 @@
         .to(logo, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0)
         // As on AFFX (their video by 0.1 s): glow grows fast and slows down to the peak, holds,
         // eases back a little — and the preloader fades out
-        .to(halo, { opacity: 1, duration: 1.9, ease: 'power2.out' }, 0.25)
-        .to(halo, { opacity: 0.8, duration: 0.45, ease: 'sine.inOut' }, 2.25)
+        // CLIENT: peak lighter (21.12) — 0.8 instead of 1, then down to 0.65
+        .to(halo, { opacity: 0.8, duration: 1.9, ease: 'power2.out' }, 0.25)
+        .to(halo, { opacity: 0.65, duration: 0.45, ease: 'sine.inOut' }, 2.25)
         .to(preloader, { opacity: 0, duration: 0.5, ease: 'power1.inOut' }, 2.5)
         .add(() => opening.play(), 2.5)
         .add(() => root.classList.remove('is-loading'));
