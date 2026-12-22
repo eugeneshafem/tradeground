@@ -34,6 +34,9 @@
   };
 
   const TEXT = {
+    formError: { title: 'Проверьте поля формы', text: 'Заполните обязательные поля, отмеченные красным.' },
+    formErrorMob: { title: 'Проверьте поля формы', text: 'Заполните поля, отмеченные красным.' },
+    sendError: { title: 'Не удалось отправить', text: 'Попробуйте ещё раз или напишите нам в Telegram.' },
     ads: (n) => `${n} ${plural(n, 'активное объявление', 'активных объявления', 'активных объявлений')}`,
     fresh: (n) => `+${n} ${plural(n, 'новое', 'новых', 'новых')} за неделю`,
   };
@@ -705,6 +708,192 @@
     });
   }
 
+  /* Contacts: a card opens its form (design 2853-2). One card open at a time */
+  function initContactForms() {
+    const cards = $$('[data-contact-card]');
+    if (!cards.length) return;
+    const setOpen = (card, isOpen) => {
+      const body = $('[data-contact-body]', card);
+      clearTimeout(card.shownTimer);
+      card.classList.toggle('is-open', isOpen);
+      card.classList.remove('is-shown');
+      body.inert = !isOpen;
+      $('[data-contact-toggle]', card).setAttribute('aria-expanded', String(isOpen));
+      // after the height animation the dropdown may hang over the card edge
+      if (isOpen) card.shownTimer = setTimeout(() => card.classList.add('is-shown'), 560);
+    };
+    cards.forEach((card) => {
+      $('[data-contact-toggle]', card).addEventListener('click', () => {
+        const isOpen = !card.classList.contains('is-open');
+        cards.forEach((other) => other !== card && other.classList.contains('is-open') && setOpen(other, false));
+        setOpen(card, isOpen);
+        if (isOpen && isDesktop()) setTimeout(() => $('.field__input', card)?.focus({ preventScroll: true }), 450);
+      });
+      initForm($('[data-contact-form]', card));
+    });
+  }
+
+  // Checks: required fields and «email or @username». Errors under the field + red notification, success — thank-you popup
+  function initForm(form) {
+    if (!form) return;
+    const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const TELEGRAM = /^@?[a-zA-Z][a-zA-Z0-9_]{4,31}$/;
+    const fields = $$('[data-field]', form).filter((field) => $('[data-error]', field));
+    let tried = false;
+    const check = (field) => {
+      const input = $('.field__input', field);
+      const value = input.value.trim();
+      let ok = !input.required || value.length >= 2;
+      if (ok && value && input.dataset.check === 'contact') ok = EMAIL.test(value) || TELEGRAM.test(value);
+      field.classList.toggle('is-invalid', !ok);
+      input.setAttribute('aria-invalid', String(!ok));
+      $('.field__error', field).textContent = ok ? '' : isDesktop() ? input.dataset.error : input.dataset.errorMob;
+      return ok;
+    };
+    fields.forEach((field) => {
+      const input = $('.field__input', field);
+      input.addEventListener('input', () => (tried || field.classList.contains('is-invalid')) && check(field));
+      input.addEventListener('blur', () => (tried || input.value.trim()) && check(field));
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      tried = true;
+      const bad = fields.filter((field) => !check(field));
+      if (bad.length) {
+        toast(isDesktop() ? TEXT.formError : TEXT.formErrorMob);
+        $('.field__input', bad[0]).focus();
+        return;
+      }
+      const button = $('[type="submit"]', form);
+      button.disabled = true;
+      try {
+        // STUB: no endpoint yet — a form with action="#" is treated as sent. BACKEND: set action, the answer must be 2xx
+        const url = form.getAttribute('action');
+        if (url && url !== '#') {
+          const res = await fetch(url, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+          });
+          if (!res.ok) throw new Error(res.status);
+        }
+        form.reset();
+        tried = false;
+        $$('[data-select]', form).forEach((box) => box.dispatchEvent(new Event('reset')));
+        $('[data-toasts]')?.replaceChildren(); // the error notification is no longer true
+        openModal($('#thanks'));
+      } catch {
+        toast(TEXT.sendError);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  /* Own dropdown over the native select: click outside and Esc close it, arrows and Enter choose */
+  function initSelects() {
+    $$('[data-select]').forEach((box) => {
+      const native = $('select', box);
+      const button = $('.select__current', box);
+      const options = $$('.select__option', box);
+      let active = 0;
+      const highlight = (i) => {
+        active = (i + options.length) % options.length;
+        options.forEach((o, n) => o.classList.toggle('is-active', n === active));
+      };
+      const toggle = (isOpen) => {
+        box.classList.toggle('is-open', isOpen);
+        button.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) highlight(native.selectedIndex);
+        else options.forEach((o) => o.classList.remove('is-active'));
+      };
+      const choose = (i, focus = true) => {
+        native.selectedIndex = i;
+        $('[data-select-value]', box).textContent = options[i].textContent;
+        options.forEach((o, n) => {
+          o.classList.toggle('is-selected', n === i);
+          o.setAttribute('aria-selected', String(n === i));
+        });
+        toggle(false);
+        if (focus) button.focus();
+      };
+      button.addEventListener('click', () => toggle(!box.classList.contains('is-open')));
+      options.forEach((o, i) => o.addEventListener('click', () => choose(i)));
+      box.addEventListener('reset', () => choose(0, false));
+      document.addEventListener('click', (e) => !box.contains(e.target) && toggle(false));
+      box.addEventListener('keydown', (e) => {
+        const isOpen = box.classList.contains('is-open');
+        if (e.key === 'Escape' && isOpen) {
+          e.stopPropagation();
+          toggle(false);
+          button.focus();
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!isOpen) toggle(true);
+          else highlight(active + (e.key === 'ArrowDown' ? 1 : -1));
+        } else if ((e.key === 'Enter' || e.key === ' ') && isOpen) {
+          e.preventDefault();
+          choose(active);
+        }
+      });
+    });
+  }
+
+  /* Red notification top right (design 2854-31), leaves after 4 s */
+  function toast({ title, text }) {
+    const box = $('[data-toasts]');
+    if (!box) return;
+    // the sprite path with ?v= is taken from an icon already on the page
+    const sprite = $('use[href*="sprite.svg"]')?.getAttribute('href').split('#')[0] || '';
+    const icon = `<svg class="icon" aria-hidden="true" focusable="false"><use href="${sprite}#i-close" /></svg>`;
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.setAttribute('role', 'alert');
+    el.innerHTML =
+      `<span class="toast__icon">${icon}</span><div><p class="toast__title"></p><p class="toast__text"></p></div>` +
+      `<button type="button" class="toast__close" aria-label="Закрыть уведомление">${icon}</button>`;
+    $('.toast__title', el).textContent = title;
+    $('.toast__text', el).textContent = text;
+    box.replaceChildren(el); // one at a time: a repeated click replaces it
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-shown')));
+    const close = () => {
+      el.classList.remove('is-shown');
+      setTimeout(() => el.isConnected && el.replaceWith(), 400);
+    };
+    $('.toast__close', el).addEventListener('click', close);
+    setTimeout(close, 4000);
+  }
+
+  /* Popup: Esc, overlay and buttons with data-modal-close close it, focus returns to where it was */
+  let lastFocus;
+  function openModal(modal) {
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('is-locked');
+    requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('is-open')));
+    $('.modal__button', modal)?.focus({ preventScroll: true });
+  }
+  function closeModal(modal) {
+    modal.classList.remove('is-open');
+    document.body.classList.remove('is-locked');
+    setTimeout(() => (modal.hidden = true), 350);
+    lastFocus?.focus?.({ preventScroll: true });
+  }
+  function initModals() {
+    $$('[data-modal]').forEach((modal) => {
+      modal.addEventListener('click', (e) => e.target.closest('[data-modal-close]') && closeModal(modal));
+      document.addEventListener(
+        'keydown',
+        (e) => e.key === 'Escape' && modal.classList.contains('is-open') && closeModal(modal),
+      );
+      // Direct link for viewing, e.g. contacts.html#thanks: the hash is removed before opening
+      if (location.hash === `#${modal.id}`) {
+        history.replaceState(null, '', location.pathname + location.search);
+        setTimeout(() => openModal(modal), root.classList.contains('is-loading') ? 3200 : 300);
+      }
+    });
+  }
   /* Init */
   if (hasGsap) {
     gsap.registerPlugin(ScrollTrigger);
@@ -731,6 +920,9 @@
     initSteps,
     initConnects,
     initMap,
+    initSelects,
+    initContactForms,
+    initModals,
   ].forEach((init) => {
     try {
       init();
