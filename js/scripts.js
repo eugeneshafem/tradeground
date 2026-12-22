@@ -36,7 +36,6 @@
   const TEXT = {
     formError: { title: 'Проверьте поля формы', text: 'Заполните обязательные поля, отмеченные красным.' },
     formErrorMob: { title: 'Проверьте поля формы', text: 'Заполните поля, отмеченные красным.' },
-    sendError: { title: 'Не удалось отправить', text: 'Попробуйте ещё раз или напишите нам в Telegram.' },
     ads: (n) => `${n} ${plural(n, 'активное объявление', 'активных объявления', 'активных объявлений')}`,
     fresh: (n) => `+${n} ${plural(n, 'новое', 'новых', 'новых')} за неделю`,
   };
@@ -759,7 +758,7 @@
       if (input.type !== 'checkbox')
         input.addEventListener('blur', () => (tried || input.value.trim()) && check(field));
     });
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       tried = true;
       const bad = fields.filter((field) => !check(field));
@@ -768,29 +767,20 @@
         $('[data-error]', bad[0]).focus();
         return;
       }
-      const button = $('[type="submit"]', form);
-      button.disabled = true;
-      try {
-        // STUB: no endpoint yet — a form with action="#" is treated as sent. BACKEND: set action, the answer must be 2xx
-        const url = form.getAttribute('action');
-        if (url && url !== '#') {
-          const res = await fetch(url, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { Accept: 'application/json' },
-          });
-          if (!res.ok) throw new Error(res.status);
-        }
-        form.reset();
-        tried = false;
-        $$('[data-select]', form).forEach((box) => box.dispatchEvent(new Event('reset')));
-        $('[data-toasts]')?.replaceChildren(); // the error notification is no longer true
-        openModal($('#thanks'));
-      } catch {
-        toast(TEXT.sendError);
-      } finally {
-        button.disabled = false;
-      }
+      $('[data-toasts]')?.replaceChildren(); // the error notification is no longer true
+      // BACKEND: sending and the thank-you popup are yours — the front-end does not open it, see the comment at #thanks.
+      // After a successful send: form.reset() and window.TradeGround.openModal('thanks')
+      form.dispatchEvent(new CustomEvent('contactform:valid', { bubbles: true, detail: { data: new FormData(form) } }));
+    });
+    // form.reset() also clears the errors and the own dropdown
+    form.addEventListener('reset', () => {
+      tried = false;
+      fields.forEach((field) => {
+        field.classList.toggle('is-invalid', false);
+        $('[data-error]', field).setAttribute('aria-invalid', 'false');
+        $('.field__error', field).textContent = '';
+      });
+      $$('[data-select]', form).forEach((box) => box.dispatchEvent(new Event('reset')));
     });
   }
 
@@ -898,6 +888,13 @@
       }
     });
   }
+
+  // BACKEND: popup calls — window.TradeGround.openModal('thanks'), .closeModal('thanks')
+  window.TradeGround = {
+    openModal: (id) => openModal(document.getElementById(id)),
+    closeModal: (id) => closeModal(document.getElementById(id)),
+  };
+
   /* Init */
   if (hasGsap) {
     gsap.registerPlugin(ScrollTrigger);
