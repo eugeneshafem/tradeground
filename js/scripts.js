@@ -7,13 +7,13 @@
     scrollDuration: 0.9, // s, scroll to anchor and to top
     letters: { duration: 1.6, stagger: 0.025, x: 30, ease: 'M0,0 C0.425,0.005 0,1 1,1' },
     reveal: { y: 60, duration: 1, stagger: 0.1, ease: 'power3.out' },
-    // Fly-out as on lumalabs.ai/api (measured 20.12): a card travels from the center past the screen edge in `life` s,
+    // Fly-out as on lumalabs.ai/api (measured): a card travels from the center past the screen edge in `life` s,
     // the path is even, scale 0→1 with ease-out (1 − (1 − p)²), opacity and blur (px) fade in over the first `fade` of the path.
     // Launch every `gap` s: visible at once = life / gap — desktop 6 (CLIENT: more than in the reference), mobile 5
     fly: { life: 10, gap: { pc: 1.67, mob: 2 }, fade: 0.25, blur: { pc: 30, mob: 18 }, step: 5 },
     // Background icons: same path, their own queue; step — coprime with their count (29).
     // Blur is baked into the image, no CSS filter: 26+ filtered layers flickered on phones
-    // CLIENT: on phones the icons fly faster (20.12): slow small icons looked jerky; as many on screen at once
+    // CLIENT: on phones the icons fly faster: slow small icons looked jerky; as many on screen at once
     flyIcons: { life: { pc: 10, mob: 6.5 }, gap: { pc: 0.7, mob: 0.6 }, fade: 0.25, blur: { pc: 0, mob: 0 }, step: 11 },
     // Scroll speeds up the fly-out as on Luma: +1 speed per 60 px/s, max ×13 on desktop; smooth — scroll speed
     // averaging, fade — easing back (s). Phone: finger and momentum scroll come in uneven bursts (iOS), so the speed
@@ -120,7 +120,7 @@
       }
       video.play().catch(() => {}); // autoplay refused (iPhone low power mode) — poster stays
     };
-    // Closed menu is display:none after its slide-out: Chrome on Android lost the items on reopen (21.12)
+    // Closed menu is display:none after its slide-out: Chrome on Android lost the items on reopen
     let goneTimer;
     menu.classList.add('is-gone');
     const toggle = (isOpen) => {
@@ -269,7 +269,7 @@
       syncGradient(heading);
       if (heading.closest('.hero')) return; // the hero is revealed by initIntro
       lettersTimeline(heading, {
-        scrollTrigger: { trigger: heading, start: 'top 88%', once: true }, // CLIENT: reveal once (17.12)
+        scrollTrigger: { trigger: heading, start: 'top 88%', once: true }, // CLIENT: reveal once
       });
     });
     const sync = () => headings.forEach(syncGradient);
@@ -293,7 +293,7 @@
   }
 
   /* Category cards: born at the center, grow and fly out past the edges */
-  // CLIENT: instead of static cards from the design — fly-out as in the reference video (17.12).
+  // CLIENT: instead of static cards from the design — fly-out as in the reference video.
   // Path is a ray from the center through the card position in the design: distance 0 — center, 1 — position from CSS
   function initFly() {
     $$('[data-fly-group]').forEach((group) =>
@@ -575,7 +575,7 @@
         .to(logo, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0)
         // As on AFFX (their video by 0.1 s): glow grows fast and slows down to the peak, holds,
         // eases back a little — and the preloader fades out
-        // CLIENT: peak lighter (21.12) — 0.8 instead of 1, then down to 0.65
+        // CLIENT: peak lighter — 0.8 instead of 1, then down to 0.65
         .to(halo, { opacity: 0.8, duration: 1.9, ease: 'power2.out' }, 0.25)
         .to(halo, { opacity: 0.65, duration: 0.45, ease: 'sine.inOut' }, 2.25)
         .to(preloader, { opacity: 0, duration: 0.5, ease: 'power1.inOut' }, 2.5)
@@ -619,7 +619,7 @@
   }
 
   /* Seeking / offering pairs (frames 1659-2 … 1659-1574) */
-  // CLIENT: pairs stacked one after another, fly in once from left and right, not tied to scroll (17.12)
+  // CLIENT: pairs stacked one after another, fly in once from left and right, not tied to scroll
   function initConnects() {
     if (!hasGsap || isCalm) return;
     const { shift, duration, ease } = CONFIG.match;
@@ -768,7 +768,7 @@
         return;
       }
       $('[data-toasts]')?.replaceChildren(); // the error notification is no longer true
-      // BACKEND: sending and the thank-you popup are yours — the front-end does not open it, see the comment at #thanks.
+      // BACKEND: sending and the thank-you popup — see the comment at #thanks.
       // After a successful send: form.reset() and window.TradeGround.openModal('thanks')
       form.dispatchEvent(new CustomEvent('contactform:valid', { bubbles: true, detail: { data: new FormData(form) } }));
     });
