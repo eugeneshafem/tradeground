@@ -741,9 +741,9 @@
     const fields = $$('[data-field]', form).filter((field) => $('[data-error]', field));
     let tried = false;
     const check = (field) => {
-      const input = $('.field__input', field);
+      const input = $('[data-error]', field);
       const value = input.value.trim();
-      let ok = !input.required || value.length >= 2;
+      let ok = input.type === 'checkbox' ? input.checked : !input.required || value.length >= 2;
       if (ok && value && input.dataset.check === 'contact') ok = EMAIL.test(value) || TELEGRAM.test(value);
       field.classList.toggle('is-invalid', !ok);
       input.setAttribute('aria-invalid', String(!ok));
@@ -751,9 +751,13 @@
       return ok;
     };
     fields.forEach((field) => {
-      const input = $('.field__input', field);
-      input.addEventListener('input', () => (tried || field.classList.contains('is-invalid')) && check(field));
-      input.addEventListener('blur', () => (tried || input.value.trim()) && check(field));
+      const input = $('[data-error]', field);
+      input.addEventListener(
+        input.type === 'checkbox' ? 'change' : 'input',
+        () => (tried || field.classList.contains('is-invalid')) && check(field),
+      );
+      if (input.type !== 'checkbox')
+        input.addEventListener('blur', () => (tried || input.value.trim()) && check(field));
     });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -761,7 +765,7 @@
       const bad = fields.filter((field) => !check(field));
       if (bad.length) {
         toast(isDesktop() ? TEXT.formError : TEXT.formErrorMob);
-        $('.field__input', bad[0]).focus();
+        $('[data-error]', bad[0]).focus();
         return;
       }
       const button = $('[type="submit"]', form);
