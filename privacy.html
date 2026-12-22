@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Политика конфиденциальности — TradeGround</title>
+    <meta name="description" content="Какие данные обрабатывает TradeGround на сайте и в Telegram-боте, зачем и как ими воспользоваться в рамках GDPR." />
+    <link rel="canonical" href="https://tradeground.shafem.com/privacy.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Политика конфиденциальности — TradeGround" />
+    <meta property="og:description" content="Какие данные обрабатывает TradeGround на сайте и в Telegram-боте, зачем и как ими воспользоваться в рамках GDPR." />
+    <meta property="og:url" content="https://tradeground.shafem.com/privacy.html" />
+    <meta name="theme-color" content="#131313" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="./img/favicons/favicon-96x96.png?v=59" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./img/favicons/favicon.svg?v=59" />
+    <link rel="shortcut icon" href="./img/favicons/favicon.ico?v=59" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./img/favicons/apple-touch-icon.png?v=59" />
+    <meta name="apple-mobile-web-app-title" content="TradeGround" />
+    <link rel="manifest" href="./img/favicons/site.webmanifest" />
+
+    <script>
+      (function (root) {
+        root.classList.add('js');
+        var seen = false;
+        var reload = false;
+        try {
+          seen = sessionStorage.getItem('tg-intro') === '1';
+          reload = performance.getEntriesByType('navigation')[0].type === 'reload';
+          sessionStorage.setItem('tg-intro', '1');
+        } catch (e) {}
+        // Preloader on first visit and reload, not on navigation between pages
+        if (!seen || reload) {
+          root.classList.add('is-loading');
+          // The intro opens the page from the top: Safari restored the scroll position under the preloader
+          if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+          window.scrollTo(0, 0);
+        }
+        // Fallback: the CDN library failed to load — the page opens without animations
+        setTimeout(function () {
+          if (!window.gsap) root.classList.remove('js', 'is-loading');
+        }, 4000);
+        // Font preload on file:// causes CORS errors, so server only
+        if (location.protocol !== 'file:') {
+          ['Regular', 'Semibold', 'Black'].forEach(function (w) {
+            var l = document.createElement('link');
+            l.rel = 'preload';
+            l.as = 'font';
+            l.type = 'font/woff2';
+            l.crossOrigin = '';
+            l.href = './fonts/ProximaNova-' + w + '.woff2';
+            document.head.appendChild(l);
+          });
+        }
+      })(document.documentElement);
+    </script>
+
+    <link rel="preload" href="./css/style.css?v=59" as="style" />
+    <link rel="stylesheet" type="text/css" href="./css/style.css?v=59" />
+  </head>
+  <body>
+    <!-- Preloader: start -->
+    <!-- is-loading on <html> — preloader visible -->
+    <div class="preloader" data-preloader aria-hidden="true">
+      <div class="preloader__mark">
+        <img class="preloader__halo" src="./img/logo/logo-glow.webp" alt="" width="766" height="481" />
+        <img class="preloader__logo" src="./img/logo/logo.webp" alt="" width="845" height="272" />
+      </div>
+    </div>
+    <!-- Preloader: end -->
+
+    <div class="global-wrapper flex min-h-screen flex-col justify-between overflow-clip">
+      <!-- Header: start -->
+      <!-- CLIENT: header is not fixed, scrolls away with the page (20.12) -->
+      <header class="header absolute left-0 top-0 z-100 w-full" data-header>
+        <div class="header__inner flex items-center justify-between">
+          <a class="header__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную">
+            <img src="./img/logo/logo-mini.webp" alt="TradeGround" width="348" height="207" />
+          </a>
+          <nav class="header__nav hidden lg:block" aria-label="Главное меню">
+            <ul class="menu header-menu">
+              <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
+              <li class="menu-item"><a href="#">О нас</a></li>
+              <li class="menu-item"><a href="#">Marketplace</a></li>
+              <li class="menu-item"><a href="#">Для Бизнеса</a></li>
+              <li class="menu-item"><a href="./contacts.html">Контакты</a></li>
+            </ul>
+          </nav>
+          <div class="header__actions flex items-center">
+            <div class="hidden lg:block">
+              <!-- BACKEND: this page in other languages. STUB: no UA, EN, DE translations yet -->
+              <nav class="lang-switch" aria-label="Язык сайта" data-lang>
+                <button type="button" class="sub-menu-toggle button-goo" aria-expanded="false" aria-controls="lang-list-pc">
+                  <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-globe" /></svg>
+                  <span>RU</span>
+                  <svg class="icon lang-switch__chevron" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-chevron" /></svg>
+                </button>
+                <ul class="menu lang-menu" id="lang-list-pc">
+                  <li class="menu-item current-menu-item"><a class="lang-menu__link button-goo" href="./privacy.html" hreflang="ru" lang="ru" aria-current="true">RU</a></li>
+                  <li class="menu-item"><a class="lang-menu__link button-goo" href="#" hreflang="uk" lang="uk">UA</a></li>
+                  <li class="menu-item"><a class="lang-menu__link button-goo" href="#" hreflang="en" lang="en">EN</a></li>
+                  <li class="menu-item"><a class="lang-menu__link button-goo" href="#" hreflang="de" lang="de">DE</a></li>
+                </ul>
+              </nav>
+            </div>
+            <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white header__button" target="_blank" rel="noopener">
+              <span class="lg:hidden">Начать</span>
+              <span class="hidden lg:inline">Открыть Marketplace</span>
+              <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-arrow" /></svg>
+            </a>
+            <button type="button" class="burger lg:hidden" aria-expanded="false" aria-controls="drawer" aria-label="Открыть меню" data-menu-open>
+              <span class="burger__lines" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <!-- Header: end -->
+
+      <!-- Mobile menu: start -->
+      <!-- is-open — menu open (JS) -->
+      <div class="drawer lg:hidden" id="drawer" role="dialog" aria-modal="true" aria-label="Меню" data-menu inert>
+        <!-- Background: hero video (mobile file), loads on first open, plays while the menu is open -->
+        <div class="drawer__media pointer-events-none" aria-hidden="true">
+          <video class="drawer__bg" muted playsinline loop preload="none" poster="./img/decor/hero-poster.webp" width="1280" height="720" data-src="./video/hero-mob.mp4" data-menu-video></video>
+        </div>
+        <div class="drawer__top header__inner flex items-center justify-between">
+          <a class="header__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную">
+            <img src="./img/logo/logo-mini.webp" alt="TradeGround" width="348" height="207" />
+          </a>
+          <div class="header__actions flex items-center">
+            <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white header__button" target="_blank" rel="noopener">
+              <span>Начать</span>
+              <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-arrow" /></svg>
+            </a>
+            <button type="button" class="burger burger--close" aria-label="Закрыть меню" data-menu-close>
+              <span class="burger__lines" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="drawer__body">
+          <nav aria-label="Мобильное меню">
+            <ul class="menu drawer-menu">
+              <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
+              <li class="menu-item"><a href="#">О нас</a></li>
+              <li class="menu-item"><a href="#">Marketplace</a></li>
+              <li class="menu-item"><a href="#">Для Бизнеса</a></li>
+              <li class="menu-item"><a href="./contacts.html">Контакты</a></li>
+            </ul>
+          </nav>
+          <!-- BACKEND: this page in other languages. STUB: no UA, EN, DE translations yet -->
+          <nav class="lang-switch" aria-label="Язык сайта в меню" data-lang>
+            <button type="button" class="sub-menu-toggle" aria-expanded="false" aria-controls="lang-list-mob">
+              <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-globe" /></svg>
+              <span>RU</span>
+              <svg class="icon lang-switch__chevron" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-arrow" /></svg>
+            </button>
+            <ul class="menu lang-menu" id="lang-list-mob">
+              <li class="menu-item current-menu-item"><a class="lang-menu__link" href="./privacy.html" hreflang="ru" lang="ru" aria-current="true">RU</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="uk" lang="uk">UA</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="en" lang="en">EN</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="de" lang="de">DE</a></li>
+            </ul>
+          </nav>
+        </div>
+        <ul class="socials flex items-center">
+          <li>
+            <a class="socials__link" href="https://www.instagram.com/tradeground/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-instagram" /></svg>
+            </a>
+          </li>
+          <li>
+            <a class="socials__link" href="https://t.me/tradeground_support" target="_blank" rel="noopener" aria-label="Telegram">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-telegram" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!-- Mobile menu: end -->
+
+      <main class="main">
+        <!-- Privacy policy: start -->
+        <section class="page-head relative bg-black text-white" data-theme="dark">
+          <div class="page-head__inner container">
+            <h1 class="page-head__title heading-silver font-black uppercase" data-split>Политика конфиденциальности</h1>
+            <!-- BACKEND: date of the last update -->
+            <p class="page-head__date" data-reveal="now">Обновлено: ноябрь 2025</p>
+          </div>
+        </section>
+
+        <section class="policy section-round relative bg-white text-ink" data-theme="light">
+          <div class="policy__inner container">
+            <!-- BACKEND: text from the editor. Inside .text-content — only editor tags (h2–h4, p, ul/ol/li, a, strong/em), no classes: styles go by tag -->
+            <!-- prettier-ignore -->
+            <div class="text-content">
+              <h2>Общие положения</h2>
+              <p>TradeGround — marketplace в Telegram для жизни в Германии. Эта политика объясняет, какие данные мы обрабатываем, когда вы пользуетесь нашим сайтом и <a href="https://t.me/TradeGroundBot?start=lang_ua" target="_blank" rel="noopener">ботом TradeGround в Telegram</a>.</p>
+              <p>Используя сервис, вы соглашаетесь с этой политикой. Если вы не согласны — прекратите использование сервиса.</p>
+
+              <h2>Какие данные мы собираем</h2>
+              <p><strong>Данные, которые вы предоставляете сами:</strong> имя, контакт (email или Telegram), текст сообщений в формах на сайте, информация в объявлениях и профиле в Telegram-боте.</p>
+              <p><strong>Технические данные:</strong> язык интерфейса, тип устройства, приблизительные данные об использовании сайта (cookies, локальные настройки языка).</p>
+              <p><strong>Данные Telegram:</strong> идентификатор пользователя, никнейм и сообщения в рамках бота — в соответствии с <a href="https://telegram.org/privacy" target="_blank" rel="noopener">политикой Telegram</a>.</p>
+
+              <h2>Зачем мы используем данные</h2>
+              <p>Чтобы предоставлять доступ к Marketplace, поддерживать связь между пользователями, отвечать на обращения и улучшать сервис.</p>
+              <p>Чтобы отправлять сервисные сообщения (поддержка, безопасность, важные изменения в работе платформы).</p>
+              <p>Мы не продаём ваши персональные данные третьим сторонам.</p>
+
+              <h2>Передача и хранение</h2>
+              <p>Данные могут обрабатываться поставщиками хостинга, аналитики и инфраструктуры Telegram. Мы передаём только минимум, необходимый для работы сервиса.</p>
+              <p>Данные хранятся столько, сколько нужно для целей сервиса или соблюдения законодательства ЕС/Германии.</p>
+
+              <h2>Ваши права</h2>
+              <p>Вы имеете право на доступ, исправление, удаление и ограничение обработки данных, а также право возражать против обработки — в рамках GDPR.</p>
+              <p>Чтобы воспользоваться правами, напишите на <a href="mailto:tradegrnd@gmail.com">tradegrnd@gmail.com</a> или в Telegram <a href="https://t.me/tradeground_support" target="_blank" rel="noopener">@tradeground_support</a>.</p>
+
+              <h2>Контакты</h2>
+              <p>По вопросам конфиденциальности: <a href="mailto:tradegrnd@gmail.com">tradegrnd@gmail.com</a>, Telegram <a href="https://t.me/tradeground_support" target="_blank" rel="noopener">@tradeground_support</a>.</p>
+              <p>Официальные обращения также можно отправить через <a href="./contacts.html">страницу контактов</a> на этом сайте.</p>
+              <p><a href="./contacts.html">→ Контакты</a></p>
+            </div>
+          </div>
+        </section>
+        <!-- Privacy policy: end -->
+      </main>
+
+      <!-- Footer: start -->
+      <footer class="footer relative text-white" data-theme="dark">
+        <button type="button" class="footer__up button-up button-goo hidden lg:flex" aria-label="Наверх" data-scroll-top>
+          <svg class="icon -rotate-90" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-arrow-line" /></svg>
+        </button>
+        <div class="footer__bg pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 999px)" srcset="./img/decor/footer-bg-mob.webp" />
+            <img src="./img/decor/footer-bg.webp" alt="" width="1920" height="1086" loading="lazy" />
+          </picture>
+        </div>
+        <div class="footer__inner container relative z-1">
+          <div class="footer__main flex flex-col items-center text-center">
+            <a class="footer__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную" data-reveal>
+              <img src="./img/logo/logo.webp" alt="TradeGround" width="845" height="272" loading="lazy" />
+            </a>
+            <p class="footer__text font-semibold" data-reveal>Единая экосистема товаров, услуг и возможностей для жизни в Германии</p>
+            <ul class="footer__tags flex justify-center uppercase" data-reveal>
+              <li class="tag tag--lime">Telegram</li>
+              <li class="tag tag--lime">Marketplace</li>
+              <li class="tag tag--lime">Services</li>
+              <li class="tag tag--lime">Community</li>
+            </ul>
+            <div data-reveal>
+              <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white" target="_blank" rel="noopener">
+                <span>Присоединиться</span>
+                <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-arrow" /></svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer__row flex flex-col lg:flex-row-reverse lg:items-end lg:justify-between">
+            <div class="footer__app flex lg:items-center">
+              <div class="footer__qr hidden lg:block"><img src="./img/decor/qr.webp" alt="QR-код: открыть TradeGround в Telegram" width="290" height="290" loading="lazy" /></div>
+              <div class="footer__app-text">
+                <p class="hidden font-bold uppercase leading-120 lg:block">TradeGround в вашем телефоне</p>
+                <p class="hidden leading-135 text-white/70 lg:block">
+                  Сканируйте QR-код, чтобы открыть
+                  <br />
+                  маркетплейс в Telegram.
+                </p>
+                <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--lime footer__app-button" target="_blank" rel="noopener">
+                  <span>Открыть в Telegram</span>
+                  <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-arrow" /></svg>
+                </a>
+              </div>
+            </div>
+            <nav aria-label="Меню в футере">
+              <ul class="menu footer-menu">
+                <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
+                <li class="menu-item"><a href="#">О нас</a></li>
+                <li class="menu-item"><a href="#">Marketplace</a></li>
+                <li class="menu-item"><a href="#">Для Бизнеса</a></li>
+                <li class="menu-item"><a href="./contacts.html">Контакты</a></li>
+                <li class="menu-item current-menu-item"><a href="./privacy.html" aria-current="page">Политика конфиденциальности</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="footer__bottom flex flex-col items-center lg:flex-row-reverse lg:justify-between">
+            <ul class="socials flex items-center">
+              <li>
+                <a class="socials__link" href="https://www.instagram.com/tradeground/" target="_blank" rel="noopener" aria-label="Instagram">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-instagram" /></svg>
+                </a>
+              </li>
+              <li>
+                <a class="socials__link" href="https://t.me/tradeground_support" target="_blank" rel="noopener" aria-label="Telegram">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=59#i-telegram" /></svg>
+                </a>
+              </li>
+            </ul>
+            <p class="footer__copy font-semibold">© 2026 "TradeGround". Все права защищены</p>
+          </div>
+        </div>
+      </footer>
+      <!-- Footer: end -->
+    </div>
+
+    <!-- Gooey button fill: one filter per page -->
+    <svg class="goo-filter" aria-hidden="true" focusable="false">
+      <filter id="goo" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" />
+      </filter>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+    <script src="./js/scripts.js?v=59"></script>
+  </body>
+</html>
