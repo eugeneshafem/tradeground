@@ -56,7 +56,7 @@
   let introDone = false;
   // CLIENT: About — appearance effects faster (letters and reveal; the drawings — --draw-speed in CSS)
   if (document.querySelector('main.about')) {
-    const k = 0.8;
+    const k = 0.9;
     Object.assign(CONFIG.letters, { duration: CONFIG.letters.duration * k, stagger: CONFIG.letters.stagger * k });
     Object.assign(CONFIG.reveal, { duration: CONFIG.reveal.duration * k, stagger: CONFIG.reveal.stagger * k });
   }
