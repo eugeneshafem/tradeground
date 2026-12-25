@@ -14,10 +14,10 @@
     <meta name="theme-color" content="#131313" />
 
     <!-- Favicons -->
-    <link rel="icon" type="image/png" href="./img/favicons/favicon-96x96.png?v=67" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="./img/favicons/favicon.svg?v=67" />
-    <link rel="shortcut icon" href="./img/favicons/favicon.ico?v=67" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./img/favicons/apple-touch-icon.png?v=67" />
+    <link rel="icon" type="image/png" href="./img/favicons/favicon-96x96.png?v=68" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./img/favicons/favicon.svg?v=68" />
+    <link rel="shortcut icon" href="./img/favicons/favicon.ico?v=68" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./img/favicons/apple-touch-icon.png?v=68" />
     <meta name="apple-mobile-web-app-title" content="TradeGround" />
     <link rel="manifest" href="./img/favicons/site.webmanifest" />
 
@@ -37,6 +37,11 @@
           // The intro opens the page from the top: Safari restored the scroll position under the preloader
           if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
           window.scrollTo(0, 0);
+          // Chrome still restored the old position on reload after a visit without the preloader (mode was 'auto') —
+          // the page opened mid-way under the preloader and its blocks stayed hidden. Back to the top once more after load
+          window.addEventListener('load', function () {
+            if (root.classList.contains('is-loading')) window.scrollTo(0, 0);
+          });
         }
         // Fallback: the CDN library failed to load — the page opens without animations
         setTimeout(function () {
@@ -57,8 +62,8 @@
       })(document.documentElement);
     </script>
 
-    <link rel="preload" href="./css/style.css?v=67" as="style" />
-    <link rel="stylesheet" type="text/css" href="./css/style.css?v=67" />
+    <link rel="preload" href="./css/style.css?v=68" as="style" />
+    <link rel="stylesheet" type="text/css" href="./css/style.css?v=68" />
     <link rel="preload" as="image" href="./img/decor/devices.webp" media="(min-width: 1000px)" fetchpriority="high" />
   </head>
   <body>
@@ -94,9 +99,9 @@
               <!-- BACKEND: this page in other languages. STUB: no UA, EN, DE translations yet -->
               <nav class="lang-switch" aria-label="Язык сайта" data-lang>
                 <button type="button" class="sub-menu-toggle button-goo" aria-expanded="false" aria-controls="lang-list-pc">
-                  <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-globe" /></svg>
+                  <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-globe" /></svg>
                   <span>RU</span>
-                  <svg class="icon lang-switch__chevron" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-chevron" /></svg>
+                  <svg class="icon lang-switch__chevron" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-chevron" /></svg>
                 </button>
                 <ul class="menu lang-menu" id="lang-list-pc">
                   <li class="menu-item current-menu-item"><a class="lang-menu__link button-goo" href="./" hreflang="ru" lang="ru" aria-current="true">RU</a></li>
@@ -109,7 +114,7 @@
             <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white header__button" target="_blank" rel="noopener">
               <span class="lg:hidden">Начать</span>
               <span class="hidden lg:inline">Открыть Marketplace</span>
-              <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow" /></svg>
+              <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow" /></svg>
             </a>
             <button type="button" class="burger lg:hidden" aria-expanded="false" aria-controls="drawer" aria-label="Открыть меню" data-menu-open>
               <span class="burger__lines" aria-hidden="true"></span>
@@ -133,7 +138,7 @@
           <div class="header__actions flex items-center">
             <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white header__button" target="_blank" rel="noopener">
               <span>Начать</span>
-              <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow" /></svg>
+              <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow" /></svg>
             </a>
             <button type="button" class="burger burger--close" aria-label="Закрыть меню" data-menu-close>
               <span class="burger__lines" aria-hidden="true"></span>
@@ -153,9 +158,9 @@
           <!-- BACKEND: this page in other languages. STUB: no UA, EN, DE translations yet -->
           <nav class="lang-switch" aria-label="Язык сайта в меню" data-lang>
             <button type="button" class="sub-menu-toggle" aria-expanded="false" aria-controls="lang-list-mob">
-              <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-globe" /></svg>
+              <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-globe" /></svg>
               <span>RU</span>
-              <svg class="icon lang-switch__chevron" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow" /></svg>
+              <svg class="icon lang-switch__chevron" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow" /></svg>
             </button>
             <ul class="menu lang-menu" id="lang-list-mob">
               <li class="menu-item current-menu-item"><a class="lang-menu__link" href="./" hreflang="ru" lang="ru" aria-current="true">RU</a></li>
@@ -168,12 +173,12 @@
         <ul class="socials flex items-center">
           <li>
             <a class="socials__link" href="https://www.instagram.com/tradeground/" target="_blank" rel="noopener" aria-label="Instagram">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-instagram" /></svg>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-instagram" /></svg>
             </a>
           </li>
           <li>
             <a class="socials__link" href="https://t.me/tradeground_support" target="_blank" rel="noopener" aria-label="Telegram">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-telegram" /></svg>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-telegram" /></svg>
             </a>
           </li>
         </ul>
@@ -205,7 +210,7 @@
                 </li>
               </ul>
               <a class="hero__down button-round button-goo" href="#about" aria-label="К следующему экрану" data-smooth data-hero-line>
-                <svg class="icon rotate-90" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow-line" /></svg>
+                <svg class="icon rotate-90" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow-line" /></svg>
               </a>
             </div>
             <picture class="hero__devices" data-hero-devices>
@@ -266,7 +271,7 @@
               <div data-reveal>
                 <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--lime" target="_blank" rel="noopener">
                   <span>Открыть Marketplace</span>
-                  <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow" /></svg>
+                  <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow" /></svg>
                 </a>
               </div>
             </div>
@@ -387,14 +392,14 @@
               </ol>
               <div class="telegram__nav hidden lg:flex" data-reveal>
                 <button type="button" class="button-round button-goo" aria-label="Предыдущий шаг" data-steps-prev>
-                  <svg class="icon rotate-180" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow-line" /></svg>
+                  <svg class="icon rotate-180" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow-line" /></svg>
                 </button>
                 <p class="telegram__counter" aria-live="polite">
                   <span data-steps-current>1</span>
                   / 3
                 </p>
                 <button type="button" class="button-round button-goo" aria-label="Следующий шаг" data-steps-next>
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow-line" /></svg>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow-line" /></svg>
                 </button>
               </div>
             </div>
@@ -402,21 +407,21 @@
             <div class="telegram__bottom">
               <ul class="features">
                 <li class="features__item" data-reveal>
-                  <svg class="icon features__icon features__icon--click" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-click" /></svg>
+                  <svg class="icon features__icon features__icon--click" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-click" /></svg>
                   <div>
                     <h3 class="features__title font-bold">Доступ в 1 клик</h3>
                     <p class="features__text">Не нужно устанавливать ещё одно приложение</p>
                   </div>
                 </li>
                 <li class="features__item" data-reveal>
-                  <svg class="icon features__icon features__icon--chat" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-chat" /></svg>
+                  <svg class="icon features__icon features__icon--chat" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-chat" /></svg>
                   <div>
                     <h3 class="features__title font-bold">Прямой контакт</h3>
                     <p class="features__text">Нашли нужное - сразу напишите продавцу или специалисту</p>
                   </div>
                 </li>
                 <li class="features__item" data-reveal>
-                  <svg class="icon features__icon features__icon--translate" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-translate" /></svg>
+                  <svg class="icon features__icon features__icon--translate" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-translate" /></svg>
                   <div>
                     <h3 class="features__title font-bold">Понятный язык</h3>
                     <p class="features__text">Ищите, продавайте и общайтесь без языкового барьера</p>
@@ -426,7 +431,7 @@
               <div data-reveal>
                 <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white" target="_blank" rel="noopener">
                   <span>Открыть TradeGround</span>
-                  <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow" /></svg>
+                  <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow" /></svg>
                 </a>
               </div>
             </div>
@@ -462,7 +467,7 @@
                   <!-- STUB: «Подробнее» link not set in the design, bot for now -->
                   <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--lime audience-card__button" target="_blank" rel="noopener">
                     <span>Подробнее</span>
-                    <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow" /></svg>
+                    <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow" /></svg>
                   </a>
                 </div>
                 <div class="mini-cards" aria-hidden="true">
@@ -471,7 +476,7 @@
                     <b>Диван IKEA</b>
                     <i>280 €</i>
                     <span class="mini-card__heart">
-                      <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=67#i-heart" /></svg>
+                      <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=68#i-heart" /></svg>
                     </span>
                   </div>
                   <div class="mini-card mini-card--master">
@@ -479,11 +484,11 @@
                     <b>Электрик</b>
                     <i>Hamburg</i>
                     <em>
-                      <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=67#i-star" /></svg>
+                      <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=68#i-star" /></svg>
                       5.0
                     </em>
                     <span class="mini-card__heart">
-                      <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=67#i-heart" /></svg>
+                      <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=68#i-heart" /></svg>
                     </span>
                   </div>
                   <div class="mini-card mini-card--sneakers">
@@ -491,7 +496,7 @@
                     <b>Кроссовки Nike</b>
                     <i>120 €</i>
                     <span class="mini-card__heart">
-                      <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=67#i-heart" /></svg>
+                      <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=68#i-heart" /></svg>
                     </span>
                   </div>
                 </div>
@@ -508,11 +513,11 @@
                   </div>
                   <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--lime audience-card__button" target="_blank" rel="noopener">
                     <span>Подробнее</span>
-                    <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow" /></svg>
+                    <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow" /></svg>
                   </a>
                 </div>
                 <div class="stat-card stat-card--views hidden lg:block" aria-hidden="true">
-                  <svg class="icon stat-card__bars" focusable="false"><use href="./img/sprite.svg?v=67#i-stats" /></svg>
+                  <svg class="icon stat-card__bars" focusable="false"><use href="./img/sprite.svg?v=68#i-stats" /></svg>
                   <p>
                     <b>+230%</b>
                     <br />
@@ -520,7 +525,7 @@
                     <br />
                     за 7 дней
                   </p>
-                  <svg class="icon stat-card__trend" focusable="false"><use href="./img/sprite.svg?v=67#i-trend" /></svg>
+                  <svg class="icon stat-card__trend" focusable="false"><use href="./img/sprite.svg?v=68#i-trend" /></svg>
                 </div>
                 <div class="stat-card stat-card--clients" aria-hidden="true">
                   <p class="stat-card__name font-black">Новые клиенты</p>
@@ -530,7 +535,7 @@
                     <img src="./img/audience/client-2.webp" alt="" width="100" height="100" loading="lazy" />
                     <img src="./img/audience/client-3.webp" alt="" width="100" height="100" loading="lazy" />
                     <span>
-                      <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=67#i-plus" /></svg>
+                      <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=68#i-plus" /></svg>
                     </span>
                   </div>
                 </div>
@@ -555,13 +560,13 @@
               </h2>
               <ul class="connects__icons flex" aria-hidden="true" data-reveal>
                 <li class="button-goo">
-                  <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=67#i-click" /></svg>
+                  <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=68#i-click" /></svg>
                 </li>
                 <li class="button-goo">
-                  <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=67#i-chat" /></svg>
+                  <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=68#i-chat" /></svg>
                 </li>
                 <li class="button-goo">
-                  <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=67#i-translate" /></svg>
+                  <svg class="icon" focusable="false"><use href="./img/sprite.svg?v=68#i-translate" /></svg>
                 </li>
               </ul>
             </div>
@@ -579,7 +584,7 @@
                   </header>
                   <div class="match-card__meta">
                     <p class="match-card__city">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                       Hamburg
                     </p>
                   </div>
@@ -603,7 +608,7 @@
                   </header>
                   <div class="match-card__meta">
                     <p class="match-card__city">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                       Hamburg
                     </p>
                   </div>
@@ -613,7 +618,7 @@
                   <p class="match-card__text">Ищу надежный велосипед для города. Буду рада предложениям!</p>
                 </article>
                 <p class="match__result font-semibold uppercase">
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-smile" /></svg>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-smile" /></svg>
                   Покупка успешна!
                 </p>
               </div>
@@ -628,7 +633,7 @@
                   </header>
                   <div class="match-card__meta">
                     <p class="match-card__city">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                       Berlin
                     </p>
                   </div>
@@ -652,7 +657,7 @@
                   </header>
                   <div class="match-card__meta">
                     <p class="match-card__city">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                       Berlin и рядом
                     </p>
                   </div>
@@ -666,7 +671,7 @@
                   </p>
                 </article>
                 <p class="match__result font-semibold uppercase">
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-smile" /></svg>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-smile" /></svg>
                   Мастер найден!
                 </p>
               </div>
@@ -681,7 +686,7 @@
                   </header>
                   <div class="match-card__meta">
                     <p class="match-card__city">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                       Köln
                     </p>
                     <p class="match-card__date">2 дня назад</p>
@@ -706,7 +711,7 @@
                   </header>
                   <div class="match-card__meta">
                     <p class="match-card__city">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                       Köln
                     </p>
                   </div>
@@ -716,7 +721,7 @@
                   <p class="match-card__text">Ищем курьера в Köln. Предлагаем гибкий график и стабильную занятость.</p>
                 </article>
                 <p class="match__result font-semibold uppercase">
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-smile" /></svg>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-smile" /></svg>
                   Работа найдена!
                 </p>
               </div>
@@ -747,49 +752,49 @@
               <ul class="flex">
                 <li>
                   <button type="button" class="city-chip" data-city="berlin" data-name="Berlin" data-ads="932" data-new="205" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Berlin
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip is-active" data-city="hamburg" data-name="Hamburg" data-ads="487" data-new="112" aria-pressed="true">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Hamburg
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="muenchen" data-name="München" data-ads="641" data-new="148" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     München
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="koeln" data-name="Köln" data-ads="415" data-new="93" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Köln
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="frankfurt" data-name="Frankfurt am Main" data-ads="398" data-new="87" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Frankfurt am Main
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="stuttgart" data-name="Stuttgart" data-ads="259" data-new="54" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Stuttgart
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="duesseldorf" data-name="Düsseldorf" data-ads="276" data-new="58" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Düsseldorf
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="leipzig" data-name="Leipzig" data-ads="198" data-new="47" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Leipzig
                   </button>
                 </li>
@@ -797,49 +802,49 @@
               <ul class="flex">
                 <li>
                   <button type="button" class="city-chip" data-city="dortmund" data-name="Dortmund" data-ads="203" data-new="42" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Dortmund
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="essen" data-name="Essen" data-ads="137" data-new="24" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Essen
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="bremen" data-name="Bremen" data-ads="164" data-new="31" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Bremen
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="dresden" data-name="Dresden" data-ads="152" data-new="29" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Dresden
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="hannover" data-name="Hannover" data-ads="178" data-new="36" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Hannover
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="nuernberg" data-name="Nürnberg" data-ads="141" data-new="26" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Nürnberg
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="duisburg" data-name="Duisburg" data-ads="118" data-new="19" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Duisburg
                   </button>
                 </li>
                 <li>
                   <button type="button" class="city-chip" data-city="kiel" data-name="Kiel" data-ads="96" data-new="17" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                     Kiel
                   </button>
                 </li>
@@ -874,7 +879,7 @@
                   <button type="button" class="map-city map-city--pill map-city--hamburg is-active" data-city="hamburg" data-name="Hamburg" data-ads="487" data-new="112" aria-pressed="true">
                     <span class="map-city__dot" aria-hidden="true"></span>
                     <span class="map-city__label">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                       Hamburg
                     </span>
                   </button>
@@ -885,7 +890,7 @@
                   <button type="button" class="map-city map-city--pill map-city--berlin" data-city="berlin" data-name="Berlin" data-ads="932" data-new="205" aria-pressed="false">
                     <span class="map-city__dot" aria-hidden="true"></span>
                     <span class="map-city__label">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                       Berlin
                     </span>
                   </button>
@@ -908,7 +913,7 @@
                   <button type="button" class="map-city map-city--pill map-city--koeln" data-city="koeln" data-name="Köln" data-ads="415" data-new="93" aria-pressed="false">
                     <span class="map-city__dot" aria-hidden="true"></span>
                     <span class="map-city__label">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                       Köln
                     </span>
                   </button>
@@ -919,7 +924,7 @@
                   <button type="button" class="map-city map-city--pill map-city--frankfurt" data-city="frankfurt" data-name="Frankfurt am Main" data-ads="398" data-new="87" aria-pressed="false">
                     <span class="map-city__dot" aria-hidden="true"></span>
                     <span class="map-city__label">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                       Frankfurt am Main
                     </span>
                   </button>
@@ -934,7 +939,7 @@
                   <button type="button" class="map-city map-city--pill map-city--muenchen" data-city="muenchen" data-name="München" data-ads="641" data-new="148" aria-pressed="false">
                     <span class="map-city__dot" aria-hidden="true"></span>
                     <span class="map-city__label">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                       München
                     </span>
                   </button>
@@ -953,7 +958,7 @@
                 </div>
               </div>
               <div class="city-card text-white" data-city-card aria-live="polite">
-                <svg class="icon city-card__pin text-lime" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-pin" /></svg>
+                <svg class="icon city-card__pin text-lime" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-pin" /></svg>
                 <div data-city-content>
                   <p class="city-card__name font-semibold uppercase" data-city-name>Hamburg</p>
                   <p class="city-card__text font-semibold">
@@ -964,7 +969,7 @@
                 </div>
                 <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--lime city-card__button uppercase" target="_blank" rel="noopener">
                   <span>Смотреть</span>
-                  <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow" /></svg>
+                  <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow" /></svg>
                 </a>
               </div>
             </div>
@@ -976,7 +981,7 @@
       <!-- Footer: start -->
       <footer class="footer relative text-white" data-theme="dark">
         <button type="button" class="footer__up button-up button-goo hidden lg:flex" aria-label="Наверх" data-scroll-top>
-          <svg class="icon -rotate-90" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow-line" /></svg>
+          <svg class="icon -rotate-90" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow-line" /></svg>
         </button>
         <div class="footer__bg pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <picture>
@@ -999,7 +1004,7 @@
             <div data-reveal>
               <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white" target="_blank" rel="noopener">
                 <span>Присоединиться</span>
-                <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow" /></svg>
+                <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow" /></svg>
               </a>
             </div>
           </div>
@@ -1026,7 +1031,7 @@
                 </p>
                 <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--lime footer__app-button" target="_blank" rel="noopener">
                   <span>Открыть в Telegram</span>
-                  <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-arrow" /></svg>
+                  <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-arrow" /></svg>
                 </a>
               </div>
             </div>
@@ -1034,12 +1039,12 @@
               <ul class="socials flex items-center">
                 <li>
                   <a class="socials__link" href="https://www.instagram.com/tradeground/" target="_blank" rel="noopener" aria-label="Instagram">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-instagram" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-instagram" /></svg>
                   </a>
                 </li>
                 <li>
                   <a class="socials__link" href="https://t.me/tradeground_support" target="_blank" rel="noopener" aria-label="Telegram">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=67#i-telegram" /></svg>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=68#i-telegram" /></svg>
                   </a>
                 </li>
               </ul>
@@ -1064,6 +1069,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
-    <script src="./js/scripts.js?v=67"></script>
+    <script src="./js/scripts.js?v=68"></script>
   </body>
 </html>

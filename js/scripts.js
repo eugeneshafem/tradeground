@@ -52,10 +52,30 @@
   // initIntro calls flushIntro when the preloader starts to fade (same moment the home hero opens)
   const introQueue = [];
   let introDone = false;
+  // CLIENT: About — appearance effects faster (letters and reveal; the drawings — --draw-speed in CSS)
+  if (document.querySelector('main.about')) {
+    const k = 0.6;
+    Object.assign(CONFIG.letters, { duration: CONFIG.letters.duration * k, stagger: CONFIG.letters.stagger * k });
+    Object.assign(CONFIG.reveal, { duration: CONFIG.reveal.duration * k, stagger: CONFIG.reveal.stagger * k });
+  }
+
+  // data-wait-scroll: a block partly visible on the first screen waits for the first scroll,
+  // otherwise its animation played right on opening (About, block 02)
+  const afterScroll = (fn) => {
+    if (window.scrollY > 0) return fn();
+    const go = () => {
+      window.removeEventListener('scroll', go);
+      fn();
+    };
+    window.addEventListener('scroll', go, { passive: true });
+  };
+  const waits = (el) => Boolean(el.closest('[data-wait-scroll]'));
+
   const afterIntro = (fn) => (introDone || !root.classList.contains('is-loading') ? fn() : introQueue.push(fn));
   const flushIntro = () => {
     introDone = true;
     introQueue.splice(0).forEach((fn) => fn());
+    if (hasGsap) ScrollTrigger.refresh();
   };
 
   function plural(n, one, few, many) {
@@ -279,11 +299,11 @@
       syncGradient(heading);
       if (heading.closest('.hero')) return; // the hero is revealed by initIntro
       gsap.set($$('.letter', heading), { autoAlpha: 0 });
-      afterIntro(() =>
+      const start = () =>
         lettersTimeline(heading, {
           scrollTrigger: { trigger: heading, start: 'top 88%', once: true }, // CLIENT: reveal once
-        }),
-      );
+        });
+      afterIntro(() => (waits(heading) ? afterScroll(start) : start()));
     });
     const sync = () => headings.forEach(syncGradient);
     document.fonts.ready.then(sync);
@@ -302,11 +322,16 @@
     const now = $$('[data-reveal="now"]');
     afterIntro(() => {
       if (now.length) gsap.to(now, { y: 0, opacity: 1, duration, stagger, ease, delay: 0.15 });
-      ScrollTrigger.batch('[data-reveal]:not([data-reveal="now"])', {
-        start: 'top 92%',
-        once: true,
-        onEnter: (items) => gsap.to(items, { y: 0, opacity: 1, duration, stagger, ease, overwrite: true }),
-      });
+      const items = $$('[data-reveal]:not([data-reveal="now"])');
+      const batch = (list) =>
+        list.length &&
+        ScrollTrigger.batch(list, {
+          start: 'top 92%',
+          once: true,
+          onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration, stagger, ease, overwrite: true }),
+        });
+      batch(items.filter((el) => !waits(el)));
+      afterScroll(() => batch(items.filter(waits)));
     });
   }
 
@@ -324,16 +349,16 @@
     });
     // Inside data-draw-scope the drawings start together with their block (scope top at 60%), each with its own CSS delay
     const scoped = items.filter((el) => el.closest('[data-draw-scope]'));
-    afterIntro(() => {
-      ScrollTrigger.batch(
-        items.filter((el) => !scoped.includes(el)),
-        {
-          start: 'top 88%',
-          once: true,
-          onEnter: (batch) => batch.forEach((el) => el.classList.add('is-drawn')),
-        },
-      );
-      new Set(scoped.map((el) => el.closest('[data-draw-scope]'))).forEach((scope) =>
+    const plain = items.filter((el) => !scoped.includes(el));
+    const batch = (list) =>
+      list.length &&
+      ScrollTrigger.batch(list, {
+        start: 'top 88%',
+        once: true,
+        onEnter: (els) => els.forEach((el) => el.classList.add('is-drawn')),
+      });
+    const scopes = (list) =>
+      new Set(list.map((el) => el.closest('[data-draw-scope]'))).forEach((scope) =>
         ScrollTrigger.create({
           trigger: scope,
           start: 'top 60%',
@@ -341,6 +366,13 @@
           onEnter: () => $$('[data-draw]', scope).forEach((el) => el.classList.add('is-drawn')),
         }),
       );
+    afterIntro(() => {
+      batch(plain.filter((el) => !waits(el)));
+      scopes(scoped.filter((el) => !waits(el)));
+      afterScroll(() => {
+        batch(plain.filter(waits));
+        scopes(scoped.filter(waits));
+      });
     });
   }
 
@@ -733,6 +765,7 @@
         .to(halo, { opacity: 0.65, duration: 0.45, ease: 'sine.inOut' }, 2.25)
         .to(preloader, { opacity: 0, duration: 0.5, ease: 'power1.inOut' }, 2.5)
         .add(() => {
+          window.scrollTo(0, 0); // as on the home page: the page opens from the top, whatever the browser restored
           opening.play();
           flushIntro();
         }, 2.5)
