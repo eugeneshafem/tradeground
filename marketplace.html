@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Marketplace — TradeGround</title>
+    <meta name="description" content="Marketplace, который подстраивается под вас: товары, услуги, работа и недвижимость в Германии — в браузере и в Telegram." />
+    <link rel="canonical" href="https://tradeground.shafem.com/marketplace.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Marketplace — TradeGround" />
+    <meta property="og:description" content="Marketplace, который подстраивается под вас: товары, услуги, работа и недвижимость в Германии — в браузере и в Telegram." />
+    <meta property="og:url" content="https://tradeground.shafem.com/marketplace.html" />
+    <meta name="theme-color" content="#131313" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="./img/favicons/favicon-96x96.png?v=66" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./img/favicons/favicon.svg?v=66" />
+    <link rel="shortcut icon" href="./img/favicons/favicon.ico?v=66" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./img/favicons/apple-touch-icon.png?v=66" />
+    <meta name="apple-mobile-web-app-title" content="TradeGround" />
+    <link rel="manifest" href="./img/favicons/site.webmanifest" />
+
+    <script>
+      (function (root) {
+        root.classList.add('js');
+        var seen = false;
+        var reload = false;
+        try {
+          seen = sessionStorage.getItem('tg-intro') === '1';
+          reload = performance.getEntriesByType('navigation')[0].type === 'reload';
+          sessionStorage.setItem('tg-intro', '1');
+        } catch (e) {}
+        // Preloader on first visit and reload, not on navigation between pages
+        if (!seen || reload) {
+          root.classList.add('is-loading');
+          // The intro opens the page from the top: Safari restored the scroll position under the preloader
+          if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+          window.scrollTo(0, 0);
+        }
+        // Fallback: the CDN library failed to load — the page opens without animations
+        setTimeout(function () {
+          if (!window.gsap) root.classList.remove('js', 'is-loading');
+        }, 4000);
+        // Font preload on file:// causes CORS errors, so server only
+        if (location.protocol !== 'file:') {
+          ['Regular', 'Semibold', 'Black'].forEach(function (w) {
+            var l = document.createElement('link');
+            l.rel = 'preload';
+            l.as = 'font';
+            l.type = 'font/woff2';
+            l.crossOrigin = '';
+            l.href = './fonts/ProximaNova-' + w + '.woff2';
+            document.head.appendChild(l);
+          });
+        }
+      })(document.documentElement);
+    </script>
+
+    <link rel="preload" href="./css/style.css?v=66" as="style" />
+    <link rel="stylesheet" type="text/css" href="./css/style.css?v=66" />
+    <link rel="preload" as="image" href="./img/market/devices.webp" fetchpriority="high" />
+  </head>
+  <body>
+    <!-- Preloader: start -->
+    <!-- is-loading on <html> — preloader visible -->
+    <div class="preloader" data-preloader aria-hidden="true">
+      <div class="preloader__mark">
+        <img class="preloader__halo" src="./img/logo/logo-glow.webp" alt="" width="766" height="481" />
+        <img class="preloader__logo" src="./img/logo/logo.webp" alt="" width="845" height="272" />
+      </div>
+    </div>
+    <!-- Preloader: end -->
+
+    <div class="global-wrapper flex min-h-screen flex-col justify-between overflow-clip">
+      <!-- Header: start -->
+      <!-- CLIENT: header is not fixed, scrolls away with the page -->
+      <header class="header header--light absolute left-0 top-0 z-100 w-full" data-header>
+        <div class="header__inner flex items-center justify-between">
+          <a class="header__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную">
+            <img src="./img/logo/logo-mini.webp" alt="TradeGround" width="348" height="207" />
+          </a>
+          <nav class="header__nav hidden lg:block" aria-label="Главное меню">
+            <ul class="menu header-menu">
+              <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
+              <li class="menu-item"><a href="./about.html">О нас</a></li>
+              <li class="menu-item current-menu-item"><a href="./marketplace.html" aria-current="page">Marketplace</a></li>
+              <li class="menu-item"><a href="./business.html">Для Бизнеса</a></li>
+              <li class="menu-item"><a href="./contacts.html">Контакты</a></li>
+            </ul>
+          </nav>
+          <div class="header__actions flex items-center">
+            <div class="hidden lg:block">
+              <!-- BACKEND: this page in other languages. STUB: no UA, EN, DE translations yet -->
+              <nav class="lang-switch" aria-label="Язык сайта" data-lang>
+                <button type="button" class="sub-menu-toggle button-goo" aria-expanded="false" aria-controls="lang-list-pc">
+                  <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-globe" /></svg>
+                  <span>RU</span>
+                  <svg class="icon lang-switch__chevron" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-chevron" /></svg>
+                </button>
+                <ul class="menu lang-menu" id="lang-list-pc">
+                  <li class="menu-item current-menu-item"><a class="lang-menu__link button-goo" href="./marketplace.html" hreflang="ru" lang="ru" aria-current="true">RU</a></li>
+                  <li class="menu-item"><a class="lang-menu__link button-goo" href="#" hreflang="uk" lang="uk">UA</a></li>
+                  <li class="menu-item"><a class="lang-menu__link button-goo" href="#" hreflang="en" lang="en">EN</a></li>
+                  <li class="menu-item"><a class="lang-menu__link button-goo" href="#" hreflang="de" lang="de">DE</a></li>
+                </ul>
+              </nav>
+            </div>
+            <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white header__button" target="_blank" rel="noopener">
+              <span class="lg:hidden">Начать</span>
+              <span class="hidden lg:inline">Открыть Marketplace</span>
+              <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+            </a>
+            <button type="button" class="burger lg:hidden" aria-expanded="false" aria-controls="drawer" aria-label="Открыть меню" data-menu-open>
+              <span class="burger__lines" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <!-- Header: end -->
+
+      <!-- Mobile menu: start -->
+      <!-- is-open — menu open (JS) -->
+      <div class="drawer lg:hidden" id="drawer" role="dialog" aria-modal="true" aria-label="Меню" data-menu inert>
+        <!-- Background: hero video (mobile file), loads on first open, plays while the menu is open -->
+        <div class="drawer__media pointer-events-none" aria-hidden="true">
+          <video class="drawer__bg" muted playsinline loop preload="none" poster="./img/decor/hero-poster.webp" width="1280" height="720" data-src="./video/hero-mob.mp4" data-menu-video></video>
+        </div>
+        <div class="drawer__top header__inner flex items-center justify-between">
+          <a class="header__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную">
+            <img src="./img/logo/logo-mini.webp" alt="TradeGround" width="348" height="207" />
+          </a>
+          <div class="header__actions flex items-center">
+            <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white header__button" target="_blank" rel="noopener">
+              <span>Начать</span>
+              <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+            </a>
+            <button type="button" class="burger burger--close" aria-label="Закрыть меню" data-menu-close>
+              <span class="burger__lines" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="drawer__body">
+          <nav aria-label="Мобильное меню">
+            <ul class="menu drawer-menu">
+              <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
+              <li class="menu-item"><a href="./about.html">О нас</a></li>
+              <li class="menu-item current-menu-item"><a href="./marketplace.html" aria-current="page">Marketplace</a></li>
+              <li class="menu-item"><a href="./business.html">Для Бизнеса</a></li>
+              <li class="menu-item"><a href="./contacts.html">Контакты</a></li>
+            </ul>
+          </nav>
+          <!-- BACKEND: this page in other languages. STUB: no UA, EN, DE translations yet -->
+          <nav class="lang-switch" aria-label="Язык сайта в меню" data-lang>
+            <button type="button" class="sub-menu-toggle" aria-expanded="false" aria-controls="lang-list-mob">
+              <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-globe" /></svg>
+              <span>RU</span>
+              <svg class="icon lang-switch__chevron" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+            </button>
+            <ul class="menu lang-menu" id="lang-list-mob">
+              <li class="menu-item current-menu-item"><a class="lang-menu__link" href="./marketplace.html" hreflang="ru" lang="ru" aria-current="true">RU</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="uk" lang="uk">UA</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="en" lang="en">EN</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="de" lang="de">DE</a></li>
+            </ul>
+          </nav>
+        </div>
+        <ul class="socials flex items-center">
+          <li>
+            <a class="socials__link" href="https://www.instagram.com/tradeground/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-instagram" /></svg>
+            </a>
+          </li>
+          <li>
+            <a class="socials__link" href="https://t.me/tradeground_support" target="_blank" rel="noopener" aria-label="Telegram">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-telegram" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!-- Mobile menu: end -->
+
+      <main class="main market relative bg-white text-ink">
+        <!-- Hero: start -->
+        <section class="mk-hero relative" data-theme="light">
+          <div class="mk-wrap mk-hero__inner">
+            <div class="mk-hero__content">
+              <p class="section-label mk-label uppercase" data-reveal="now" data-draw>
+                <span>01</span>
+                <span>Your everyday marketplace</span>
+              </p>
+              <h1 class="mk-title mk-hero__title font-black uppercase" data-split>Marketplace, который подстраивается под вас</h1>
+              <p class="mk-text mk-hero__text" data-reveal="now">Находите то, что интересно именно вам. TradeGround объединяет товары, услуги и предложения с учётом ваших интересов и предпочтений.</p>
+              <!-- BACKEND: links to the web version and to the Telegram app -->
+              <ul class="mk-hero__tags flex" data-reveal="now">
+                <li><a class="mk-chip font-semibold uppercase" href="https://t.me/TradeGroundBot?start=lang_ua">Web marketplace</a></li>
+                <li><a class="mk-chip font-semibold uppercase" href="https://t.me/TradeGroundBot?start=lang_ua">Telegram app</a></li>
+              </ul>
+            </div>
+            <div class="mk-hero__devices" data-reveal="now">
+              <img src="./img/market/devices.webp" alt="TradeGround на ноутбуке и в телефоне" width="1920" height="1299" fetchpriority="high" />
+            </div>
+          </div>
+        </section>
+        <!-- Hero: end -->
+
+        <!-- Explore: start -->
+        <section class="mk-explore relative" data-theme="light">
+          <div class="mk-wrap">
+            <p class="section-label mk-label uppercase" data-reveal data-draw>
+              <span>02</span>
+              <span>Explore</span>
+            </p>
+            <!-- BACKEND: marketplace sections -->
+            <ul class="mk-cats">
+              <li class="mk-cat" data-reveal>
+                <img class="mk-cat__image" src="./img/market/cat-goods.webp" alt="" width="508" height="440" loading="lazy" />
+                <h3 class="mk-cat__title font-black uppercase">Товары</h3>
+                <p class="mk-cat__text">
+                  От мебели и электроники
+                  <br />
+                  до автомобилей и одежды.
+                </p>
+              </li>
+              <li class="mk-cat" data-reveal>
+                <img class="mk-cat__image" src="./img/market/cat-services.webp" alt="" width="508" height="440" loading="lazy" />
+                <h3 class="mk-cat__title font-black uppercase">Услуги</h3>
+                <p class="mk-cat__text">
+                  Находите специалистов или
+                  <br />
+                  предлагайте свои услуги.
+                </p>
+              </li>
+              <li class="mk-cat" data-reveal>
+                <img class="mk-cat__image" src="./img/market/cat-jobs.webp" alt="" width="508" height="440" loading="lazy" />
+                <h3 class="mk-cat__title font-black uppercase">Работа</h3>
+                <p class="mk-cat__text">
+                  Находите работу и
+                  <br />
+                  размещайте вакансии.
+                </p>
+              </li>
+              <li class="mk-cat" data-reveal>
+                <img class="mk-cat__image" src="./img/market/cat-realty.webp" alt="" width="508" height="440" loading="lazy" />
+                <h3 class="mk-cat__title mk-cat__title--long font-black uppercase">Недвижимость</h3>
+                <p class="mk-cat__text">
+                  Аренда, продажа и
+                  <br />
+                  поиск недвижимости.
+                </p>
+              </li>
+              <li class="mk-cat" data-reveal>
+                <img class="mk-cat__image" src="./img/market/cat-free.webp" alt="" width="508" height="440" loading="lazy" />
+                <h3 class="mk-cat__title font-black uppercase">Бесплатно</h3>
+                <p class="mk-cat__text">
+                  Находите вещи, которые
+                  <br />
+                  готовы отдать бесплатно.
+                </p>
+              </li>
+              <li class="mk-cat mk-cat--more" data-reveal>
+                <a class="mk-cat__link" href="https://t.me/TradeGroundBot?start=lang_ua">
+                  <span class="mk-cat__title font-black uppercase">И ещё</span>
+                  <span class="mk-cat__text">Все категории</span>
+                  <svg class="icon mk-cat__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow-corner" /></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <!-- Explore: end -->
+
+        <!-- Personal: start -->
+        <section class="mk-personal relative" data-theme="light">
+          <div class="mk-wrap">
+            <p class="section-label mk-label uppercase" data-reveal data-draw>
+              <span>03</span>
+              <span>Make it personal</span>
+            </p>
+            <div class="mk-head">
+              <h2 class="mk-title mk-title--72 font-black uppercase" data-split>
+                Создайте
+                <mark class="highlight mk-highlight" data-draw>своё пространство</mark>
+              </h2>
+              <p class="mk-text mk-head__text" data-reveal>Настройте TradeGround под себя. Выбирайте города, открывайте предложения по своим интересам и сохраняйте то, что важно вам.</p>
+            </div>
+          </div>
+          <div class="mk-slider" data-snap>
+            <ul class="mk-slider__track mk-features" data-snap-track>
+              <li class="mk-feature" data-reveal>
+                <img class="mk-feature__screen" src="./img/market/city.webp" alt="" width="719" height="600" loading="lazy" />
+                <h3 class="mk-feature__title font-bold">Ваш город</h3>
+                <p class="mk-feature__text">
+                  Находите товары, услуги и
+                  <br />
+                  предложения рядом с вами.
+                </p>
+              </li>
+              <li class="mk-feature" data-reveal>
+                <img class="mk-feature__screen" src="./img/market/interests.webp" alt="" width="719" height="600" loading="lazy" />
+                <h3 class="mk-feature__title font-bold">Ваши интересы</h3>
+                <p class="mk-feature__text">
+                  Находите предложения, подобранные
+                  <br />
+                  с учётом ваших интересов.
+                </p>
+              </li>
+              <li class="mk-feature" data-reveal>
+                <img class="mk-feature__screen" src="./img/market/favorites.webp" alt="" width="719" height="600" loading="lazy" />
+                <h3 class="mk-feature__title font-bold">Избранное</h3>
+                <p class="mk-feature__text">
+                  Сохраняйте интересные объявления
+                  <br />
+                  и возвращайтесь к ним в любое время.
+                </p>
+              </li>
+              <li class="mk-feature mk-feature--subs" data-reveal>
+                <img class="mk-feature__screen" src="./img/market/subs.webp" alt="" width="719" height="600" loading="lazy" />
+                <img class="mk-feature__notice" src="./img/market/notice.webp" alt="" width="440" height="300" loading="lazy" />
+                <h3 class="mk-feature__title font-bold">Подписки</h3>
+                <p class="mk-feature__text">
+                  Подписывайтесь на города, поисковые
+                  <br />
+                  запросы и бизнесы, чтобы не
+                  <br />
+                  пропускать новые предложения.
+                </p>
+              </li>
+            </ul>
+            <div class="mk-dots flex justify-center lg:hidden" data-snap-dots aria-hidden="true"></div>
+          </div>
+        </section>
+        <!-- Personal: end -->
+
+        <!-- Dark block (possibilities + business): start -->
+        <div class="mk-dark relative text-white" data-theme="dark">
+          <div class="mk-dark__glows pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div class="glow mk-glow mk-glow--1"><span class="glow__spot"></span></div>
+            <div class="glow glow--reverse mk-glow mk-glow--2"><span class="glow__spot"></span></div>
+            <div class="glow mk-glow mk-glow--3"><span class="glow__spot"></span></div>
+            <div class="glow glow--reverse mk-glow mk-glow--4"><span class="glow__spot"></span></div>
+          </div>
+
+          <section class="mk-more relative">
+            <div class="mk-wrap">
+              <p class="section-label mk-label uppercase" data-reveal data-draw>
+                <span>04</span>
+                <span>More possibilities</span>
+              </p>
+              <div class="mk-head">
+                <h2 class="mk-title mk-title--72 heading-gradient font-black uppercase" data-split>Откройте больше возможностей</h2>
+                <p class="mk-text mk-head__text" data-reveal>Инструменты, которые помогают покупать, продавать и общаться без лишних действий.</p>
+              </div>
+            </div>
+            <div class="mk-slider" data-snap>
+              <ul class="mk-slider__track mk-phones" data-snap-track>
+                <li class="mk-phone" data-reveal>
+                  <img class="mk-phone__image" src="./img/market/phone-publish.webp" alt="" width="615" height="1110" loading="lazy" />
+                  <h3 class="mk-phone__title font-bold">Публикация</h3>
+                  <p class="mk-phone__text">
+                    Создавайте и размещайте объявления
+                    <br class="hidden lg:block" />
+                    бесплатно за несколько простых шагов.
+                  </p>
+                </li>
+                <li class="mk-phone" data-reveal>
+                  <img class="mk-phone__image" src="./img/market/phone-chat.webp" alt="" width="615" height="1110" loading="lazy" />
+                  <h3 class="mk-phone__title font-bold">Прямое общение</h3>
+                  <p class="mk-phone__text">Связывайтесь с продавцами, покупателями и специалистами напрямую через Telegram.</p>
+                </li>
+                <li class="mk-phone" data-reveal>
+                  <img class="mk-phone__image" src="./img/market/phone-share.webp" alt="" width="615" height="1110" loading="lazy" />
+                  <h3 class="mk-phone__title font-bold">Распространение</h3>
+                  <p class="mk-phone__text">
+                    Делитесь объявлениями в Telegram-группах
+                    <br class="hidden lg:block" />
+                    и расширяйте аудиторию своих предложений.
+                  </p>
+                </li>
+                <li class="mk-phone" data-reveal>
+                  <img class="mk-phone__image" src="./img/market/phone-promo.webp" alt="" width="615" height="1110" loading="lazy" />
+                  <h3 class="mk-phone__title font-bold">Продвижение</h3>
+                  <p class="mk-phone__text">
+                    Повышайте видимость объявлений
+                    <br class="hidden lg:block" />
+                    и привлекайте больше потенциальных покупателей и клиентов.
+                  </p>
+                </li>
+              </ul>
+              <div class="mk-dots mk-dots--dark flex justify-center lg:hidden" data-snap-dots aria-hidden="true"></div>
+            </div>
+          </section>
+
+          <section class="mk-biz relative">
+            <div class="mk-wrap mk-biz__inner">
+              <div class="mk-biz__content">
+                <p class="section-label mk-label uppercase" data-reveal data-draw>
+                  <span>05</span>
+                  <span>For business</span>
+                </p>
+                <h2 class="mk-title mk-biz__title heading-gradient font-black uppercase" data-split>Продаёте профессионально?</h2>
+                <p class="mk-text mk-biz__text" data-reveal>TradeGround предлагает отдельные возможности для бизнеса, частных специалистов и профессиональных продавцов.</p>
+                <ul class="mk-pills">
+                  <li class="mk-pill" data-reveal>
+                    <span class="mk-pill__check">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-check" /></svg>
+                    </span>
+                    Бесплатный бизнес-профиль
+                  </li>
+                  <li class="mk-pill" data-reveal>
+                    <span class="mk-pill__check">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-check" /></svg>
+                    </span>
+                    Статистика и аналитика
+                  </li>
+                  <li class="mk-pill" data-reveal>
+                    <span class="mk-pill__check">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-check" /></svg>
+                    </span>
+                    Рейтинг и отзывы
+                  </li>
+                  <li class="mk-pill" data-reveal>
+                    <span class="mk-pill__check">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-check" /></svg>
+                    </span>
+                    Привлечение клиентов
+                  </li>
+                </ul>
+                <div class="mk-biz__button" data-reveal>
+                  <a href="./business.html" class="button-cta button-goo button-cta--white">
+                    <span>TradeGround для бизнеса</span>
+                    <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+                  </a>
+                </div>
+              </div>
+              <!-- Business cards hang and sway as if in the wind -->
+              <div class="mk-biz__cards" aria-hidden="true">
+                <!-- BACKEND: business card (cover, logo, name, field, city, rating) -->
+                <article class="biz-card biz-card--1">
+                  <img class="biz-card__cover" src="./img/market/business-1.webp" alt="" width="840" height="560" loading="lazy" />
+                  <img class="biz-card__logo" src="./img/market/business-logo-1.webp" alt="" width="200" height="200" loading="lazy" />
+                  <div class="biz-card__info">
+                    <h3 class="biz-card__name font-bold">Beauty Studio Berlin</h3>
+                    <p class="biz-card__sphere">Салон красоты</p>
+                    <p class="biz-card__meta flex items-center">
+                      <span class="biz-card__city flex items-center font-semibold">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-pin-line" /></svg>
+                        Берлин
+                      </span>
+                      <span class="biz-card__rating flex items-center">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-star-line" /></svg>
+                        <b class="font-semibold">4.9</b>
+                        (128 отзывов)
+                      </span>
+                    </p>
+                  </div>
+                </article>
+                <!-- BACKEND: business card (cover, logo, name, field, city, rating) -->
+                <article class="biz-card biz-card--2">
+                  <img class="biz-card__cover" src="./img/market/business-2.webp" alt="" width="840" height="560" loading="lazy" />
+                  <img class="biz-card__logo" src="./img/market/business-logo-2.webp" alt="" width="200" height="200" loading="lazy" />
+                  <div class="biz-card__info">
+                    <h3 class="biz-card__name font-bold">Urban Style</h3>
+                    <p class="biz-card__sphere">Одежда и аксессуары</p>
+                    <p class="biz-card__meta flex items-center">
+                      <span class="biz-card__city flex items-center font-semibold">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-pin-line" /></svg>
+                        Гамбург
+                      </span>
+                      <span class="biz-card__rating flex items-center">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-star-line" /></svg>
+                        <b class="font-semibold">4.8</b>
+                        (64 отзыва)
+                      </span>
+                    </p>
+                  </div>
+                </article>
+                <!-- BACKEND: business card (cover, logo, name, field, city, rating) -->
+                <article class="biz-card biz-card--3">
+                  <img class="biz-card__cover" src="./img/market/business-3.webp" alt="" width="840" height="560" loading="lazy" />
+                  <img class="biz-card__logo" src="./img/market/business-logo-3.webp" alt="" width="200" height="200" loading="lazy" />
+                  <div class="biz-card__info">
+                    <h3 class="biz-card__name font-bold">Anna Kovalenko</h3>
+                    <p class="biz-card__sphere">Адвокат · Юридические услуги</p>
+                    <p class="biz-card__meta flex items-center">
+                      <span class="biz-card__city flex items-center font-semibold">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-pin-line" /></svg>
+                        Мюнхен
+                      </span>
+                      <span class="biz-card__rating flex items-center">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-star-line" /></svg>
+                        <b class="font-semibold">5.0</b>
+                        (37 отзывов)
+                      </span>
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+        <!-- Dark block: end -->
+
+        <!-- Ready: start -->
+        <section class="mk-ready relative" data-theme="light">
+          <div class="mk-wrap mk-ready__inner">
+            <p class="section-label mk-label uppercase" data-reveal data-draw>
+              <span>06</span>
+              <span>Ready?</span>
+            </p>
+            <h2 class="mk-title mk-ready__title font-black uppercase" data-split>Откройте TradeGround</h2>
+            <p class="mk-text mk-ready__text" data-reveal>Находите нужное, продавайте своё и открывайте новые возможности.</p>
+            <div class="mk-ready__button" data-reveal>
+              <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--ink" target="_blank" rel="noopener">
+                <span>Открыть Marketplace</span>
+                <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+              </a>
+            </div>
+            <div class="mk-ready__phone hidden lg:block" aria-hidden="true">
+              <img class="mk-ready__image" src="./img/market/ready-phone.webp" alt="" width="760" height="894" loading="lazy" />
+              <img class="mk-ready__status" src="./img/market/status-bar.webp" alt="" width="159" height="61" loading="lazy" />
+            </div>
+          </div>
+        </section>
+        <!-- Ready: end -->
+      </main>
+
+      <!-- Footer: start -->
+      <footer class="footer relative text-white" data-theme="dark">
+        <div class="footer__bg pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 999px)" srcset="./img/decor/footer-bg-mob.webp" />
+            <img src="./img/decor/footer-bg.webp" alt="" width="1920" height="1086" loading="lazy" />
+          </picture>
+        </div>
+        <div class="footer__inner container relative z-1">
+          <div class="footer__main flex flex-col items-center text-center">
+            <a class="footer__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную" data-reveal>
+              <img src="./img/logo/logo.webp" alt="TradeGround" width="845" height="272" loading="lazy" />
+            </a>
+            <p class="footer__text font-semibold" data-reveal>Единая экосистема товаров, услуг и возможностей для жизни в Германии</p>
+            <ul class="footer__tags flex justify-center uppercase" data-reveal>
+              <li class="tag tag--lime">Telegram</li>
+              <li class="tag tag--lime">Marketplace</li>
+              <li class="tag tag--lime">Services</li>
+              <li class="tag tag--lime">Community</li>
+            </ul>
+            <div data-reveal>
+              <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white" target="_blank" rel="noopener">
+                <span>Начать</span>
+                <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+              </a>
+            </div>
+          </div>
+          <!-- Mobile: menu, socials + Telegram button, copyright; desktop: menu + QR on one row, copyright + socials below -->
+          <div class="footer__rest">
+            <nav class="footer__nav" aria-label="Меню в футере">
+              <ul class="menu footer-menu">
+                <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
+                <li class="menu-item"><a href="./about.html">О нас</a></li>
+                <li class="menu-item current-menu-item"><a href="./marketplace.html" aria-current="page">Marketplace</a></li>
+                <li class="menu-item"><a href="./business.html">Для Бизнеса</a></li>
+                <li class="menu-item"><a href="./contacts.html">Контакты</a></li>
+                <li class="menu-item"><a href="./privacy.html">Политика конфиденциальности</a></li>
+              </ul>
+            </nav>
+            <div class="footer__app flex items-center">
+              <div class="footer__qr hidden lg:block"><img src="./img/decor/qr.webp" alt="QR-код: открыть TradeGround в Telegram" width="290" height="290" loading="lazy" /></div>
+              <div class="footer__app-text">
+                <p class="hidden font-bold uppercase leading-120 lg:block">TradeGround в вашем телефоне</p>
+                <p class="hidden leading-135 text-white/70 lg:block">
+                  Сканируйте QR-код, чтобы открыть
+                  <br />
+                  маркетплейс в Telegram.
+                </p>
+                <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--lime footer__app-button" target="_blank" rel="noopener">
+                  <span>Открыть в Telegram</span>
+                  <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+                </a>
+              </div>
+            </div>
+            <div class="footer__socials">
+              <ul class="socials flex items-center">
+                <li>
+                  <a class="socials__link" href="https://www.instagram.com/tradeground/" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-instagram" /></svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="socials__link" href="https://t.me/tradeground_support" target="_blank" rel="noopener" aria-label="Telegram">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-telegram" /></svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <p class="footer__copy font-semibold">© 2026 "TradeGround". Все права защищены</p>
+          </div>
+        </div>
+      </footer>
+      <!-- Footer: end -->
+    </div>
+
+    <!-- Gooey button fill: one filter per page -->
+    <svg class="goo-filter" aria-hidden="true" focusable="false">
+      <filter id="goo" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" />
+      </filter>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+    <script src="./js/scripts.js?v=66"></script>
+  </body>
+</html>

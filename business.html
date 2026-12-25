@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Для бизнеса — TradeGround</title>
+    <meta name="description" content="Бизнес-профиль в TradeGround: представляйте компанию, находите клиентов и продвигайте товары и услуги в Германии." />
+    <link rel="canonical" href="https://tradeground.shafem.com/business.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Для бизнеса — TradeGround" />
+    <meta property="og:description" content="Бизнес-профиль в TradeGround: представляйте компанию, находите клиентов и продвигайте товары и услуги в Германии." />
+    <meta property="og:url" content="https://tradeground.shafem.com/business.html" />
+    <meta name="theme-color" content="#131313" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="./img/favicons/favicon-96x96.png?v=66" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./img/favicons/favicon.svg?v=66" />
+    <link rel="shortcut icon" href="./img/favicons/favicon.ico?v=66" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./img/favicons/apple-touch-icon.png?v=66" />
+    <meta name="apple-mobile-web-app-title" content="TradeGround" />
+    <link rel="manifest" href="./img/favicons/site.webmanifest" />
+
+    <script>
+      (function (root) {
+        root.classList.add('js');
+        var seen = false;
+        var reload = false;
+        try {
+          seen = sessionStorage.getItem('tg-intro') === '1';
+          reload = performance.getEntriesByType('navigation')[0].type === 'reload';
+          sessionStorage.setItem('tg-intro', '1');
+        } catch (e) {}
+        // Preloader on first visit and reload, not on navigation between pages
+        if (!seen || reload) {
+          root.classList.add('is-loading');
+          // The intro opens the page from the top: Safari restored the scroll position under the preloader
+          if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+          window.scrollTo(0, 0);
+        }
+        // Fallback: the CDN library failed to load — the page opens without animations
+        setTimeout(function () {
+          if (!window.gsap) root.classList.remove('js', 'is-loading');
+        }, 4000);
+        // Font preload on file:// causes CORS errors, so server only
+        if (location.protocol !== 'file:') {
+          ['Regular', 'Semibold', 'Black'].forEach(function (w) {
+            var l = document.createElement('link');
+            l.rel = 'preload';
+            l.as = 'font';
+            l.type = 'font/woff2';
+            l.crossOrigin = '';
+            l.href = './fonts/ProximaNova-' + w + '.woff2';
+            document.head.appendChild(l);
+          });
+        }
+      })(document.documentElement);
+    </script>
+
+    <link rel="preload" href="./css/style.css?v=66" as="style" />
+    <link rel="stylesheet" type="text/css" href="./css/style.css?v=66" />
+  </head>
+  <body>
+    <!-- Preloader: start -->
+    <!-- is-loading on <html> — preloader visible -->
+    <div class="preloader" data-preloader aria-hidden="true">
+      <div class="preloader__mark">
+        <img class="preloader__halo" src="./img/logo/logo-glow.webp" alt="" width="766" height="481" />
+        <img class="preloader__logo" src="./img/logo/logo.webp" alt="" width="845" height="272" />
+      </div>
+    </div>
+    <!-- Preloader: end -->
+
+    <div class="global-wrapper flex min-h-screen flex-col justify-between overflow-clip">
+      <!-- Header: start -->
+      <!-- CLIENT: header is not fixed, scrolls away with the page -->
+      <header class="header header--light absolute left-0 top-0 z-100 w-full" data-header>
+        <div class="header__inner flex items-center justify-between">
+          <a class="header__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную">
+            <img src="./img/logo/logo-mini.webp" alt="TradeGround" width="348" height="207" />
+          </a>
+          <nav class="header__nav hidden lg:block" aria-label="Главное меню">
+            <ul class="menu header-menu">
+              <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
+              <li class="menu-item"><a href="./about.html">О нас</a></li>
+              <li class="menu-item"><a href="./marketplace.html">Marketplace</a></li>
+              <li class="menu-item current-menu-item"><a href="./business.html" aria-current="page">Для Бизнеса</a></li>
+              <li class="menu-item"><a href="./contacts.html">Контакты</a></li>
+            </ul>
+          </nav>
+          <div class="header__actions flex items-center">
+            <div class="hidden lg:block">
+              <!-- BACKEND: this page in other languages. STUB: no UA, EN, DE translations yet -->
+              <nav class="lang-switch" aria-label="Язык сайта" data-lang>
+                <button type="button" class="sub-menu-toggle button-goo" aria-expanded="false" aria-controls="lang-list-pc">
+                  <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-globe" /></svg>
+                  <span>RU</span>
+                  <svg class="icon lang-switch__chevron" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-chevron" /></svg>
+                </button>
+                <ul class="menu lang-menu" id="lang-list-pc">
+                  <li class="menu-item current-menu-item"><a class="lang-menu__link button-goo" href="./business.html" hreflang="ru" lang="ru" aria-current="true">RU</a></li>
+                  <li class="menu-item"><a class="lang-menu__link button-goo" href="#" hreflang="uk" lang="uk">UA</a></li>
+                  <li class="menu-item"><a class="lang-menu__link button-goo" href="#" hreflang="en" lang="en">EN</a></li>
+                  <li class="menu-item"><a class="lang-menu__link button-goo" href="#" hreflang="de" lang="de">DE</a></li>
+                </ul>
+              </nav>
+            </div>
+            <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white header__button" target="_blank" rel="noopener">
+              <span class="lg:hidden">Начать</span>
+              <span class="hidden lg:inline">Открыть Marketplace</span>
+              <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+            </a>
+            <button type="button" class="burger lg:hidden" aria-expanded="false" aria-controls="drawer" aria-label="Открыть меню" data-menu-open>
+              <span class="burger__lines" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <!-- Header: end -->
+
+      <!-- Mobile menu: start -->
+      <!-- is-open — menu open (JS) -->
+      <div class="drawer lg:hidden" id="drawer" role="dialog" aria-modal="true" aria-label="Меню" data-menu inert>
+        <!-- Background: hero video (mobile file), loads on first open, plays while the menu is open -->
+        <div class="drawer__media pointer-events-none" aria-hidden="true">
+          <video class="drawer__bg" muted playsinline loop preload="none" poster="./img/decor/hero-poster.webp" width="1280" height="720" data-src="./video/hero-mob.mp4" data-menu-video></video>
+        </div>
+        <div class="drawer__top header__inner flex items-center justify-between">
+          <a class="header__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную">
+            <img src="./img/logo/logo-mini.webp" alt="TradeGround" width="348" height="207" />
+          </a>
+          <div class="header__actions flex items-center">
+            <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white header__button" target="_blank" rel="noopener">
+              <span>Начать</span>
+              <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+            </a>
+            <button type="button" class="burger burger--close" aria-label="Закрыть меню" data-menu-close>
+              <span class="burger__lines" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="drawer__body">
+          <nav aria-label="Мобильное меню">
+            <ul class="menu drawer-menu">
+              <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
+              <li class="menu-item"><a href="./about.html">О нас</a></li>
+              <li class="menu-item"><a href="./marketplace.html">Marketplace</a></li>
+              <li class="menu-item current-menu-item"><a href="./business.html" aria-current="page">Для Бизнеса</a></li>
+              <li class="menu-item"><a href="./contacts.html">Контакты</a></li>
+            </ul>
+          </nav>
+          <!-- BACKEND: this page in other languages. STUB: no UA, EN, DE translations yet -->
+          <nav class="lang-switch" aria-label="Язык сайта в меню" data-lang>
+            <button type="button" class="sub-menu-toggle" aria-expanded="false" aria-controls="lang-list-mob">
+              <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-globe" /></svg>
+              <span>RU</span>
+              <svg class="icon lang-switch__chevron" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+            </button>
+            <ul class="menu lang-menu" id="lang-list-mob">
+              <li class="menu-item current-menu-item"><a class="lang-menu__link" href="./business.html" hreflang="ru" lang="ru" aria-current="true">RU</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="uk" lang="uk">UA</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="en" lang="en">EN</a></li>
+              <li class="menu-item"><a class="lang-menu__link" href="#" hreflang="de" lang="de">DE</a></li>
+            </ul>
+          </nav>
+        </div>
+        <ul class="socials flex items-center">
+          <li>
+            <a class="socials__link" href="https://www.instagram.com/tradeground/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-instagram" /></svg>
+            </a>
+          </li>
+          <li>
+            <a class="socials__link" href="https://t.me/tradeground_support" target="_blank" rel="noopener" aria-label="Telegram">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-telegram" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!-- Mobile menu: end -->
+
+      <main class="main market business relative bg-white text-ink">
+        <!-- Dark block 1 (hero + who it is for): start -->
+        <div class="mk-dark bz-dark bz-dark--top relative text-white" data-theme="dark">
+          <div class="mk-dark__glows pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div class="glow mk-glow bz-glow--1"><span class="glow__spot"></span></div>
+            <div class="glow glow--reverse mk-glow bz-glow--2"><span class="glow__spot"></span></div>
+            <div class="glow mk-glow bz-glow--3"><span class="glow__spot"></span></div>
+            <div class="glow glow--reverse mk-glow bz-glow--4"><span class="glow__spot"></span></div>
+          </div>
+
+          <!-- Hero: start -->
+          <section class="bz-hero relative">
+            <div class="mk-wrap bz-hero__inner">
+              <div class="bz-hero__content">
+                <p class="section-label mk-label uppercase" data-reveal="now" data-draw>
+                  <span>01</span>
+                  <span>TradeGround for business</span>
+                </p>
+                <h1 class="mk-title bz-hero__title heading-gradient font-black uppercase" data-split>Пространство для роста вашего бизнеса</h1>
+                <p class="mk-text bz-hero__text" data-reveal="now">Представляйте свой бизнес, находите клиентов и&nbsp;открывайте новые возможности для продаж.</p>
+                <!-- BACKEND: link to creating a business profile -->
+                <div class="bz-hero__button" data-reveal="now">
+                  <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--lime" target="_blank" rel="noopener">
+                    <span>Создать бизнес-профиль</span>
+                    <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="bz-hero__phones" aria-hidden="true">
+                <div class="bz-phone bz-phone--profile" data-reveal="now">
+                  <img src="./img/business/phone-profile.webp" alt="" width="616" height="1308" fetchpriority="high" />
+                </div>
+                <div class="bz-phone bz-phone--analytics" data-reveal="now">
+                  <img src="./img/business/phone-analytics.webp" alt="" width="616" height="1308" />
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- Hero: end -->
+
+          <!-- Who it is for: start -->
+          <section class="bz-who relative">
+            <div class="mk-wrap">
+              <p class="section-label mk-label uppercase" data-reveal data-draw>
+                <span>02</span>
+                <span>From idea to business</span>
+              </p>
+              <div class="mk-head">
+                <h2 class="mk-title mk-title--72 bz-who__heading heading-gradient font-black uppercase" data-split>Всё начинается с&nbsp;идеи</h2>
+                <p class="mk-text mk-head__text bz-head__text" data-reveal>Неважно, только планируете открыть своё дело или уже развиваете бизнес. TradeGround предоставляет инструменты, которые помогут вам сделать следующий шаг.</p>
+              </div>
+            </div>
+            <div class="mk-slider" data-snap>
+              <ul class="mk-slider__track bz-who__list" data-snap-track>
+                <li class="bz-who__card" data-reveal>
+                  <img class="bz-who__image" src="./img/business/who-1.webp" alt="" width="736" height="560" loading="lazy" />
+                  <h3 class="bz-who__title font-bold">Начинающие предприниматели</h3>
+                  <p class="bz-who__text">Сделайте первый шаг к&nbsp;собственному делу.</p>
+                </li>
+                <li class="bz-who__card" data-reveal>
+                  <img class="bz-who__image" src="./img/business/who-2.webp" alt="" width="736" height="560" loading="lazy" />
+                  <h3 class="bz-who__title font-bold">Частные специалисты</h3>
+                  <p class="bz-who__text">Предлагайте свои услуги и находите клиентов.</p>
+                </li>
+                <li class="bz-who__card" data-reveal>
+                  <img class="bz-who__image" src="./img/business/who-3.webp" alt="" width="736" height="560" loading="lazy" />
+                  <h3 class="bz-who__title font-bold">Профессиональные продавцы</h3>
+                  <p class="bz-who__text">Создавайте свою витрину и развивайте продажи.</p>
+                </li>
+                <li class="bz-who__card" data-reveal>
+                  <img class="bz-who__image" src="./img/business/who-4.webp" alt="" width="736" height="560" loading="lazy" />
+                  <h3 class="bz-who__title font-bold">Компании и магазины</h3>
+                  <p class="bz-who__text">Расширяйте аудиторию и привлекайте новых клиентов.</p>
+                </li>
+              </ul>
+              <div class="mk-dots mk-dots--dark flex justify-center lg:hidden" data-snap-dots aria-hidden="true"></div>
+            </div>
+          </section>
+          <!-- Who it is for: end -->
+        </div>
+        <!-- Dark block 1: end -->
+
+        <!-- Business profile: start -->
+        <section class="bz-profile-section relative" data-theme="light">
+          <div class="mk-wrap">
+            <p class="section-label mk-label uppercase" data-reveal data-draw>
+              <span>03</span>
+              <span>Your business profile</span>
+            </p>
+            <div class="mk-head">
+              <h2 class="mk-title mk-title--72 font-black uppercase" data-split>
+                Ваш бизнес.
+                <br />
+                Ваша витрина.
+              </h2>
+              <p class="mk-text mk-head__text bz-head__text" data-reveal>Создайте собственную страницу бизнеса в&nbsp;интернете без необходимости разрабатывать отдельный сайт. Объединяйте товары, услуги, портфолио и&nbsp;контакты в&nbsp;одном Business-профиле на&nbsp;TradeGround.</p>
+            </div>
+          </div>
+
+          <!-- Profile: the pieces fly together into a card on scroll. PC — tabs switch the lower panel, mobile — swipe -->
+          <div class="bz-profile" data-profile data-snap data-tab="1">
+            <div class="bz-profile__stage">
+              <span class="bz-profile__card" aria-hidden="true"></span>
+              <span class="bz-profile__tabs-bg" aria-hidden="true"></span>
+              <img class="bz-piece bz-piece--cover" src="./img/business/piece-cover.webp" alt="Обложка Business-профиля Lumé Beauty Studio" width="1600" height="500" loading="lazy" />
+              <img class="bz-piece bz-piece--info" src="./img/business/piece-info.webp" alt="" width="1600" height="327" loading="lazy" />
+              <img class="bz-piece bz-piece--logo" src="./img/business/piece-logo.webp" alt="" width="138" height="142" loading="lazy" />
+              <img class="bz-piece bz-piece--write" src="./img/business/piece-write.webp" alt="" width="388" height="149" loading="lazy" />
+              <img class="bz-piece bz-piece--call" src="./img/business/piece-call.webp" alt="" width="385" height="149" loading="lazy" />
+              <img class="bz-piece bz-piece--instagram" src="./img/business/piece-instagram.webp" alt="" width="385" height="149" loading="lazy" />
+              <img class="bz-piece bz-piece--site" src="./img/business/piece-site.webp" alt="" width="385" height="149" loading="lazy" />
+              <img class="bz-piece bz-piece--tabs bz-piece--first" src="./img/business/piece-tabs.webp" alt="" width="877" height="69" loading="lazy" />
+              <img class="bz-piece bz-piece--item-1 bz-piece--first" src="./img/business/piece-item-1.webp" alt="" width="509" height="634" loading="lazy" />
+              <img class="bz-piece bz-piece--item-2 bz-piece--first" src="./img/business/piece-item-2.webp" alt="" width="509" height="634" loading="lazy" />
+              <img class="bz-piece bz-piece--item-3 bz-piece--first" src="./img/business/piece-item-3.webp" alt="" width="508" height="634" loading="lazy" />
+              <div class="bz-profile__panels mk-slider__track" data-snap-track>
+                <img class="bz-panel bz-panel--1 is-active" src="./img/business/panel-1.webp" alt="Вкладка «Объявления»" width="1600" height="744" loading="lazy" />
+                <img class="bz-panel bz-panel--2" src="./img/business/panel-2.webp" alt="Вкладка «О компании»" width="1600" height="744" loading="lazy" />
+                <img class="bz-panel bz-panel--3" src="./img/business/panel-3.webp" alt="Вкладка «Портфолио»" width="1600" height="744" loading="lazy" />
+                <img class="bz-panel bz-panel--4" src="./img/business/panel-4.webp" alt="Вкладка «Отзывы»" width="1600" height="744" loading="lazy" />
+              </div>
+              <div class="bz-profile__tabs" role="tablist" aria-label="Вкладки Business-профиля">
+                <button class="bz-tab bz-tab--1" type="button" role="tab" aria-selected="true" data-tab="1">Объявления</button>
+                <button class="bz-tab bz-tab--2" type="button" role="tab" aria-selected="false" data-tab="2">О компании</button>
+                <button class="bz-tab bz-tab--3" type="button" role="tab" aria-selected="false" data-tab="3">Портфолио</button>
+                <button class="bz-tab bz-tab--4" type="button" role="tab" aria-selected="false" data-tab="4">Отзывы</button>
+              </div>
+            </div>
+            <div class="mk-dots flex justify-center lg:hidden" data-snap-dots aria-hidden="true"></div>
+          </div>
+
+          <div class="mk-wrap">
+            <ul class="bz-benefits">
+              <li class="bz-benefit" data-reveal>
+                <span class="bz-benefit__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-biz-store" /></svg>
+                </span>
+                <h3 class="bz-benefit__title font-bold">Персональная страница</h3>
+                <p class="bz-benefit__text">Представляйте свой бизнес в&nbsp;интернете.</p>
+              </li>
+              <li class="bz-benefit" data-reveal>
+                <span class="bz-benefit__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-biz-grid" /></svg>
+                </span>
+                <h3 class="bz-benefit__title font-bold">Витрина объявлений</h3>
+                <p class="bz-benefit__text">Объединяйте товары и&nbsp;услуги в&nbsp;одном месте.</p>
+              </li>
+              <li class="bz-benefit" data-reveal>
+                <span class="bz-benefit__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-biz-photo" /></svg>
+                </span>
+                <h3 class="bz-benefit__title font-bold">Портфолио</h3>
+                <p class="bz-benefit__text">Демонстрируйте свои работы и&nbsp;результаты.</p>
+              </li>
+              <li class="bz-benefit" data-reveal>
+                <span class="bz-benefit__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-biz-star" /></svg>
+                </span>
+                <h3 class="bz-benefit__title font-bold">Рейтинг и отзывы</h3>
+                <p class="bz-benefit__text">Формируйте репутацию и&nbsp;доверие клиентов.</p>
+              </li>
+              <li class="bz-benefit" data-reveal>
+                <span class="bz-benefit__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-biz-users" /></svg>
+                </span>
+                <h3 class="bz-benefit__title font-bold">Подписчики</h3>
+                <p class="bz-benefit__text">Создавайте собственную аудиторию.</p>
+              </li>
+              <li class="bz-benefit" data-reveal>
+                <span class="bz-benefit__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-biz-chats" /></svg>
+                </span>
+                <h3 class="bz-benefit__title font-bold">Прямой контакт</h3>
+                <p class="bz-benefit__text">Общайтесь с&nbsp;клиентами без посредников.</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <!-- Business profile: end -->
+
+        <!-- Business tools: start -->
+        <section class="bz-tools relative" data-theme="light">
+          <div class="mk-wrap">
+            <p class="section-label mk-label uppercase" data-reveal data-draw>
+              <span>04</span>
+              <span>Business tools</span>
+            </p>
+            <div class="mk-head">
+              <h2 class="mk-title mk-title--72 font-black uppercase" data-split>Всё, что нужно для результата</h2>
+              <p class="mk-text mk-head__text bz-head__text" data-reveal>Инструменты, которые помогают привлекать новых клиентов, развивать свою аудиторию и&nbsp;оценивать результаты бизнеса.</p>
+            </div>
+          </div>
+          <div class="bz-tools__box mk-slider" data-snap>
+            <ul class="mk-slider__track bz-tools__grid" data-snap-track>
+              <li class="bz-tool bz-tool--stats" data-reveal>
+                <h3 class="bz-tool__title font-bold">Статистика и аналитика</h3>
+                <p class="bz-tool__text">Отслеживайте результаты и&nbsp;эффективность продвижения своего бизнеса.</p>
+                <div class="bz-tool__dark"><img class="bz-tool__image" src="./img/business/tool-analytics.webp" alt="Статистика Business-профиля" width="1308" height="1426" loading="lazy" /></div>
+              </li>
+              <li class="bz-tool bz-tool--search" data-reveal>
+                <h3 class="bz-tool__title font-bold">Поиск бизнесов</h3>
+                <p class="bz-tool__text">Станьте заметнее для клиентов, которые ищут ваши товары и&nbsp;услуги.</p>
+                <img class="bz-tool__image" src="./img/business/tool-search.webp" alt="" width="742" height="668" loading="lazy" />
+              </li>
+              <li class="bz-tool bz-tool--google" data-reveal>
+                <h3 class="bz-tool__title font-bold">Видимость в&nbsp;Google</h3>
+                <p class="bz-tool__text">Расширяйте свою аудиторию благодаря возможности находить ваш бизнес через Google.</p>
+                <img class="bz-tool__image" src="./img/business/tool-google.webp" alt="" width="742" height="413" loading="lazy" />
+              </li>
+              <li class="bz-tool bz-tool--audience" data-reveal>
+                <h3 class="bz-tool__title font-bold">Развитие аудитории</h3>
+                <p class="bz-tool__text">Формируйте собственную аудиторию и&nbsp;поддерживайте связь с&nbsp;клиентами через подписки и&nbsp;уведомления.</p>
+                <img class="bz-tool__image" src="./img/business/tool-audience.webp" alt="" width="1596" height="805" loading="lazy" />
+              </li>
+              <li class="bz-tool bz-tool--distr" data-reveal>
+                <h3 class="bz-tool__title font-bold">Распространение</h3>
+                <p class="bz-tool__text">Делитесь своими объявлениями в&nbsp;Telegram-группах и&nbsp;расширяйте охват за&nbsp;пределами TradeGround.</p>
+                <img class="bz-tool__image" src="./img/business/tool-distr.webp" alt="" width="742" height="1280" loading="lazy" />
+              </li>
+              <li class="bz-tool bz-tool--promo" data-reveal>
+                <h3 class="bz-tool__title font-bold">Продвижение</h3>
+                <p class="bz-tool__text">Повышайте видимость своих предложений и&nbsp;привлекайте больше потенциальных клиентов.</p>
+                <img class="bz-tool__image" src="./img/business/tool-promo.webp" alt="HIGHLIGHT, TOP и VIP" width="802" height="376" loading="lazy" />
+              </li>
+            </ul>
+            <div class="mk-dots flex justify-center lg:hidden" data-snap-dots aria-hidden="true"></div>
+          </div>
+        </section>
+        <!-- Business tools: end -->
+
+        <!-- Dark block 2 (plans, steps, FAQ): start -->
+        <div class="mk-dark bz-dark bz-dark--bottom relative text-white" data-theme="dark">
+          <div class="mk-dark__glows pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div class="glow mk-glow bz-glow--5"><span class="glow__spot"></span></div>
+            <div class="glow glow--reverse mk-glow bz-glow--6"><span class="glow__spot"></span></div>
+            <div class="glow mk-glow bz-glow--7"><span class="glow__spot"></span></div>
+            <div class="glow glow--reverse mk-glow bz-glow--8"><span class="glow__spot"></span></div>
+          </div>
+
+          <!-- Plans: start -->
+          <section class="bz-plans relative">
+            <div class="mk-wrap">
+              <p class="section-label mk-label uppercase" data-reveal data-draw>
+                <span>05</span>
+                <span>Choose your plan</span>
+              </p>
+              <div class="mk-head">
+                <h2 class="mk-title mk-title--72 heading-gradient font-black uppercase" data-split>Начните бесплатно</h2>
+                <p class="mk-text mk-head__text bz-plans__lead" data-reveal>Создайте Business-профиль бесплатно и&nbsp;подключайте дополнительные возможности, когда они понадобятся вашему бизнесу.</p>
+              </div>
+            </div>
+            <div class="mk-slider" data-snap>
+              <ul class="mk-slider__track bz-plans__list" data-snap-track>
+                <li class="bz-plan" data-reveal>
+                  <h3 class="bz-plan__title font-bold">BUSINESS</h3>
+                  <p class="bz-plan__desc">Всё необходимое для начала и&nbsp;развития своего дела.</p>
+                  <p class="bz-plan__price font-black uppercase">Бесплатно</p>
+                  <ul class="bz-plan__list">
+                    <li>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-tick" /></svg>
+                      Персональный Business-профиль
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-tick" /></svg>
+                      Витрина товаров и услуг
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-tick" /></svg>
+                      Портфолио
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-tick" /></svg>
+                      Рейтинг и отзывы
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-tick" /></svg>
+                      Подписчики
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-tick" /></svg>
+                      Бизнес-статистика
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-tick" /></svg>
+                      Скидка 10% на все виды продвижения
+                    </li>
+                  </ul>
+                  <!-- BACKEND: link to creating a free business profile -->
+                  <div class="bz-plan__button">
+                    <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white" target="_blank" rel="noopener">
+                      <span>Создать бесплатно</span>
+                      <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+                    </a>
+                  </div>
+                </li>
+                <li class="bz-plan bz-plan--pro" data-reveal>
+                  <h3 class="bz-plan__title font-bold">BUSINESS PRO</h3>
+                  <p class="bz-plan__desc">Больше инструментов для активного развития бизнеса.</p>
+                  <p class="bz-plan__price font-black">
+                    9,90&nbsp;€
+                    <span class="bz-plan__period font-normal">/ месяц</span>
+                  </p>
+                  <ul class="bz-plan__list">
+                    <li>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-tick" /></svg>
+                      Все возможности BUSINESS
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-tick" /></svg>
+                      Расширенная PRO-аналитика
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-tick" /></svg>
+                      5 HIGHLIGHT-продвижений в месяц
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-tick" /></svg>
+                      2 TOP-продвижения в месяц
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-tick" /></svg>
+                      Скидка 20% на все виды продвижения
+                    </li>
+                  </ul>
+                  <p class="bz-plan__note">Вы можете отменить подписку в&nbsp;любое время.</p>
+                  <!-- BACKEND: link to connecting BUSINESS PRO -->
+                  <div class="bz-plan__button">
+                    <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--ink" target="_blank" rel="noopener">
+                      <span>Подключить PRO</span>
+                      <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+                    </a>
+                  </div>
+                </li>
+              </ul>
+              <div class="mk-dots mk-dots--dark flex justify-center lg:hidden" data-snap-dots aria-hidden="true"></div>
+            </div>
+            <div class="mk-wrap">
+              <ul class="bz-plans__perks" data-reveal>
+                <li class="bz-perk">
+                  <span class="bz-perk__value font-bold">0%</span>
+                  <span class="bz-perk__label">Комиссия со сделок</span>
+                </li>
+                <li class="bz-perk">
+                  <svg class="icon bz-perk__icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-biz-chats" /></svg>
+                  <span class="bz-perk__label">Прямой контакт с клиентами</span>
+                </li>
+                <li class="bz-perk">
+                  <svg class="icon bz-perk__icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-infinity" /></svg>
+                  <span class="bz-perk__label">Бесплатный профиль без ограничения срока</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+          <!-- Plans: end -->
+
+          <!-- Steps: start -->
+          <section class="bz-steps relative">
+            <div class="mk-wrap">
+              <p class="section-label mk-label uppercase" data-reveal data-draw>
+                <span>06</span>
+                <span>Get started</span>
+              </p>
+              <div class="mk-head">
+                <h2 class="mk-title mk-title--72 heading-gradient font-black uppercase" data-split>Всего три простых шага</h2>
+                <p class="mk-text mk-head__text bz-steps__lead" data-reveal>Начать работу с&nbsp;TradeGround проще, чем кажется.</p>
+              </div>
+              <ol class="bz-steps__list">
+                <li class="bz-step" data-reveal>
+                  <span class="bz-step__num">
+                    <span class="bz-step__line"></span>
+                    01
+                  </span>
+                  <h3 class="bz-step__title font-black uppercase">
+                    Создайте
+                    <br class="hidden lg:inline" />
+                    Business-профиль
+                  </h3>
+                  <p class="bz-step__text">Добавьте информацию о&nbsp;своём бизнесе, логотип и&nbsp;контакты.</p>
+                </li>
+                <li class="bz-step" data-reveal>
+                  <span class="bz-step__num">
+                    <span class="bz-step__line"></span>
+                    02
+                  </span>
+                  <h3 class="bz-step__title font-black uppercase">
+                    Наполните свою
+                    <br class="hidden lg:inline" />
+                    витрину
+                  </h3>
+                  <p class="bz-step__text">Размещайте товары, услуги и&nbsp;примеры своих работ.</p>
+                </li>
+                <li class="bz-step" data-reveal>
+                  <span class="bz-step__num">
+                    <span class="bz-step__line"></span>
+                    03
+                  </span>
+                  <h3 class="bz-step__title font-black uppercase">
+                    Развивайте
+                    <br class="hidden lg:inline" />
+                    своё дело
+                  </h3>
+                  <p class="bz-step__text">Привлекайте клиентов, продвигайте предложения и&nbsp;отслеживайте результаты.</p>
+                </li>
+              </ol>
+            </div>
+          </section>
+          <!-- Steps: end -->
+
+          <!-- FAQ: start -->
+          <section class="bz-faq relative">
+            <div class="mk-wrap bz-faq__inner">
+              <div class="bz-faq__head">
+                <p class="section-label mk-label uppercase" data-reveal data-draw>
+                  <span>07</span>
+                  <span>FAQ</span>
+                </p>
+                <h2 class="mk-title mk-title--72 bz-faq__title heading-gradient font-black uppercase" data-split>
+                  Часто
+                  <br class="hidden lg:inline" />
+                  задаваемые
+                  <br />
+                  вопросы
+                </h2>
+              </div>
+              <!-- BACKEND: questions and answers -->
+              <ul class="bz-faq__list" data-faq>
+                <li class="bz-faq__item is-open" data-reveal>
+                  <button class="bz-faq__question font-bold" type="button" aria-expanded="true" data-faq-toggle>
+                    Действительно ли Business-профиль бесплатный?
+                    <span class="bz-faq__icon" aria-hidden="true"></span>
+                  </button>
+                  <div class="bz-faq__answer"><p>Да. Вы можете создать Business-профиль и&nbsp;пользоваться его основными возможностями бесплатно, без ограничения по&nbsp;времени.</p></div>
+                </li>
+                <li class="bz-faq__item" data-reveal>
+                  <button class="bz-faq__question font-bold" type="button" aria-expanded="false" data-faq-toggle>
+                    Могу ли я создать Business-профиль, если только начинаю своё дело?
+                    <span class="bz-faq__icon" aria-hidden="true"></span>
+                  </button>
+                  <div class="bz-faq__answer"><p>Да. TradeGround подходит как для начинающих предпринимателей и&nbsp;частных специалистов, так и&nbsp;для действующих компаний и&nbsp;магазинов. Создайте свою витрину, предлагайте товары и&nbsp;услуги и&nbsp;находите первых клиентов.</p></div>
+                </li>
+                <li class="bz-faq__item" data-reveal>
+                  <button class="bz-faq__question font-bold" type="button" aria-expanded="false" data-faq-toggle>
+                    В каких сферах бизнеса можно использовать TradeGround?
+                    <span class="bz-faq__icon" aria-hidden="true"></span>
+                  </button>
+                  <div class="bz-faq__answer"><p>TradeGround подходит для бизнеса в&nbsp;любой сфере деятельности&nbsp;— от&nbsp;торговли и&nbsp;бытовых услуг до&nbsp;красоты, образования, строительства, недвижимости и&nbsp;профессиональных услуг. Вы можете объединять товары и&nbsp;услуги нескольких направлений в&nbsp;одном Business-профиле.</p></div>
+                </li>
+                <li class="bz-faq__item" data-reveal>
+                  <button class="bz-faq__question font-bold" type="button" aria-expanded="false" data-faq-toggle>
+                    Взимает ли TradeGround комиссию с продаж?
+                    <span class="bz-faq__icon" aria-hidden="true"></span>
+                  </button>
+                  <div class="bz-faq__answer"><p>Нет. Вы общаетесь с&nbsp;клиентами напрямую. TradeGround не&nbsp;взимает комиссию со&nbsp;сделок.</p></div>
+                </li>
+                <li class="bz-faq__item" data-reveal>
+                  <button class="bz-faq__question font-bold" type="button" aria-expanded="false" data-faq-toggle>
+                    Нужен ли мне собственный сайт?
+                    <span class="bz-faq__icon" aria-hidden="true"></span>
+                  </button>
+                  <div class="bz-faq__answer"><p>Нет. Business-профиль позволяет представить свои товары, услуги, портфолио и&nbsp;контакты на&nbsp;отдельной странице TradeGround. Если у&nbsp;вас уже есть собственный сайт, вы можете добавить ссылку на&nbsp;него в&nbsp;Business-профиль и&nbsp;привлекать дополнительных посетителей.</p></div>
+                </li>
+                <li class="bz-faq__item" data-reveal>
+                  <button class="bz-faq__question font-bold" type="button" aria-expanded="false" data-faq-toggle>
+                    Чем BUSINESS отличается от BUSINESS PRO?
+                    <span class="bz-faq__icon" aria-hidden="true"></span>
+                  </button>
+                  <div class="bz-faq__answer"><p>BUSINESS PRO предоставляет расширенную аналитику, дополнительные инструменты продвижения и&nbsp;повышенную скидку на&nbsp;рекламу.</p></div>
+                </li>
+                <li class="bz-faq__item" data-reveal>
+                  <button class="bz-faq__question font-bold" type="button" aria-expanded="false" data-faq-toggle>
+                    Могу ли я отменить подписку BUSINESS PRO?
+                    <span class="bz-faq__icon" aria-hidden="true"></span>
+                  </button>
+                  <div class="bz-faq__answer"><p>Да. Вы можете отключить автоматическое продление подписки в&nbsp;любое время.</p></div>
+                </li>
+              </ul>
+            </div>
+          </section>
+          <!-- FAQ: end -->
+        </div>
+        <!-- Dark block 2: end -->
+
+        <!-- Ready to grow: start -->
+        <section class="mk-ready bz-ready relative" data-theme="light">
+          <div class="mk-wrap mk-ready__inner">
+            <p class="section-label mk-label uppercase" data-reveal data-draw>
+              <span>08</span>
+              <span>Ready to grow?</span>
+            </p>
+            <h2 class="mk-title bz-ready__title font-black uppercase" data-split>Начните уже сегодня</h2>
+            <p class="mk-text mk-ready__text bz-ready__text" data-reveal>Создайте бесплатный Business-профиль и&nbsp;откройте новые возможности для своего дела.</p>
+            <div class="mk-ready__button" data-reveal>
+              <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--ink" target="_blank" rel="noopener">
+                <span>Создать бизнес-профиль</span>
+                <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+              </a>
+            </div>
+            <div class="mk-ready__phone bz-ready__phone hidden lg:block" aria-hidden="true">
+              <img class="mk-ready__image" src="./img/business/cta-phone.webp" alt="" width="760" height="894" loading="lazy" />
+            </div>
+          </div>
+        </section>
+        <!-- Ready to grow: end -->
+      </main>
+
+      <!-- Footer: start -->
+      <footer class="footer relative text-white" data-theme="dark">
+        <div class="footer__bg pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 999px)" srcset="./img/decor/footer-bg-mob.webp" />
+            <img src="./img/decor/footer-bg.webp" alt="" width="1920" height="1086" loading="lazy" />
+          </picture>
+        </div>
+        <div class="footer__inner container relative z-1">
+          <div class="footer__main flex flex-col items-center text-center">
+            <a class="footer__logo" href="https://tradeground.shafem.com/" aria-label="TradeGround — на главную" data-reveal>
+              <img src="./img/logo/logo.webp" alt="TradeGround" width="845" height="272" loading="lazy" />
+            </a>
+            <p class="footer__text font-semibold" data-reveal>Единая экосистема товаров, услуг и возможностей для жизни в Германии</p>
+            <ul class="footer__tags flex justify-center uppercase" data-reveal>
+              <li class="tag tag--lime">Telegram</li>
+              <li class="tag tag--lime">Marketplace</li>
+              <li class="tag tag--lime">Services</li>
+              <li class="tag tag--lime">Community</li>
+            </ul>
+            <div data-reveal>
+              <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--white" target="_blank" rel="noopener">
+                <span>Начать</span>
+                <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+              </a>
+            </div>
+          </div>
+          <!-- Mobile: menu, socials + Telegram button, copyright; desktop: menu + QR on one row, copyright + socials below -->
+          <div class="footer__rest">
+            <nav class="footer__nav" aria-label="Меню в футере">
+              <ul class="menu footer-menu">
+                <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
+                <li class="menu-item"><a href="./about.html">О нас</a></li>
+                <li class="menu-item"><a href="./marketplace.html">Marketplace</a></li>
+                <li class="menu-item current-menu-item"><a href="./business.html" aria-current="page">Для Бизнеса</a></li>
+                <li class="menu-item"><a href="./contacts.html">Контакты</a></li>
+                <li class="menu-item"><a href="./privacy.html">Политика конфиденциальности</a></li>
+              </ul>
+            </nav>
+            <div class="footer__app flex items-center">
+              <div class="footer__qr hidden lg:block"><img src="./img/decor/qr.webp" alt="QR-код: открыть TradeGround в Telegram" width="290" height="290" loading="lazy" /></div>
+              <div class="footer__app-text">
+                <p class="hidden font-bold uppercase leading-120 lg:block">TradeGround в вашем телефоне</p>
+                <p class="hidden leading-135 text-white/70 lg:block">
+                  Сканируйте QR-код, чтобы открыть
+                  <br />
+                  маркетплейс в Telegram.
+                </p>
+                <a href="https://t.me/TradeGroundBot?start=lang_ua" class="button-cta button-goo button-cta--lime footer__app-button" target="_blank" rel="noopener">
+                  <span>Открыть в Telegram</span>
+                  <svg class="icon button-cta__arrow" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-arrow" /></svg>
+                </a>
+              </div>
+            </div>
+            <div class="footer__socials">
+              <ul class="socials flex items-center">
+                <li>
+                  <a class="socials__link" href="https://www.instagram.com/tradeground/" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-instagram" /></svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="socials__link" href="https://t.me/tradeground_support" target="_blank" rel="noopener" aria-label="Telegram">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=66#i-telegram" /></svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <p class="footer__copy font-semibold">© 2026 "TradeGround". Все права защищены</p>
+          </div>
+        </div>
+      </footer>
+      <!-- Footer: end -->
+    </div>
+
+    <!-- Gooey button fill: one filter per page -->
+    <svg class="goo-filter" aria-hidden="true" focusable="false">
+      <filter id="goo" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" />
+      </filter>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+    <script src="./js/scripts.js?v=66"></script>
+  </body>
+</html>

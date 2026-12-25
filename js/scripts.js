@@ -292,6 +292,121 @@
     });
   }
 
+  /* Drawing left to right: lines, underlines, sketches (data-draw). The effect itself is CSS, here — the start on scroll */
+  function initDraw() {
+    const items = $$('[data-draw]');
+    if (!items.length) return;
+    if (!hasGsap || isCalm) {
+      items.forEach((el) => el.classList.add('is-drawn'));
+      return;
+    }
+    ScrollTrigger.batch(items, {
+      start: 'top 88%',
+      once: true,
+      onEnter: (batch) => batch.forEach((el) => el.classList.add('is-drawn')),
+    });
+  }
+
+  /* Mobile slider on scroll-snap (data-snap): swipe is native, here — dots and a tap on a dot. From 1000 the track is a grid */
+  function initSnap() {
+    $$('[data-snap]').forEach((box) => {
+      const track = $('[data-snap-track]', box);
+      const dotsBox = $('[data-snap-dots]', box);
+      if (!track || !dotsBox) return;
+      const slides = [...track.children];
+      const dots = slides.map((slide) => {
+        const dot = document.createElement('span');
+        dot.addEventListener('click', () =>
+          track.scrollTo({ left: slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2, behavior: 'smooth' }),
+        );
+        dotsBox.append(dot);
+        return dot;
+      });
+      let frame = 0;
+      const sync = () => {
+        frame = 0;
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let current = 0;
+        slides.forEach((slide, i) => {
+          const d = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center);
+          const best = Math.abs(slides[current].offsetLeft + slides[current].offsetWidth / 2 - center);
+          if (d < best) current = i;
+        });
+        dots.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
+      };
+      track.addEventListener('scroll', () => frame || (frame = requestAnimationFrame(sync)), { passive: true });
+      sync();
+    });
+  }
+
+  /* Business profile (data-profile): the pieces fly together on scroll.
+     PC — a tab dissolves the current panel and flies in the new one; «Объявления» replays the fly of its pieces.
+     Mobile — panels are a swipe slider, a tab scrolls to its panel */
+  function initProfile() {
+    const box = $('[data-profile]');
+    if (!box) return;
+    const track = $('[data-snap-track]', box);
+    const panels = $$('.bz-panel', box);
+    const tabs = $$('[data-tab]', box).filter((el) => el.tagName === 'BUTTON');
+    const desktop = window.matchMedia('(min-width: 1000px)');
+
+    const select = (n) => tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.tab === n)));
+
+    if (!hasGsap || isCalm) box.classList.add('is-assembled');
+    else
+      ScrollTrigger.create({
+        trigger: box,
+        start: 'top 70%',
+        once: true,
+        onEnter: () => box.classList.add('is-assembled'),
+      });
+
+    tabs.forEach((tab) =>
+      tab.addEventListener('click', () => {
+        const n = tab.dataset.tab;
+        select(n);
+        if (!desktop.matches) {
+          const panel = panels[Number(n) - 1];
+          track.scrollTo({ left: panel.offsetLeft, behavior: 'smooth' });
+          return;
+        }
+        if (box.dataset.tab === n) return;
+        box.dataset.tab = n;
+        panels.forEach((panel, i) => panel.classList.toggle('is-active', String(i + 1) === n));
+        if (n === '1' && !isCalm) {
+          box.classList.add('is-replay');
+          void box.offsetWidth;
+          requestAnimationFrame(() => box.classList.remove('is-replay'));
+        }
+      }),
+    );
+
+    // Mobile: the swiped panel marks its tab
+    let frame = 0;
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (desktop.matches || frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          select(String(Math.round(track.scrollLeft / track.clientWidth) + 1));
+        });
+      },
+      { passive: true },
+    );
+  }
+
+  /* FAQ (data-faq): the answer opens smoothly, the others stay as they are */
+  function initFaq() {
+    $$('[data-faq-toggle]').forEach((button) =>
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        const isOpen = item.classList.toggle('is-open');
+        button.setAttribute('aria-expanded', String(isOpen));
+      }),
+    );
+  }
+
   /* Category cards: born at the center, grow and fly out past the edges */
   // CLIENT: instead of static cards from the design — fly-out as in the reference video.
   // Path is a ray from the center through the card position in the design: distance 0 — center, 1 — position from CSS
@@ -915,6 +1030,10 @@
     initScroll,
     initHeadings,
     initReveal,
+    initDraw,
+    initSnap,
+    initProfile,
+    initFaq,
     initFly,
     initHeroVideo,
     initIntro,
