@@ -29,7 +29,7 @@
       [63, 26, 12, 22, 0.1, 0.2, 0.6],
       [30, 70, 32, 62, 0.12, 0.14, 0.7],
       [70, 44, 42, 82, 0.15, 0.07, 0.75],
-      [50, 50, 105, 120, 0.2, 0, 0.85],
+      [50, 50, 140, 200, 0.2, 0, 0.85], // covers the rounded ends too: the fill finishes with blobs, not with the background
     ],
   };
 
@@ -43,6 +43,8 @@
   /* Utilities */
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  // Icon from the sprite: the path with ?v= is taken from an icon already on the page
+  const spriteHref = (name) => `${$('use[href*="sprite.svg"]')?.getAttribute('href').split('#')[0] || ''}#i-${name}`;
   const root = document.documentElement;
   const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
   const isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -59,17 +61,9 @@
     Object.assign(CONFIG.reveal, { duration: CONFIG.reveal.duration * k, stagger: CONFIG.reveal.stagger * k });
   }
 
-  // data-wait-scroll: a block partly visible on the first screen waits for the first scroll,
-  // otherwise its animation played right on opening (About, block 02)
-  const afterScroll = (fn) => {
-    if (window.scrollY > 0) return fn();
-    const go = () => {
-      window.removeEventListener('scroll', go);
-      fn();
-    };
-    window.addEventListener('scroll', go, { passive: true });
-  };
-  const waits = (el) => Boolean(el.closest('[data-wait-scroll]'));
+  // CLIENT: data-reveal-early — a block partly visible on the first screen animates right after the preloader:
+  // its parts start as soon as they enter the screen, not at 88–92% (About, block 02)
+  const isEarly = (el) => Boolean(el.closest('[data-reveal-early]'));
 
   const afterIntro = (fn) => (introDone || !root.classList.contains('is-loading') ? fn() : introQueue.push(fn));
   const flushIntro = () => {
@@ -299,11 +293,12 @@
       syncGradient(heading);
       if (heading.closest('.hero')) return; // the hero is revealed by initIntro
       gsap.set($$('.letter', heading), { autoAlpha: 0 });
-      const start = () =>
+      afterIntro(() =>
         lettersTimeline(heading, {
-          scrollTrigger: { trigger: heading, start: 'top 88%', once: true }, // CLIENT: reveal once
-        });
-      afterIntro(() => (waits(heading) ? afterScroll(start) : start()));
+          // CLIENT: reveal once
+          scrollTrigger: { trigger: heading, start: isEarly(heading) ? 'top bottom' : 'top 88%', once: true },
+        }),
+      );
     });
     const sync = () => headings.forEach(syncGradient);
     document.fonts.ready.then(sync);
@@ -323,15 +318,18 @@
     afterIntro(() => {
       if (now.length) gsap.to(now, { y: 0, opacity: 1, duration, stagger, ease, delay: 0.15 });
       const items = $$('[data-reveal]:not([data-reveal="now"])');
-      const batch = (list) =>
+      const batch = (list, start) =>
         list.length &&
         ScrollTrigger.batch(list, {
-          start: 'top 92%',
+          start,
           once: true,
           onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration, stagger, ease, overwrite: true }),
         });
-      batch(items.filter((el) => !waits(el)));
-      afterScroll(() => batch(items.filter(waits)));
+      batch(
+        items.filter((el) => !isEarly(el)),
+        'top 92%',
+      );
+      batch(items.filter(isEarly), 'top bottom');
     });
   }
 
@@ -350,29 +348,33 @@
     // Inside data-draw-scope the drawings start together with their block (scope top at 60%), each with its own CSS delay
     const scoped = items.filter((el) => el.closest('[data-draw-scope]'));
     const plain = items.filter((el) => !scoped.includes(el));
-    const batch = (list) =>
+    const batch = (list, start) =>
       list.length &&
       ScrollTrigger.batch(list, {
-        start: 'top 88%',
+        start,
         once: true,
         onEnter: (els) => els.forEach((el) => el.classList.add('is-drawn')),
       });
-    const scopes = (list) =>
+    const scopes = (list, start) =>
       new Set(list.map((el) => el.closest('[data-draw-scope]'))).forEach((scope) =>
         ScrollTrigger.create({
           trigger: scope,
-          start: 'top 60%',
+          start,
           once: true,
           onEnter: () => $$('[data-draw]', scope).forEach((el) => el.classList.add('is-drawn')),
         }),
       );
     afterIntro(() => {
-      batch(plain.filter((el) => !waits(el)));
-      scopes(scoped.filter((el) => !waits(el)));
-      afterScroll(() => {
-        batch(plain.filter(waits));
-        scopes(scoped.filter(waits));
-      });
+      batch(
+        plain.filter((el) => !isEarly(el)),
+        'top 88%',
+      );
+      batch(plain.filter(isEarly), 'top bottom');
+      scopes(
+        scoped.filter((el) => !isEarly(el)),
+        'top 60%',
+      );
+      scopes(scoped.filter(isEarly), 'top bottom');
     });
   }
 
@@ -441,13 +443,41 @@
         track.scrollTo({ left: panel.offsetLeft, behavior: 'smooth' });
         return;
       }
-      // CLIENT: the pieces fly together only once, on scroll; a tab just dissolves one panel into another
+      // CLIENT: the pieces fly together only once, on scroll; then each tab panel flies in, the first one too
+      if (box.dataset.tab === n) return;
+      box.classList.add('is-switched');
       box.dataset.tab = n;
       panels.forEach((panel, i) => panel.classList.toggle('is-active', String(i + 1) === n));
       dots.forEach((dot, i) => dot.classList.toggle('is-active', String(i + 1) === n));
     };
     tabs.forEach((tab) => tab.addEventListener('click', () => show(tab.dataset.tab)));
     dots.forEach((dot, i) => dot.addEventListener('click', () => desktop.matches && show(String(i + 1))));
+
+    // CLIENT: mobile — a swipe over the static top part (cover, info, buttons) changes the panels below too
+    let touch = null;
+    const stage = $('.bz-profile__stage', box);
+    stage.addEventListener(
+      'touchstart',
+      (e) => {
+        touch = desktop.matches || e.target.closest('[data-snap-track]') ? null : e.touches[0];
+        if (touch) touch = { x: touch.clientX, y: touch.clientY };
+      },
+      { passive: true },
+    );
+    stage.addEventListener(
+      'touchend',
+      (e) => {
+        if (!touch) return;
+        const dx = e.changedTouches[0].clientX - touch.x;
+        const dy = e.changedTouches[0].clientY - touch.y;
+        touch = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        const current = Math.round(track.scrollLeft / track.clientWidth);
+        const next = Math.min(panels.length - 1, Math.max(0, current + (dx < 0 ? 1 : -1)));
+        if (next !== current) show(String(next + 1));
+      },
+      { passive: true },
+    );
 
     // Mobile: the swiped panel marks its tab
     let frame = 0;
@@ -462,6 +492,110 @@
       },
       { passive: true },
     );
+  }
+
+  /* Picture popup (data-zoom inside data-zoom-group): mobile only, as the product photos in AquaStream —
+     a tap opens the picture over a dark backdrop; swipe or arrows for the neighbours, close: cross, backdrop, swipe down, Esc */
+  function initZoom() {
+    $$('[data-zoom-group]').forEach((group) => {
+      const images = $$('[data-zoom]', group);
+      if (!images.length) return;
+      const box = document.createElement('div');
+      box.className = 'zoom';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', 'Просмотр изображения');
+      box.hidden = true;
+      box.innerHTML = `
+        <div class="zoom__top"><span class="zoom__count"></span>
+          <button type="button" class="zoom__close" aria-label="Закрыть"><svg class="icon" aria-hidden="true" focusable="false"><use href="${spriteHref('close')}" /></svg></button></div>
+        <figure class="zoom__stage"><img class="zoom__image" alt="" /><figcaption class="zoom__caption"></figcaption></figure>
+        <div class="zoom__nav">
+          <button type="button" class="zoom__arrow zoom__arrow--prev" aria-label="Предыдущее изображение"><svg class="icon" aria-hidden="true" focusable="false"><use href="${spriteHref('arrow-line')}" /></svg></button>
+          <button type="button" class="zoom__arrow" aria-label="Следующее изображение"><svg class="icon" aria-hidden="true" focusable="false"><use href="${spriteHref('arrow-line')}" /></svg></button>
+        </div>`;
+      document.body.append(box);
+      const image = $('.zoom__image', box);
+      const caption = $('.zoom__caption', box);
+      const count = $('.zoom__count', box);
+      const [prev, next] = $$('.zoom__arrow', box);
+      let index = 0;
+      let lastFocus = null;
+
+      const render = () => {
+        const src = images[index];
+        image.src = src.currentSrc || src.src;
+        // Caption: the card title, the picture alt is often empty (decorative in the card)
+        const text = src.closest('li')?.querySelector('h3')?.textContent.trim() || src.alt;
+        image.alt = src.alt || text;
+        caption.textContent = text;
+        count.textContent = `${index + 1} / ${images.length}`;
+        prev.disabled = index === 0;
+        next.disabled = index === images.length - 1;
+      };
+      const go = (step) => {
+        const n = index + step;
+        if (n < 0 || n >= images.length) return;
+        index = n;
+        box.classList.remove('is-moving');
+        box.style.setProperty('--from', `${step * 24}px`);
+        void box.offsetWidth; // restart the slide-in
+        render();
+        box.classList.add('is-moving');
+      };
+      const open = (i) => {
+        index = i;
+        lastFocus = document.activeElement;
+        render();
+        box.hidden = false;
+        document.body.classList.add('is-locked');
+        requestAnimationFrame(() => box.classList.add('is-open'));
+        $('.zoom__close', box).focus({ preventScroll: true });
+      };
+      const close = () => {
+        box.classList.remove('is-open', 'is-moving');
+        document.body.classList.remove('is-locked');
+        setTimeout(() => (box.hidden = true), 300);
+        lastFocus?.focus?.({ preventScroll: true });
+      };
+
+      images.forEach((img, i) =>
+        img.addEventListener('click', () => {
+          if (!isDesktop()) open(i);
+        }),
+      );
+      $('.zoom__close', box).addEventListener('click', close);
+      prev.addEventListener('click', () => go(-1));
+      next.addEventListener('click', () => go(1));
+      box.addEventListener('click', (e) => {
+        if (e.target === box || e.target.classList.contains('zoom__stage')) close();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (box.hidden) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') go(-1);
+        if (e.key === 'ArrowRight') go(1);
+      });
+      onWidthChange(() => !box.hidden && isDesktop() && close());
+
+      // Swipe: sideways — neighbour, down — close
+      let start = null;
+      box.addEventListener('touchstart', (e) => (start = { x: e.touches[0].clientX, y: e.touches[0].clientY }), {
+        passive: true,
+      });
+      box.addEventListener(
+        'touchend',
+        (e) => {
+          if (!start) return;
+          const dx = e.changedTouches[0].clientX - start.x;
+          const dy = e.changedTouches[0].clientY - start.y;
+          start = null;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+          else if (dy > 80 && dy > Math.abs(dx)) close();
+        },
+        { passive: true },
+      );
+    });
   }
 
   /* FAQ (data-faq): the answer opens smoothly, the others stay as they are */
@@ -1026,9 +1160,7 @@
   function toast({ title, text }) {
     const box = $('[data-toasts]');
     if (!box) return;
-    // the sprite path with ?v= is taken from an icon already on the page
-    const sprite = $('use[href*="sprite.svg"]')?.getAttribute('href').split('#')[0] || '';
-    const icon = `<svg class="icon" aria-hidden="true" focusable="false"><use href="${sprite}#i-close" /></svg>`;
+    const icon = `<svg class="icon" aria-hidden="true" focusable="false"><use href="${spriteHref('close')}" /></svg>`;
     const el = document.createElement('div');
     el.className = 'toast';
     el.setAttribute('role', 'alert');
@@ -1107,6 +1239,7 @@
     initDraw,
     initSnap,
     initProfile,
+    initZoom,
     initFaq,
     initFly,
     initHeroVideo,
