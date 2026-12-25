@@ -48,6 +48,16 @@
   const isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isDesktop = () => window.innerWidth >= CONFIG.breakpointLg;
 
+  // On-load animations wait for the preloader: otherwise the first screen played out under it.
+  // initIntro calls flushIntro when the preloader starts to fade (same moment the home hero opens)
+  const introQueue = [];
+  let introDone = false;
+  const afterIntro = (fn) => (introDone || !root.classList.contains('is-loading') ? fn() : introQueue.push(fn));
+  const flushIntro = () => {
+    introDone = true;
+    introQueue.splice(0).forEach((fn) => fn());
+  };
+
   function plural(n, one, few, many) {
     const d = n % 10;
     const h = n % 100;
@@ -268,9 +278,12 @@
       splitHeading(heading);
       syncGradient(heading);
       if (heading.closest('.hero')) return; // the hero is revealed by initIntro
-      lettersTimeline(heading, {
-        scrollTrigger: { trigger: heading, start: 'top 88%', once: true }, // CLIENT: reveal once
-      });
+      gsap.set($$('.letter', heading), { autoAlpha: 0 });
+      afterIntro(() =>
+        lettersTimeline(heading, {
+          scrollTrigger: { trigger: heading, start: 'top 88%', once: true }, // CLIENT: reveal once
+        }),
+      );
     });
     const sync = () => headings.forEach(syncGradient);
     document.fonts.ready.then(sync);
@@ -281,14 +294,19 @@
   function initReveal() {
     if (!hasGsap || isCalm) return;
     const { y, duration, stagger, ease } = CONFIG.reveal;
+    // CLIENT: mobile sliders show at once — slides flying in under a finger jumped and slid sideways.
+    // From 1000 the track is a grid and the cards still fly in one by one
+    if (!isDesktop()) $$('[data-snap-track] > [data-reveal]').forEach((el) => el.removeAttribute('data-reveal'));
     gsap.set('[data-reveal]', { y });
     // data-reveal="now" — reveals right after load, without waiting for scroll
     const now = $$('[data-reveal="now"]');
-    if (now.length) gsap.to(now, { y: 0, opacity: 1, duration, stagger, ease, delay: 0.15 });
-    ScrollTrigger.batch('[data-reveal]:not([data-reveal="now"])', {
-      start: 'top 92%',
-      once: true,
-      onEnter: (items) => gsap.to(items, { y: 0, opacity: 1, duration, stagger, ease, overwrite: true }),
+    afterIntro(() => {
+      if (now.length) gsap.to(now, { y: 0, opacity: 1, duration, stagger, ease, delay: 0.15 });
+      ScrollTrigger.batch('[data-reveal]:not([data-reveal="now"])', {
+        start: 'top 92%',
+        once: true,
+        onEnter: (items) => gsap.to(items, { y: 0, opacity: 1, duration, stagger, ease, overwrite: true }),
+      });
     });
   }
 
@@ -300,10 +318,29 @@
       items.forEach((el) => el.classList.add('is-drawn'));
       return;
     }
-    ScrollTrigger.batch(items, {
-      start: 'top 88%',
-      once: true,
-      onEnter: (batch) => batch.forEach((el) => el.classList.add('is-drawn')),
+    // Drawn — drop the mask (see .is-done in CSS)
+    document.addEventListener('animationend', (e) => {
+      if (e.animationName === 'draw') e.target.closest('[data-draw]')?.classList.add('is-done');
+    });
+    // Inside data-draw-scope the drawings start together with their block (scope top at 60%), each with its own CSS delay
+    const scoped = items.filter((el) => el.closest('[data-draw-scope]'));
+    afterIntro(() => {
+      ScrollTrigger.batch(
+        items.filter((el) => !scoped.includes(el)),
+        {
+          start: 'top 88%',
+          once: true,
+          onEnter: (batch) => batch.forEach((el) => el.classList.add('is-drawn')),
+        },
+      );
+      new Set(scoped.map((el) => el.closest('[data-draw-scope]'))).forEach((scope) =>
+        ScrollTrigger.create({
+          trigger: scope,
+          start: 'top 60%',
+          once: true,
+          onEnter: () => $$('[data-draw]', scope).forEach((el) => el.classList.add('is-drawn')),
+        }),
+      );
     });
   }
 
@@ -354,32 +391,31 @@
 
     if (!hasGsap || isCalm) box.classList.add('is-assembled');
     else
-      ScrollTrigger.create({
-        trigger: box,
-        start: 'top 70%',
-        once: true,
-        onEnter: () => box.classList.add('is-assembled'),
-      });
+      afterIntro(() =>
+        ScrollTrigger.create({
+          trigger: box,
+          start: 'top 70%',
+          once: true,
+          onEnter: () => box.classList.add('is-assembled'),
+        }),
+      );
 
-    tabs.forEach((tab) =>
-      tab.addEventListener('click', () => {
-        const n = tab.dataset.tab;
-        select(n);
-        if (!desktop.matches) {
-          const panel = panels[Number(n) - 1];
-          track.scrollTo({ left: panel.offsetLeft, behavior: 'smooth' });
-          return;
-        }
-        if (box.dataset.tab === n) return;
-        box.dataset.tab = n;
-        panels.forEach((panel, i) => panel.classList.toggle('is-active', String(i + 1) === n));
-        if (n === '1' && !isCalm) {
-          box.classList.add('is-replay');
-          void box.offsetWidth;
-          requestAnimationFrame(() => box.classList.remove('is-replay'));
-        }
-      }),
-    );
+    // Dots under the profile (made by initSnap): on phones they follow the swipe, on PC they switch tabs too
+    const dots = $$('[data-snap-dots] > span', box.parentElement);
+    const show = (n) => {
+      select(n);
+      if (!desktop.matches) {
+        const panel = panels[Number(n) - 1];
+        track.scrollTo({ left: panel.offsetLeft, behavior: 'smooth' });
+        return;
+      }
+      // CLIENT: the pieces fly together only once, on scroll; a tab just dissolves one panel into another
+      box.dataset.tab = n;
+      panels.forEach((panel, i) => panel.classList.toggle('is-active', String(i + 1) === n));
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', String(i + 1) === n));
+    };
+    tabs.forEach((tab) => tab.addEventListener('click', () => show(tab.dataset.tab)));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => desktop.matches && show(String(i + 1))));
 
     // Mobile: the swiped panel marks its tab
     let frame = 0;
@@ -655,6 +691,7 @@
     const hero = $('.hero');
     if (!hasGsap || isCalm) {
       root.classList.remove('is-loading');
+      flushIntro();
       return;
     }
     const title = $('.hero__title');
@@ -679,6 +716,7 @@
     }
     if (!preloader || !root.classList.contains('is-loading')) {
       opening.play();
+      flushIntro();
       return;
     }
     const logo = $('.preloader__logo', preloader);
@@ -694,7 +732,10 @@
         .to(halo, { opacity: 0.8, duration: 1.9, ease: 'power2.out' }, 0.25)
         .to(halo, { opacity: 0.65, duration: 0.45, ease: 'sine.inOut' }, 2.25)
         .to(preloader, { opacity: 0, duration: 0.5, ease: 'power1.inOut' }, 2.5)
-        .add(() => opening.play(), 2.5)
+        .add(() => {
+          opening.play();
+          flushIntro();
+        }, 2.5)
         .add(() => root.classList.remove('is-loading'));
     // Start once the logo and the glow are decoded, otherwise they popped in mid-fade. Wait no longer than 1.2 s
     const ready = [logo, halo].map((img) => (img?.decode ? img.decode().catch(() => {}) : null));
