@@ -29,7 +29,7 @@
       [63, 26, 12, 22, 0.1, 0.2, 0.6],
       [30, 70, 32, 62, 0.12, 0.14, 0.7],
       [70, 44, 42, 82, 0.15, 0.07, 0.75],
-      [50, 50, 140, 200, 0.2, 0, 0.85], // covers the rounded ends too: the fill finishes with blobs, not with the background
+      [50, 50, 105, 120, 0.2, 0, 0.85],
     ],
   };
 
@@ -56,7 +56,7 @@
   let introDone = false;
   // CLIENT: About — appearance effects faster (letters and reveal; the drawings — --draw-speed in CSS)
   if (document.querySelector('main.about')) {
-    const k = 0.6;
+    const k = 0.8;
     Object.assign(CONFIG.letters, { duration: CONFIG.letters.duration * k, stagger: CONFIG.letters.stagger * k });
     Object.assign(CONFIG.reveal, { duration: CONFIG.reveal.duration * k, stagger: CONFIG.reveal.stagger * k });
   }
