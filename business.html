@@ -85,6 +85,7 @@
           </a>
           <nav class="header__nav hidden lg:block" aria-label="Главное меню">
             <ul class="menu header-menu">
+              <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
               <li class="menu-item"><a href="./about.html">О нас</a></li>
               <li class="menu-item"><a href="./marketplace.html">Marketplace</a></li>
               <li class="menu-item current-menu-item"><a href="./business.html" aria-current="page">Для Бизнеса</a></li>
@@ -93,7 +94,6 @@
           </nav>
           <div class="header__actions flex items-center">
             <div class="hidden lg:block">
-              <!-- BACKEND: this page in other languages. STUB: no UA, EN, DE translations yet -->
               <nav class="lang-switch" aria-label="Язык сайта" data-lang>
                 <button type="button" class="sub-menu-toggle button-goo" aria-expanded="false" aria-controls="lang-list-pc">
                   <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=72#i-globe" /></svg>
@@ -145,13 +145,13 @@
         <div class="drawer__body">
           <nav aria-label="Мобильное меню">
             <ul class="menu drawer-menu">
+              <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
               <li class="menu-item"><a href="./about.html">О нас</a></li>
               <li class="menu-item"><a href="./marketplace.html">Marketplace</a></li>
               <li class="menu-item current-menu-item"><a href="./business.html" aria-current="page">Для Бизнеса</a></li>
               <li class="menu-item"><a href="./contacts.html">Контакты</a></li>
             </ul>
           </nav>
-          <!-- BACKEND: this page in other languages. STUB: no UA, EN, DE translations yet -->
           <nav class="lang-switch" aria-label="Язык сайта в меню" data-lang>
             <button type="button" class="sub-menu-toggle" aria-expanded="false" aria-controls="lang-list-mob">
               <svg class="icon lang-switch__globe" aria-hidden="true" focusable="false"><use href="./img/sprite.svg?v=72#i-globe" /></svg>
@@ -720,6 +720,7 @@
           <div class="footer__rest">
             <nav class="footer__nav" aria-label="Меню в футере">
               <ul class="menu footer-menu">
+                <!-- BACKEND: menu items; current-menu-item + aria-current="page" — current page -->
                 <li class="menu-item"><a href="./about.html">О нас</a></li>
                 <li class="menu-item"><a href="./marketplace.html">Marketplace</a></li>
                 <li class="menu-item current-menu-item"><a href="./business.html" aria-current="page">Для Бизнеса</a></li>
