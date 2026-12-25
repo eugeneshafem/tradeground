@@ -408,6 +408,30 @@
       track.addEventListener('scroll', () => frame || (frame = requestAnimationFrame(sync)), { passive: true });
       sync();
     });
+    preloadSliders();
+  }
+
+  // Lazy pictures in a horizontal track load only when swiped into view and pop in on phones:
+  // load and decode all of them one screen before the slider
+  function preloadSliders() {
+    const tracks = $$('[data-snap-track], .swiper').filter((track) => $('img[loading="lazy"]', track));
+    if (!tracks.length) return;
+    const load = (track) =>
+      $$('img[loading="lazy"]', track).forEach((img) => {
+        img.loading = 'eager';
+        img.decode?.().catch(() => {});
+      });
+    if (!('IntersectionObserver' in window)) return tracks.forEach(load);
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          load(entry.target);
+        }),
+      { rootMargin: '100% 0px' },
+    );
+    tracks.forEach((track) => observer.observe(track));
   }
 
   /* Business profile (data-profile): the pieces fly together on scroll.
