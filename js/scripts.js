@@ -518,110 +518,6 @@
     );
   }
 
-  /* Picture popup (data-zoom inside data-zoom-group): mobile only, as the product photos in AquaStream —
-     a tap opens the picture over a dark backdrop; swipe or arrows for the neighbours, close: cross, backdrop, swipe down, Esc */
-  function initZoom() {
-    $$('[data-zoom-group]').forEach((group) => {
-      const images = $$('[data-zoom]', group);
-      if (!images.length) return;
-      const box = document.createElement('div');
-      box.className = 'zoom';
-      box.setAttribute('role', 'dialog');
-      box.setAttribute('aria-modal', 'true');
-      box.setAttribute('aria-label', 'Просмотр изображения');
-      box.hidden = true;
-      box.innerHTML = `
-        <div class="zoom__top"><span class="zoom__count"></span>
-          <button type="button" class="zoom__close" aria-label="Закрыть"><svg class="icon" aria-hidden="true" focusable="false"><use href="${spriteHref('close')}" /></svg></button></div>
-        <figure class="zoom__stage"><img class="zoom__image" alt="" /><figcaption class="zoom__caption"></figcaption></figure>
-        <div class="zoom__nav">
-          <button type="button" class="zoom__arrow zoom__arrow--prev" aria-label="Предыдущее изображение"><svg class="icon" aria-hidden="true" focusable="false"><use href="${spriteHref('arrow-line')}" /></svg></button>
-          <button type="button" class="zoom__arrow" aria-label="Следующее изображение"><svg class="icon" aria-hidden="true" focusable="false"><use href="${spriteHref('arrow-line')}" /></svg></button>
-        </div>`;
-      document.body.append(box);
-      const image = $('.zoom__image', box);
-      const caption = $('.zoom__caption', box);
-      const count = $('.zoom__count', box);
-      const [prev, next] = $$('.zoom__arrow', box);
-      let index = 0;
-      let lastFocus = null;
-
-      const render = () => {
-        const src = images[index];
-        image.src = src.currentSrc || src.src;
-        // Caption: the card title, the picture alt is often empty (decorative in the card)
-        const text = src.closest('li')?.querySelector('h3')?.textContent.trim() || src.alt;
-        image.alt = src.alt || text;
-        caption.textContent = text;
-        count.textContent = `${index + 1} / ${images.length}`;
-        prev.disabled = index === 0;
-        next.disabled = index === images.length - 1;
-      };
-      const go = (step) => {
-        const n = index + step;
-        if (n < 0 || n >= images.length) return;
-        index = n;
-        box.classList.remove('is-moving');
-        box.style.setProperty('--from', `${step * 24}px`);
-        void box.offsetWidth; // restart the slide-in
-        render();
-        box.classList.add('is-moving');
-      };
-      const open = (i) => {
-        index = i;
-        lastFocus = document.activeElement;
-        render();
-        box.hidden = false;
-        document.body.classList.add('is-locked');
-        requestAnimationFrame(() => box.classList.add('is-open'));
-        $('.zoom__close', box).focus({ preventScroll: true });
-      };
-      const close = () => {
-        box.classList.remove('is-open', 'is-moving');
-        document.body.classList.remove('is-locked');
-        setTimeout(() => (box.hidden = true), 300);
-        lastFocus?.focus?.({ preventScroll: true });
-      };
-
-      images.forEach((img, i) =>
-        img.addEventListener('click', () => {
-          if (!isDesktop()) open(i);
-        }),
-      );
-      $('.zoom__close', box).addEventListener('click', close);
-      prev.addEventListener('click', () => go(-1));
-      next.addEventListener('click', () => go(1));
-      box.addEventListener('click', (e) => {
-        if (e.target === box || e.target.classList.contains('zoom__stage')) close();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (box.hidden) return;
-        if (e.key === 'Escape') close();
-        if (e.key === 'ArrowLeft') go(-1);
-        if (e.key === 'ArrowRight') go(1);
-      });
-      onWidthChange(() => !box.hidden && isDesktop() && close());
-
-      // Swipe: sideways — neighbour, down — close
-      let start = null;
-      box.addEventListener('touchstart', (e) => (start = { x: e.touches[0].clientX, y: e.touches[0].clientY }), {
-        passive: true,
-      });
-      box.addEventListener(
-        'touchend',
-        (e) => {
-          if (!start) return;
-          const dx = e.changedTouches[0].clientX - start.x;
-          const dy = e.changedTouches[0].clientY - start.y;
-          start = null;
-          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
-          else if (dy > 80 && dy > Math.abs(dx)) close();
-        },
-        { passive: true },
-      );
-    });
-  }
-
   /* FAQ (data-faq): the answer opens smoothly, the others stay as they are */
   function initFaq() {
     $$('[data-faq-toggle]').forEach((button) =>
@@ -1263,7 +1159,6 @@
     initDraw,
     initSnap,
     initProfile,
-    initZoom,
     initFaq,
     initFly,
     initHeroVideo,
