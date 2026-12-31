@@ -40,11 +40,9 @@
             if (root.classList.contains('is-loading')) window.scrollTo(0, 0);
           });
         }
-        // Fallback: the CDN library failed to load — the page opens without animations
         setTimeout(function () {
           if (!window.gsap) root.classList.remove('js', 'is-loading');
         }, 4000);
-        // Font preload on file:// causes CORS errors, so server only
         if (location.protocol !== 'file:') {
           ['Regular', 'Semibold', 'Black'].forEach(function (w) {
             var l = document.createElement('link');
