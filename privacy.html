@@ -34,11 +34,8 @@
         // Preloader on first visit and reload, not on navigation between pages
         if (!seen || reload) {
           root.classList.add('is-loading');
-          // The intro opens the page from the top: Safari restored the scroll position under the preloader
           if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
           window.scrollTo(0, 0);
-          // Chrome still restored the old position on reload after a visit without the preloader (mode was 'auto') —
-          // the page opened mid-way under the preloader and its blocks stayed hidden. Back to the top once more after load
           window.addEventListener('load', function () {
             if (root.classList.contains('is-loading')) window.scrollTo(0, 0);
           });
